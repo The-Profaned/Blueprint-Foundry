@@ -1,0 +1,174 @@
+# Deletes blueprints that this check saved itself. Each run leaves the files of three blueprints named designer-test-...
+# in the Recycle Bin, so it only plays when it is named.
+parts 11
+
+# A category for the first one.
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+click Menu.Edit
+click Menu.AddShelf
+see Menu.ShelfName
+wait 0.5
+type Power
+key Enter
+click Menu.AddGroup
+see Menu.GroupName.New subcategory
+wait 0.5
+type Coal
+key Enter
+see Menu.Group.Coal
+key Escape
+gone Menu.Search
+
+# Two blueprints to delete. The second one stays open.
+key O
+see Open.Setup
+click Open.Setup
+see Setup.World.Test World
+wait 1
+click Setup.World.Test World
+see Setup.Category.Not sorted
+click Setup.Category.Power / Coal
+click Setup.Name
+key ctrl+A
+type designer-test-first
+click Setup.Save
+message Saved
+gone Setup.Name
+key O
+see Open.Setup
+click Open.Setup
+see Setup.World.Test World
+wait 1
+click Setup.Name
+key ctrl+A
+type designer-test-second
+# A copy goes to the category of the open one, unless another is chosen.
+click Setup.Category.Not sorted
+click Setup.Save
+message designer-test-second
+gone Setup.Name
+
+# The button is there for the one that is pointed at. Esc, Enter and the first answer keep the blueprint.
+key O
+see Open.Blueprint.designer-test-first
+wait 2
+gone Open.Delete.designer-test-first
+hover Open.Blueprint.designer-test-first
+see Open.Delete.designer-test-first
+gone Open.Delete.designer-test-second
+wait 0.5
+shot deleting-4-pointed-at
+tidy
+click Open.Delete.designer-test-first
+see Open.Sure.Delete
+read Question=Delete "designer-test-first" from the world "Test World"?
+wait 0.5
+shot deleting-5-question
+tidy Question
+key Escape
+gone Open.Sure.Delete
+see Open.Blueprint.designer-test-first
+hover Open.Blueprint.designer-test-first
+click Open.Delete.designer-test-first
+see Open.Sure.Delete
+wait 0.5
+key Enter
+gone Open.Sure.Delete
+see Open.Blueprint.designer-test-first
+hover Open.Blueprint.designer-test-first
+click Open.Delete.designer-test-first
+see Open.Sure.Keep
+click Open.Sure.Keep
+gone Open.Sure.Keep
+wait 1
+see Open.Blueprint.designer-test-first
+
+# Deleting one that isn't open.
+hover Open.Blueprint.designer-test-first
+click Open.Delete.designer-test-first
+see Open.Sure.Delete
+click Open.Sure.Delete
+read Open.Message=Moved "designer-test-first" to the Recycle Bin.
+gone Open.Blueprint.designer-test-first
+see Open.Blueprint.designer-test-second
+wait 0.5
+shot deleting-6-deleted
+tidy
+
+# The open one stays open as unsaved work, and can be saved to the same file again.
+hover Open.Blueprint.designer-test-second
+click Open.Delete.designer-test-second
+see Open.Sure.Delete
+click Open.Sure.Delete
+read Open.Message=It is still open here, as unsaved work.
+gone Open.Blueprint.designer-test-second
+parts 11
+wait 0.5
+shot deleting-7-open-one-deleted
+tidy
+click Open.New.1
+see Open.Ask.Discard
+key Escape
+gone Open.Ask.Discard
+key Escape
+gone Open.Search
+down LeftControl
+key S
+up LeftControl
+message Saved
+key O
+see Open.Blueprint.designer-test-second
+wait 1
+
+# A new one with the name of the deleted one isn't in its category.
+click Open.Setup
+see Setup.Category.Not sorted
+wait 1
+click Setup.Name
+key ctrl+A
+type designer-test-first
+click Setup.Save
+message Saved
+gone Setup.Name
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+click Menu.Unsorted
+see Blueprint.designer-test-first
+wait 0.5
+shot deleting-8-same-name
+key Escape
+gone Menu.Search
+key O
+see Open.Blueprint.designer-test-first
+wait 1
+
+# Nothing is unsaved any more, so this one goes, and then the program closes without a question.
+click Open.New.1
+gone Open.New.1
+parts 0
+# The last one with the cogwheel in the build menu.
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+click Menu.Unsorted
+see Blueprint.designer-test-second
+click Menu.Edit
+wait 0.5
+click Menu.Cogwheel.designer-test-second
+click Menu.RemoveBlueprint
+see Menu.Sure.Delete
+read Question=Delete "designer-test-second" from the world "Test World"?
+click Menu.Sure.Delete
+message Moved "designer-test-second" to the Recycle Bin.
+gone Blueprint.designer-test-second
+see Blueprint.designer-test-first
+wait 0.5
+shot deleting-9-from-the-menu
+tidy
+key Escape
+gone Menu.Search
+close
+exits

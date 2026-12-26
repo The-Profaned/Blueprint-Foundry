@@ -1,0 +1,115 @@
+# Ladders and the climbing zones of machines take the player up and down. On a copy of "2-3 Balancer".
+message parts
+stand 0 1300 300
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+aim 1200 1200 0
+wait 0.3
+key LeftMouseButton
+parts 12
+take /Game/FactoryGame/Buildable/Building/Ladder/Build_Ladder.Build_Ladder_C
+aim 800 1200 250
+wait 0.3
+ghost 790 1200 200 180
+key LeftMouseButton
+aim 800 1200 20
+wait 0.3
+is now 4 m
+key LeftMouseButton
+parts 13
+stand -400 -900 900
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+aim 1000 -1000 0
+wait 0.3
+ghost 1000 -1000 0
+key LeftMouseButton
+parts 14
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+is mode None
+key SpaceBar
+key SpaceBar
+wait 0.5
+# Up the ladder, on the side of a foundation. Without a key the player stays where they are on it.
+feet 550 1200 5 0 0
+down W
+near 737 1200 5 230 80
+up W
+wait 0.5
+shot climbing-1-ladder
+near 737 1200 5 230 80
+down S
+near 640 1200 100 0
+up S
+wait 0.3
+# Up again, over the top and onto the foundation.
+feet 550 1200 5 0 0
+down W
+near 1000 1200 250 400
+up W
+wait 0.3
+shot climbing-2-top
+# And with the stick of a controller alone.
+feet 550 1200 5 0 0
+stick left 0 1
+near 1000 1200 250 400
+stick left 0 0
+wait 0.3
+# Space hops off.
+feet 550 1200 5 0 0
+down W
+wait 0.7
+up W
+wait 0.2
+key SpaceBar
+wait 0.8
+near 600 1200 100 0
+# Also with W still down, instead of taking hold again at once.
+feet 550 1200 5 0 0
+down W
+wait 0.7
+key SpaceBar
+wait 0.3
+near 700 1200 120 100 110
+up W
+wait 0.5
+# From the side, more than 20 degrees off, the player walks past it instead.
+feet 720 900 5 90 0
+down W
+near 720 1500 150 0
+up W
+wait 0.3
+# A machine's own ladder, after a jump onto its base, and onto its roof.
+feet 600 -1340 5 0 0
+down W
+wait 0.2
+key SpaceBar
+near 1000 -1340 300 570 30
+up W
+wait 0.3
+shot climbing-3-machine
+# A stackable pole.
+key SpaceBar
+key SpaceBar
+stand -1000 -1000 600
+take /Game/FactoryGame/Buildable/Factory/ConveyorPoleStackable/Build_ConveyorPoleStackable.Build_ConveyorPoleStackable_C
+aim -1400 -1000 0
+wait 0.3
+key LeftMouseButton
+parts 15
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+is mode None
+key SpaceBar
+key SpaceBar
+wait 0.5
+feet -1400 -700 5 -90 0
+down W
+near -1400 -842 10 170 100
+up W
+wait 0.4
+shot climbing-4-pole
+near -1400 -842 10 170 100

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blueprint Designer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/editor/style.css" />
+  </head>
+  <body>
+    <header>
+      <button id="new" aria-expanded="false">New</button>
+      <button id="open">Open</button>
+      <input id="files" type="file" accept=".sbp,.sbpcfg" multiple hidden />
+      <button id="build" title="Build from inside, with the game's controls (B)">Build mode</button>
+      <span class="group">
+        <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+        <button id="redo" title="Redo (Ctrl+Y)">Redo</button>
+      </span>
+      <span class="group" role="group" aria-label="Handle">
+        <button id="translate" title="Move handle (G)">Move</button>
+        <button id="rotate" title="Turn handle (T)">Turn</button>
+      </span>
+      <label>Step
+        <select id="step">
+          <option value="1">1 cm</option>
+          <option value="10">10 cm</option>
+          <option value="50">50 cm</option>
+          <option value="100" selected>1 m</option>
+          <option value="400">4 m</option>
+          <option value="800">8 m</option>
+        </select>
+      </label>
+      <button id="models" title="Show part models and icons from a folder on this computer">Models folder</button>
+      <input id="models-folder" type="file" webkitdirectory hidden />
+      <span class="spacer"></span>
+      <label id="world-label" hidden>World <select id="world"></select></label>
+      <label>Save as <input id="name" type="text" spellcheck="false" /></label>
+      <button id="save" class="primary">Save for the game</button>
+    </header>
+    <main>
+      <aside id="library">
+        <h2>Add a part</h2>
+        <input id="search" type="search" placeholder="Search parts" aria-label="Search parts" />
+        <div id="parts"></div>
+      </aside>
+      <section id="view">
+        <div id="welcome">
+          <h1>Start a new blueprint</h1>
+          <div id="designers" class="choices"></div>
+          <h1>Open a blueprint</h1>
+          <div class="desktop-only">
+            <p>These are the blueprints in the game's own folder.</p>
+            <input id="own-search" type="search" placeholder="Search your blueprints" aria-label="Search your blueprints" />
+            <div id="own-list"></div>
+            <button id="open-files">Open files from another folder</button>
+            <p id="game-folder"></p>
+          </div>
+          <p class="browser-only">Drop its <b>.sbp</b> and <b>.sbpcfg</b> files here, or choose both with Open.</p>
+          <p class="browser-only">The game keeps them in<br /><code>%LOCALAPPDATA%\FactoryGame\Saved\SaveGames\blueprints</code></p>
+          <p class="browser-only">Or try one of your samples:</p>
+          <div id="samples" class="choices browser-only"></div>
+        </div>
+        <div id="build-overlay" hidden></div>
+        <div id="message" role="status" hidden></div>
+        <div id="hint" hidden></div>
+      </section>
+      <aside id="inspector">
+        <h2 id="selected"></h2>
+        <div id="details"></div>
+        <h2>Problems</h2>
+        <div id="problems"></div>
+      </aside>
+    </main>
+    <datalist id="icons"></datalist>
+    <script type="module" src="/src/editor/main.ts"></script>
+  </body>
+</html>

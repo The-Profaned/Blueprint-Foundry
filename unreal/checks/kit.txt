@@ -1,0 +1,343 @@
+# A railroad kit, made from a straight piece of railroad. "Double rail" has 46 parts and is made for the Mk.2.
+parts 11
+key K
+# The balancer has no railroad, so its own parts stay on screen.
+see Kit.Name
+read Kit.Message=no railway
+read Kit.Name=2-3 Balancer
+gone Kit.Piece.*
+gone Kit.Caption
+parts 11
+wait 1
+shot kit-1-no-railroad
+tidy
+key Escape
+gone Kit.Name
+
+key O
+see Open.Kit
+wait 0.5
+shot kit-2-menu
+tidy
+click Open.Blueprint.Double rail
+gone Open.Kit
+parts 46
+look -1500 -1500 700 0 0 0
+wait 2
+shot kit-3-before
+key O
+see Open.Kit
+click Open.Kit
+see Kit.Piece.straight-long
+read Kit.Name=Double rail
+read Kit.Straight=2 tracks
+read Kit.Notes=half a foundation under its ends
+# The first piece is on screen, and the other groups are folded. What is the same the other way round isn't ticked.
+read Kit.Caption=Straight long
+read Kit.Save=Save 81 blueprints
+see Kit.Group.Junctions
+gone Kit.Piece.turn-left-1-short
+lacks Kit.Caption=Drawing
+parts 94
+wait 2
+shot kit-4-pieces
+tidy
+gone Kit.Message
+
+# Another one, by click and by key. The arrows unfold the next group.
+click Kit.Group.Turns
+see Kit.Piece.turn-left-1-short
+wheel Kit.List -4
+wait 0.5
+click Kit.Piece.turn-left-15-short
+read Kit.Caption=Turn left 15 short
+read Kit.NameSays=Double rail Turn left 15 short
+read Kit.Caption=m to the left of the middle of what it snaps to
+lacks Kit.Caption=Drawing
+wait 1
+shot kit-5-turned
+key Right
+read Kit.Caption=Turn right 15 short
+key SpaceBar
+read Kit.Save=Save 80 blueprints
+key SpaceBar
+read Kit.Save=Save 81 blueprints
+click Kit.Tick.turn-left-15-short
+read Kit.Save=Save 80 blueprints
+wheel Kit.List -10
+wait 0.5
+click Kit.Piece.turn-right-90
+gone Kit.Piece.hill-up-start
+key Down
+read Kit.Caption=Hill down start
+read Kit.Caption=the same as "Hill up end"
+wait 0.5
+shot kit-6-same
+see Kit.Piece.hill-up-start
+key Left
+read Kit.Caption=Hill up start
+key Up
+read Kit.Caption=Turn left 90
+lacks Kit.Caption=Drawing
+wait 1
+shot kit-6-further
+tidy
+
+# A search finds whole numbers, so 5 finds no 15. Only what it found is ticked or not.
+click Kit.Search
+type up left 5
+see Kit.Piece.hill-up-left-5
+gone Kit.Piece.hill-up-left-15
+gone Kit.Piece.hill-up-start
+gone Kit.Group.Turns
+click Kit.All
+read Kit.Save=Save 77 blueprints
+click Kit.All
+read Kit.Save=Save 80 blueprints
+click Kit.Piece.hill-up-left-5
+read Kit.Caption=Hill up left 5
+key Down
+read Kit.Caption=Hill up start left 5
+lacks Kit.Caption=Drawing
+wait 1
+shot kit-7-search
+tidy
+click Kit.Search
+type nothing
+gone Kit.Piece.*
+read Kit.List=No piece is called that
+# After the search, what is on screen is in sight.
+key Escape
+see Kit.Piece.hill-up-start-left-5
+
+# A crossing is one blueprint, larger than any designer, and all of it is in sight.
+click Kit.Search
+type crossing
+click Kit.Piece.crossing
+read Kit.Caption=All of the crossing
+read Kit.Caption=larger than any designer
+parts 378
+wait 1
+shot kit-8-crossing
+tidy
+# Dragging turns it, and the wheel comes closer.
+slide Kit.View End
+wheel Kit.View 3
+wait 1
+shot kit-9-closer
+read Kit.Caption=4 way crossing
+click Kit.Search
+down LeftControl
+key A
+up LeftControl
+type junction
+click Kit.Piece.t-junction
+read Kit.Caption=T junction
+wheel Kit.View -3
+lacks Kit.Caption=Drawing
+wait 1
+shot kit-9-t-junction
+tidy
+click Kit.Search
+down LeftControl
+key A
+up LeftControl
+type crossing
+click Kit.Piece.crossing
+read Kit.Caption=4 way crossing
+parts 378
+
+# The smallest designer has no room for a split, so there is nothing to see of it, and nothing to tick. A crossing is as it was.
+click Kit.Mark.1
+read Kit.Save=Save 78 blueprints
+parts 378
+click Kit.Search
+# The cursor may still be in it, and then a click selects nothing.
+down LeftControl
+key A
+up LeftControl
+type split
+click Kit.Piece.split-left
+read Kit.Caption=It doesn't fit in this designer
+parts 46
+key SpaceBar
+click Kit.Tick.split-left
+click Kit.All
+read Kit.Save=Save 78 blueprints
+wait 1
+shot kit-10-impossible
+tidy
+click Kit.Mark.3
+# The choices stay.
+read Kit.Save=Save 80 blueprints
+parts 192
+key Escape
+
+# What the hills are like.
+click Kit.Slope
+type 10
+key Enter
+read Kit.Slope=10
+read Kit.Notes=The hills climb 9.9
+read Kit.Save=Save 80 blueprints
+read Kit.Caption=Split left
+# This is typed while the kit for the other designer is still being made.
+click Kit.Mark.2
+click Kit.Slope
+type 45
+key Enter
+read Kit.Message=Hills can climb from
+read Kit.Slope=10
+click Kit.Mark.3
+gone Kit.Message
+click Kit.Steepest
+read Kit.Slope=14
+gone Kit.Message
+click Kit.Turns
+type 7 2.5, 7
+key Enter
+read Kit.Turns=2.5, 7
+read Kit.Save=Save 31 blueprints
+wait 1
+shot kit-11-wishes
+tidy
+# An empty field stands for the usual ones.
+click Kit.Turns
+down LeftControl
+key A
+up LeftControl
+key Delete
+key Enter
+read Kit.Turns=1, 2, 3, 4, 5, 10, 15
+read Kit.Save=Save 80 blueprints
+
+# Three of them, saved in the test's own folder.
+click Kit.All
+read Kit.Save=Save 128 blueprints
+click Kit.All
+read Kit.Save=Save 0 blueprints
+click Kit.Save
+gone Kit.Said
+click Kit.Search
+type hill up
+# The list is drawn anew first.
+wait 0.5
+click Kit.All.Hills
+read Kit.Save=Save 3 blueprints
+key Escape
+click Kit.Name
+type A/B
+read Kit.NameSays=can't have /
+click Kit.Save
+gone Kit.Said
+# Without a name nothing is saved.
+click Kit.Name
+key Delete
+read Kit.NameSays=Give the blueprint a name
+click Kit.Save
+gone Kit.Said
+click Kit.Name
+type My rails
+read Kit.NameSays=My rails Split left
+click Kit.Save
+read Kit.Said=Saved 3 blueprints in "Test World"
+wait 0.5
+shot kit-12-saved
+tidy
+# Once more, as after an edit. These are its own files, so there is no question.
+down LeftControl
+key S
+up LeftControl
+gone Kit.Said
+read Kit.Said=Saved 3 blueprints
+gone Kit.Replace
+key Escape
+gone Kit.Name
+# All is as it was: the parts, the designer's size and where the player stands.
+parts 46
+near -1500 -1500 5
+wait 1
+gone Hud.Message
+shot kit-13-after
+
+# One of the three is changed by hand.
+key O
+see Open.Continue
+click Open.Search
+type hill up start
+click Open.Blueprint.My rails Hill up start
+gone Open.Kit
+parts 69
+key O
+see Open.Setup
+click Open.Setup
+# Only then are its fields filled.
+read Setup.Name=(edited)
+click Setup.Name
+type My rails Hill up start
+click Setup.Description
+type changed
+click Setup.Save
+see Setup.Replace
+click Setup.Replace
+gone Setup.Name
+
+# The kit asks before it replaces that one, and only that one. Without an answer nothing is saved.
+key O
+see Open.Kit
+# The search is still there from last time.
+click Open.Search
+key Escape
+click Open.Blueprint.Double rail
+gone Open.Kit
+key K
+read Kit.Name=Double rail
+read Kit.Save=Save 81 blueprints
+click Kit.Name
+type My rails
+click Kit.Save
+see Kit.Replace
+read Question=My rails Hill up start
+lacks Question=Hill up end
+wait 0.5
+shot kit-14-question
+tidy
+key Escape
+gone Kit.Replace
+gone Kit.Said
+see Kit.Name
+click Kit.Save
+see Kit.Replace
+click Kit.Replace
+read Kit.Said=Saved 81 blueprints in "Test World"
+gone Kit.Replace
+# From there to where finished blueprints are tried out, which has no kit.
+click Kit.Area
+gone Kit.Name
+message Place saved blueprints here
+parts 0
+key K
+wait 0.5
+gone Kit.Name
+key O
+see Open.Area
+gone Open.Kit
+# The kit fills the list.
+click Open.Search
+type Double
+click Open.Blueprint.Double rail
+gone Open.Area
+parts 46
+key K
+read Kit.Caption=Straight long
+# A dropped file goes the usual way, and leaves nothing of the kit behind.
+drag 2-3 Balancer.sbp
+drop
+gone Kit.Name
+parts 11
+wait 1
+shot kit-15-dropped
+key K
+read Kit.Message=no railway
+gone Kit.Piece.*
+gone Kit.Said

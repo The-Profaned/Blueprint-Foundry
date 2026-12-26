@@ -1,0 +1,174 @@
+# What a sign shows: its layout, texts, icons, colors, glow and finish. Starts on a copy of "2-3 Balancer".
+parts 11
+stand 200 1200 700
+take /Game/FactoryGame/Buildable/Factory/SignDigital/Build_StandaloneWidgetSign_Large.Build_StandaloneWidgetSign_Large_C
+aim 1200 1200 0
+wait 0.3
+scroll 1
+scroll 1
+wait 0.3
+key LeftMouseButton
+aim 1200 1200 500
+wait 0.3
+key LeftMouseButton
+parts 13
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+visit Build_StandaloneWidgetSign_Large_C
+see Hud.Machine
+wait 1
+key E
+wait 1
+see Sign.Preview
+see Sign.Text.Name
+gone Sign.Text.Other_0
+wait 1
+shot sign-1-new
+tidy
+
+# A change shows while it's typed.
+click Sign.Text.Name
+key ctrl+A
+type Iron plates
+wait 0.3
+shot sign-2-typed
+
+# Another layout has room for other things, and keeps what it can't show.
+click Sign.Layout.BPW_Sign2x1_4_C
+wait 0.5
+shot sign-3-layout
+tidy
+click Sign.Layout.BPW_Sign2x1_14_C
+wait 0.5
+see Sign.Text.Other_1
+gone Sign.Text.Name
+click Sign.Layout.BPW_Sign2x1_12_C
+wait 0.5
+see Sign.Icon.Other_Icon
+click Sign.Layout.BPW_Sign2x1_2_C
+wait 0.5
+see Sign.Text.Name
+
+click Sign.Icon.Icon
+see Sign.IconSearch
+wait 0.3
+type iron plate
+wait 0.3
+shot sign-4-icons
+key Escape
+see Sign.IconSearch
+key Escape
+wait 0.3
+gone Sign.IconSearch
+see Sign.Preview
+
+click Sign.Colors.background
+wait 0.2
+click Sign.Color.10
+wait 0.2
+click Sign.Colors.foreground
+wait 0.2
+click Sign.BrightnessNumber
+key ctrl+A
+type 250
+key Enter
+wait 0.2
+click Sign.glow.3
+click Sign.gloss.1
+wait 0.5
+shot sign-5-colors
+tidy
+click Sign.Done
+wait 0.3
+gone Sign.Preview
+wait 1
+shot sign-6-room
+
+# It's kept, and each change can be undone.
+key E
+wait 0.5
+see Sign.Preview
+read Sign.BrightnessNumber=250
+key Escape
+wait 0.3
+gone Sign.Preview
+down LeftControl
+key Z
+up LeftControl
+wait 0.5
+down LeftControl
+key Z
+up LeftControl
+wait 0.5
+down LeftControl
+key Z
+up LeftControl
+wait 0.5
+key E
+wait 0.5
+see Sign.Preview
+read Sign.BrightnessNumber=78.4
+key Escape
+gone Sign.Preview
+
+# Small signs have fewer texts and no pattern.
+take /Game/FactoryGame/Buildable/Factory/SignDigital/Build_StandaloneWidgetSign_SmallVeryWide.Build_StandaloneWidgetSign_SmallVeryWide_C
+aim 1200 400 0
+wait 0.3
+down LeftControl
+wait 0.4
+key LeftMouseButton
+up LeftControl
+parts 14
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+stand 1200 0 300
+aim 1200 400 15
+wait 1
+key E
+wait 1
+see Sign.Preview
+gone Sign.Text.Other_0
+gone Sign.Colors.auxiliary
+shot sign-7-small
+tidy
+click Sign.Done
+wait 0.3
+
+# A square sign has a layout with a text of its own.
+take /Game/FactoryGame/Buildable/Factory/SignDigital/Build_StandaloneWidgetSign_Square.Build_StandaloneWidgetSign_Square_C
+stand 600 -400 300
+aim 1200 -800 0
+wait 0.3
+scroll 1
+wait 0.3
+key LeftMouseButton
+aim 1200 -800 500
+wait 0.3
+key LeftMouseButton
+parts 16
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+visit Build_StandaloneWidgetSign_Square_C
+wait 1
+shot sign-8-room
+key E
+wait 1
+see Sign.Preview
+gone Sign.Text.Other_Text
+click Sign.Layout.BPW_Sign1x1_3_C
+wait 0.5
+click Sign.Text.Other_Text
+key ctrl+A
+type 42
+wait 0.3
+shot sign-9-square
+tidy
+key Escape
+gone Sign.Preview

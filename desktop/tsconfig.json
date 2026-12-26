@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["."],
+  "exclude": ["app", "release", "node_modules"]
+}

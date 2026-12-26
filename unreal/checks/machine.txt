@@ -1,0 +1,141 @@
+# One machine: its recipe, clock speed, power shards and Somersloops. Starts on a copy of "2-3 Balancer".
+parts 11
+
+# Files that are dropped on the window open. A blueprint is two files, and either will do.
+drag game/Test World/Smelter row.sbpcfg
+wait 0.5
+drop
+message Smelter row
+wait 5
+
+# Ctrl has to be down for a frame before F is pressed, or F dismantles.
+down LeftControl
+key F
+up LeftControl
+wait 0.5
+visit Build_SmelterMk1_C
+read Hud.Machine=Configure Smelter (Iron Ingot)
+wait 2
+shot look
+tidy
+key E
+read Machine.Name=Smelter
+gone Hud.Machine
+wait 2
+shot opened
+tidy
+
+click Machine.Search
+type copper ingot
+gone Machine.Recipe.Recipe_IngotIron_C
+click Machine.Recipe.Recipe_IngotCopper_C
+wait 1
+key Escape
+see Machine.Recipe.Recipe_IngotIron_C
+
+# After two quick changes it shows the last one, and the helper has nothing left to answer. It runs at 200%.
+click Machine.Recipe.Recipe_IngotIron_C
+click Machine.Recipe.Recipe_IngotCaterium_C
+quiet
+read Machine.Rate=30
+click Machine.Recipe.Recipe_IngotIron_C
+click Machine.Recipe.Recipe_IngotCopper_C
+quiet
+read Machine.Rate=60
+
+# The speed by number, by what comes out, and by the shards.
+click Machine.Percent
+key ctrl+A
+type 150
+key Enter
+read Machine.Rate=45
+click Machine.Rate
+key ctrl+A
+type 60
+key Enter
+read Machine.Percent=200
+click Machine.Shard.3
+read Machine.Percent=250
+click Machine.Shard.2
+read Machine.Percent=150
+click Machine.Sloop.1
+read Machine.Boost=2 times
+read Machine.Rate=90
+wait 1
+shot changed
+tidy
+
+# The buttons for its settings do what Ctrl+C and Ctrl+V do. What is still being typed is copied too.
+click Machine.Percent
+key ctrl+A
+type 120
+click Machine.Copy
+read Machine.Message=Copied the settings of Smelter.
+read Machine.Percent=120
+quiet
+wait 0.5
+read Machine.Message=Copied
+click Machine.Recipe.Recipe_IngotIron_C
+click Machine.Percent
+key ctrl+A
+type 80
+key Enter
+quiet
+gone Machine.Message
+click Machine.Paste
+read Machine.Message=Pasted the settings to Smelter.
+read Machine.Percent=120
+read Machine.Rate=72
+quiet
+wait 0.5
+read Machine.Message=Pasted
+wait 1
+shot pasted
+tidy
+click Machine.Percent
+key ctrl+A
+type 150
+key Enter
+read Machine.Rate=90
+# Too fast goes to the fastest.
+click Machine.Percent
+key ctrl+A
+type 999
+key Enter
+read Machine.Percent=250
+click Machine.Done
+gone Machine.Name
+read Hud.Machine=Copper Ingot
+wait 0.5
+
+# Each change can be undone, from the last one on.
+down LeftControl
+key Z
+up LeftControl
+wait 0.5
+key E
+read Machine.Percent=150
+key Escape
+gone Machine.Name
+
+# Nothing else opens it.
+visit Build_ConveyorBeltMk
+wait 1
+gone Hud.Machine
+key E
+wait 0.5
+gone Machine.Name
+
+# A file that is no blueprint.
+drag run.log
+wait 0.5
+drop
+message Only blueprint files
+gone Open.Search
+# With changes, dropping asks first.
+drag 2-3 Balancer.sbp
+wait 0.5
+drop
+see Open.Ask.Discard
+click Open.Ask.Discard
+parts 11

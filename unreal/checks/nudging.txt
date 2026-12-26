@@ -1,0 +1,46 @@
+# A turned foundation and the end of a belt, locked with H and nudged with the arrow keys. On a copy of "2-3 Balancer".
+parts 11
+stand 0 1100 500
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x1_01.Build_Foundation_8x1_01_C
+aim 1000 1000 0
+wait 0.3
+ghost 1000 1000 50 0
+down LeftControl
+wait 0.1
+scroll 1
+scroll 1
+scroll 1
+scroll 1
+scroll 1
+scroll 1
+wait 0.2
+up LeftControl
+wait 0.3
+key H
+wait 0.2
+is locked
+key Up
+wait 0.3
+shot nudging-1-along
+is locked
+key LeftMouseButton
+parts 12
+
+# The end of a belt is locked and nudged with its new pole. The click sets it free again.
+stand 0 -1300 500
+take /Game/FactoryGame/Buildable/Factory/ConveyorBeltMk1/Build_ConveyorBeltMk1.Build_ConveyorBeltMk1_C
+aim 1200 -1200 0
+wait 0.3
+key H
+wait 0.2
+is locked
+aim 700 -900 0
+wait 0.3
+key Up
+wait 0.3
+ghost 1300 -1200 0
+shot nudging-2-belt
+is locked
+key LeftMouseButton
+wait 0.3
+is started

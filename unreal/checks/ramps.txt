@@ -1,0 +1,44 @@
+# What hangs under a ramp, and the foot of a foundation's side. In a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+stand -700 900 900
+take /Game/FactoryGame/Buildable/Building/Wall/Build_Wall_8x4_01.Build_Wall_8x4_01_C
+aim 500 900 0
+wait 0.3
+key LeftMouseButton
+parts 1
+take /Game/FactoryGame/Buildable/Building/Ramp/Build_Ramp_8x2_01.Build_Ramp_8x2_01_C
+aim 490 900 380
+wait 0.3
+key LeftMouseButton
+parts 2
+# A belt gets ceiling mounts there, and a pipe its wall supports.
+stand 0 600 150
+take /Game/FactoryGame/Buildable/Factory/ConveyorBeltMk1/Build_ConveyorBeltMk1.Build_ConveyorBeltMk1_C
+aim -100 800 400
+wait 0.3
+key LeftMouseButton
+is started
+aim 300 1000 400
+wait 0.3
+is valid
+shot ramps-1-belt
+key LeftMouseButton
+parts 5
+# The lowest centimetres of a side belong to the side too, so the next one goes under it, which is out of the designer.
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+stand -1200 -200 300
+aim -800 -800 0
+wait 0.3
+ghost -800 -800 200 0
+key LeftMouseButton
+parts 6
+stand 300 -800 150
+aim -400 -800 1.5
+wait 0.3
+ghost -800 -800 -200 0

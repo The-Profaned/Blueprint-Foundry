@@ -1,0 +1,284 @@
+# One long session, the way a player would build: a new blueprint, the menu, hotbars, paint, a machine, saving under
+# two names, and starting again.
+message parts
+key O
+see Open.New.1
+wait 1
+click Open.New.1
+gone Open.New.1
+parts 0
+
+# A blueprint without parts can't be saved, as in the game.
+wait 0.5
+down LeftControl
+key S
+up LeftControl
+see Setup.World.Test World
+wait 1
+click Setup.Name
+key ctrl+A
+type Too early
+click Setup.Save
+see Setup.Message
+wait 0.3
+shot session-1-nothing-to-save
+tidy
+key Escape
+gone Setup.Name
+
+# Two foundations, and then a constructor on top. Each goes into the hotbar.
+key Q
+see Menu.Search
+click Menu.Category.Foundations
+click Part.Build_Foundation_8x1_01_C
+gone Menu.Search
+feet -1200 0 0 0 -35
+wait 1
+key LeftMouseButton
+parts 1
+down LeftAlt
+key One
+up LeftAlt
+feet -1200 0 100 0 -15
+wait 1
+key LeftMouseButton
+parts 2
+key Q
+see Menu.Search
+click Menu.Category.Production
+click Part.Build_ConstructorMk1_C
+gone Menu.Search
+feet -1300 0 100 0 -15
+wait 1
+key LeftMouseButton
+parts 3
+down LeftAlt
+key Two
+up LeftAlt
+
+# The next row takes something else.
+down LeftAlt
+wheel Hud.Crosshair 1
+up LeftAlt
+wait 0.5
+key Q
+see Menu.Search
+key SpaceBar
+wait 0.2
+type wall
+wait 0.5
+shot session-2-search
+tidy
+click Part.Build_Wall_8x4_01_C
+gone Menu.Search
+down LeftAlt
+key Three
+up LeftAlt
+wait 0.5
+shot session-3-row-2
+tidy
+key Escape
+see Menu.Search
+# The first Esc goes back to the menu, as a right click does, and the second closes it.
+key Escape
+gone Menu.Search
+
+# Paint the constructor. Flying, to stay in front of it.
+down LeftControl
+key F
+up LeftControl
+wait 0.3
+key X
+see Swatch.SwatchDesc_Slot3_C
+wait 0.5
+shot session-4-customizer
+tidy
+click Swatch.SwatchDesc_Slot3_C
+gone Menu.Search
+visit Build_ConstructorMk1_C
+wait 1
+shot session-5-paint
+key LeftMouseButton
+wait 1
+shot session-6-painted
+key Escape
+see Menu.Search
+key Escape
+gone Menu.Search
+
+# Set it up.
+visit Build_ConstructorMk1_C
+read Hud.Machine=Configure Constructor
+key E
+see Machine.Search
+click Machine.Search
+type screw
+see Machine.Recipe.Recipe_Screw_C
+wait 0.5
+shot session-7-recipe
+tidy
+click Machine.Recipe.Recipe_Screw_C
+click Machine.Percent
+key ctrl+A
+type 125
+key Enter
+wait 0.5
+read Machine.Percent=125
+click Machine.Done
+gone Machine.Search
+wait 0.5
+read Hud.Machine=Configure Constructor (Screws)
+
+# Its settings, with a name full of signs that Windows does take.
+down LeftControl
+key S
+up LeftControl
+see Setup.World.Test World
+wait 1
+click Setup.Name
+key ctrl+A
+type Müller & Söhne 工場 #1 (50%) [v2.0]; ~final=yes+
+click Setup.Description
+type First line, "quoted" <b>and not bold</b> {0}
+click Setup.Color.6
+click Setup.Icon
+see Setup.IconSearch
+type screw
+wait 1
+shot session-8-icons
+tidy Setup.Icons
+# The search goes first, as everywhere.
+key Escape
+see Setup.IconTile.1
+key Escape
+gone Setup.IconSearch
+wait 0.5
+shot session-9-settings
+tidy
+click Setup.Save
+message Saved
+gone Setup.Name
+
+# Another change, saved with Ctrl+S alone.
+down LeftAlt
+wheel Hud.Crosshair -1
+up LeftAlt
+wait 0.5
+key One
+see Hud.Hand
+feet -1200 -900 0 0 -25
+wait 1
+key LeftMouseButton
+parts 4
+key Escape
+see Menu.Search
+key Escape
+gone Menu.Search
+down LeftControl
+key S
+up LeftControl
+message Saved
+
+# A copy under another name, in a new world folder of the player's own.
+key O
+see Open.Setup
+click Open.Setup
+see Setup.World.Test World
+wait 1
+read Setup.Name=Müller & Söhne 工場 #1 (50%) [v2.0]; ~final=yes+
+read Setup.Description=First line, "quoted" <b>and not bold</b> {0}
+click Setup.Name
+key ctrl+A
+type A name that is a good deal longer than anything a player would think of, to see where it is cut short on a tile 1
+click Setup.Save
+message " in "Test World"
+gone Setup.Name
+
+# Something with changes makes room for another blueprint.
+key F
+see Hud.Hand
+visit Build_ConstructorMk1_C
+wait 0.5
+down LeftMouseButton
+wait 1.5
+up LeftMouseButton
+parts 3
+key F
+gone Hud.Hand
+key O
+see Open.Blueprint.Beam frame
+wait 3
+shot session-10-list
+tidy
+click Open.Blueprint.Beam frame
+see Open.Ask.Discard
+click Open.Ask.Discard
+gone Open.Search
+parts 55
+wait 3
+
+# From a problem to its parts: the smallest designer is too small for this one.
+key O
+see Open.Setup
+click Open.Setup
+see Setup.Size.1
+wait 1
+click Setup.Size.1
+see Setup.Problem.0
+wait 1
+shot session-11-problems
+tidy
+click Setup.Problem.0
+gone Setup.Name
+wait 2
+shot session-12-shown
+key Escape
+wait 1
+down LeftControl
+key Z
+up LeftControl
+
+# Another day: the hotbar is as it was, and so is the machine.
+wait 6
+key O
+see Open.Quit
+click Open.Quit
+# Everything was undone, so there is nothing to ask.
+exits
+reopen
+see Open.Search
+see Open.Blueprint.Müller & Söhne 工場 #1 (50%) [v2.0]; ~final=yes+
+wait 2
+shot session-13-another-day
+tidy
+click Open.Blueprint.Müller & Söhne 工場 #1 (50%) [v2.0]; ~final=yes+
+gone Open.Search
+parts 4
+wait 5
+visit Build_ConstructorMk1_C
+read Hud.Machine=Configure Constructor (Screws)
+key E
+see Machine.Search
+wait 0.5
+read Machine.Percent=125
+key Escape
+gone Machine.Search
+key Two
+see Hud.Hand
+key Escape
+see Menu.Search
+key Escape
+gone Menu.Search
+down LeftAlt
+wheel Hud.Crosshair 1
+up LeftAlt
+wait 0.5
+key Three
+see Hud.Hand
+wait 0.5
+shot session-14-hotbar-kept
+tidy
+key Escape
+see Menu.Search
+key Escape
+gone Menu.Search

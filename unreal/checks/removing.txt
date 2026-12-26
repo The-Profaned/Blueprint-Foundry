@@ -1,0 +1,43 @@
+# Taking all parts out of the open blueprint, and bringing them back.
+parts 11
+key O
+see Open.Setup
+click Open.Setup
+see Setup.World.Test World
+wait 1
+click Setup.Description
+type Stays as it is.
+wait 0.5
+shot removing-1-settings
+tidy
+click Setup.Clear
+gone Setup.Name
+parts 0
+message Undo brings them back
+see Hud.Message
+wait 0.5
+shot removing-2-cleared
+tidy
+
+# There is nothing left to remove or to save, and the settings are still there.
+key O
+see Open.Setup
+click Open.Setup
+see Setup.World.Test World
+wait 1
+read Setup.Description=Stays as it is.
+click Setup.Clear
+wait 0.5
+see Setup.Name
+shot removing-3-nothing-left
+tidy
+click Setup.Save
+message There are no parts to save yet.
+key Escape
+gone Setup.Name
+
+# One undo brings back all of it.
+down LeftControl
+key Z
+up LeftControl
+parts 11

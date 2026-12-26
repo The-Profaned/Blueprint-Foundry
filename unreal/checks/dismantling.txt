@@ -1,0 +1,200 @@
+# Dismantling several parts and painting, on a copy of "2-3 Balancer".
+parts 11
+stand 0 -1300 500
+aim 0 -500 50
+wait 0.3
+key F
+is mode Dismantle
+
+# A short click takes nothing away, and a hold does.
+key LeftMouseButton
+wait 0.5
+parts 11
+down LeftMouseButton
+wait 0.6
+parts 11
+wait 0.5
+parts 10
+wait 1
+up LeftMouseButton
+parts 10
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+parts 11
+
+# With the filter, only the same kind can be marked.
+aim 0 -500 50
+wait 0.3
+key G
+is Splitter_C"
+down LeftControl
+wait 0.3
+is 1 marked
+aim 0 -560 320
+wait 0.3
+is 2 marked
+# Pressed again on a marked one, it takes the mark away.
+up LeftControl
+wait 0.2
+is 2 marked
+down LeftControl
+wait 0.3
+is 1 marked
+up LeftControl
+wait 0.2
+down LeftControl
+wait 0.3
+is 2 marked
+aim 440 -500 340
+wait 0.3
+is Belt
+is 2 marked
+shot dismantling-1-marked
+# Without the filter, belts too.
+up LeftControl
+wait 0.1
+key G
+is only ""
+down LeftControl
+wait 0.3
+is 3 marked
+# The hold also works with Ctrl still down.
+down LeftMouseButton
+wait 1
+up LeftMouseButton
+up LeftControl
+wait 0.2
+parts 8
+is 0 marked
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+parts 11
+key Escape
+is mode Look
+
+# Holding the button paints everything that is pointed at.
+key X
+click Swatch.SwatchDesc_Slot1_C
+is mode Customize
+aim 0 -500 50
+wait 0.3
+down LeftMouseButton
+wait 0.3
+aim 0 -560 320
+wait 0.3
+up LeftMouseButton
+shot dismantling-2-painted
+# With the filter it stays off the belts.
+key G
+is Splitter_C"
+aim 440 -500 340
+wait 0.3
+is Belt
+key LeftMouseButton
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+save undone
+wait 1
+same undone
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+save painted
+key G
+is only ""
+key Escape
+is mode Menu
+wait 0.3
+key Escape
+is mode Look
+
+# The menu and the tools for selecting end a hold, also when the button stays down.
+aim 0 -500 50
+key F
+is mode Dismantle
+wait 0.5
+down LeftMouseButton
+wait 0.4
+holds yes
+key Q
+is mode Menu
+holds no
+wait 0.8
+key Escape
+wait 1.2
+holds no
+up LeftMouseButton
+parts 11
+
+# So does taking something else in hand, and nothing gets built or taken away by the button that is still down.
+aim 0 -500 50
+key F
+is mode Dismantle
+wait 0.5
+down LeftMouseButton
+wait 0.4
+holds yes
+key MiddleMouseButton
+is mode Build
+holds no
+wait 1
+up LeftMouseButton
+parts 11
+key Escape
+is mode Menu
+wait 0.3
+key Escape
+is mode Look
+# The button that was painting has to be pressed again to dismantle.
+key F
+is mode Dismantle
+wait 0.2
+key Escape
+is mode Look
+key X
+click Swatch.SwatchDesc_Slot1_C
+is mode Customize
+aim 0 -500 50
+wait 0.3
+down LeftMouseButton
+wait 0.3
+key F
+is mode Dismantle
+wait 1.2
+holds no
+parts 11
+up LeftMouseButton
+wait 0.2
+down LeftMouseButton
+wait 0.3
+holds yes
+up LeftMouseButton
+parts 11

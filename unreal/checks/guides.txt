@@ -1,0 +1,44 @@
+# Lines an assembler up with a splitter while Ctrl is held, first past nothing and then with a constructor in between. In a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+stand 1100 0 700
+take /Game/FactoryGame/Buildable/Factory/CA_Splitter/Build_ConveyorAttachmentSplitter.Build_ConveyorAttachmentSplitter_C
+aim 0 -1400 0
+wait 0.3
+key LeftMouseButton
+parts 1
+
+# An input of the assembler, 2 m aside of its middle, goes in line with the output of the splitter.
+take /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+aim 130 600 0
+wait 0.3
+ghost 100 600 0
+down LeftControl
+wait 0.3
+ghost 200 600 0
+shot guides-1-connection
+up LeftControl
+
+# A machine in between stops that line, so the middles line up.
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+aim 0 -700 0
+wait 0.3
+scroll 1
+wait 0.3
+key LeftMouseButton
+parts 2
+take /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+aim 130 600 0
+down LeftControl
+wait 0.3
+ghost 0 600 0
+is valid
+shot guides-2-blocked
+up LeftControl
+wait 0.3
+ghost 100 600 0

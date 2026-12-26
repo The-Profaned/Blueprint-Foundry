@@ -1,0 +1,86 @@
+# The ring of hotbar slots for a controller, on a copy of "2-3 Balancer".
+parts 11
+stand 600 -1500 1400
+aim 1200 -1200 0
+
+# In the build menu, Y opens it for the part under the cursor. The right stick points, and A puts the part there.
+key Gamepad_LeftShoulder
+see Menu.Search
+steer Menu.Category.Foundations
+key Gamepad_FaceButton_Bottom
+see Part.Build_Foundation_8x4_01_C
+wait 0.5
+steer Part.Build_Foundation_8x4_01_C
+wait 0.2
+key Gamepad_FaceButton_Top
+see Ring.Middle
+read Ring.Middle=Point at a slot for
+# The fourth slot, clockwise from the top.
+stick right 0.951 -0.309
+read Ring.Middle=in slot 4
+wait 0.3
+shot ring-1-placing
+tidy Ring.Middle
+# Holding A a little longer doesn't also click on the part.
+down Gamepad_FaceButton_Bottom
+gone Ring.Middle
+again Gamepad_FaceButton_Bottom
+wait 0.3
+again Gamepad_FaceButton_Bottom
+up Gamepad_FaceButton_Bottom
+wait 0.3
+see Menu.Search
+stick right 0 0
+# B goes back to the menu, and changes nothing.
+key Gamepad_FaceButton_Top
+see Ring.Middle
+key Gamepad_FaceButton_Right
+gone Ring.Middle
+see Menu.Search
+key Gamepad_FaceButton_Right
+gone Menu.Search
+wait 0.3
+is mode Look
+read Hud.Hints=The hotbar as a ring
+
+# In the room it is there while the button is held. Letting go takes what the stick points at.
+down Gamepad_LeftShoulder
+see Ring.Middle
+read Ring.Middle=Point at a slot with
+key Gamepad_DPad_Right
+read Ring.Middle=Row 2
+key Gamepad_DPad_Left
+read Ring.Middle=Row 1
+stick right 0 1
+read Ring.Middle=Power Pole Mk.1
+stick right 0 -1
+read Ring.Middle=Empty
+stick right 0.951 -0.309
+read Ring.Middle=Foundation
+wait 0.3
+shot ring-2-picking
+tidy Ring.Middle
+up Gamepad_LeftShoulder
+gone Ring.Middle
+stick right 0 0
+read Hud.Hand=Foundation
+is mode Build
+gone Menu.Search
+
+# The view stays where it is meanwhile, and a stick that is let go points at nothing.
+aim 1200 -1200 0
+wait 0.3
+ghost 1200 -1200 200 0
+down Gamepad_LeftShoulder
+see Ring.Middle
+stick right 1 0
+wait 0.5
+stick right 0 0
+wait 0.6
+read Ring.Middle=Point at a slot with
+up Gamepad_LeftShoulder
+gone Ring.Middle
+wait 0.3
+ghost 1200 -1200 200 0
+read Hud.Hand=Foundation
+parts 11

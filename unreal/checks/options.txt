@@ -1,0 +1,104 @@
+# The settings. A check doesn't save them, and always starts with the usual ones.
+message parts
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+wait 1
+shot options
+tidy
+gone Options.Mouse
+read Options.Volume=100
+click Options.Volume
+type 40
+key Enter
+read Options.Volume=40
+click Options.Detail.1
+click Options.Limit.60
+click Options.Sync.Off
+wait 1
+shot options-changed
+tidy
+click Options.Page.1
+read Options.Mouse=4
+read Options.View=90
+gone Options.Detail.1
+click Options.Mouse
+type 25
+key Enter
+# No more than the game has.
+read Options.Mouse=10
+click Options.View
+type 60
+key Enter
+read Options.View=60
+slide Options.MouseSlider End
+wait 0.3
+click Options.Sprint.0
+click Options.Crouch.0
+click Options.Invert.1
+click Options.Rows.0
+wait 0.3
+shot options-moving
+tidy
+click Options.Page.2
+gone Options.Mouse
+# Which side faces the player only matters once parts turn to them.
+gone Options.Offset.90
+click Options.Facing.2
+click Options.Offset.90
+click Options.OneClick.1
+click Options.Apart.1
+click Options.SampleColors.0
+# Another color for a part that is about to be dismantled, and there and back for one that fits.
+click Options.Color.8
+click Options.Usual
+read Options.ColorCode=#00D3FF
+# Only signs can be brighter than the screen, and have numbers for that.
+gone Options.BrightnessNumber
+click Options.Preview.3
+read Options.ColorCode=#FF7700
+click Options.Color.11
+wait 0.3
+shot options-building
+tidy
+click Options.Facing.0
+gone Options.Offset.90
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+wait 1
+shot medium-detail
+# The wheel goes to the hotbar rows the other way around now, from the first to the last.
+read Hud.Row=1
+down LeftAlt
+wheel Hud.Crosshair 1
+wait 0.3
+up LeftAlt
+read Hud.Row=10
+# C once is enough to stay low, and again to stand up.
+key C
+wait 0.5
+shot low
+key C
+wait 0.5
+key F
+wait 0.5
+shot dismantle-color
+key F
+wait 0.3
+# So does the key for sprinting: it goes on after a stop.
+feet 5000 0 5 0 0
+wait 0.5
+key LeftShift
+down W
+wait 0.7
+moves 900 20
+up W
+wait 0.5
+moves 0 5
+down W
+wait 0.7
+moves 900 20
+up W

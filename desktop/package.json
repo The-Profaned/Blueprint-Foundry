@@ -1,0 +1,46 @@
+{
+  "name": "satisfactory-blueprint-designer-desktop",
+  "productName": "Blueprint Designer",
+  "version": "0.1.0",
+  "description": "Edits Satisfactory blueprints outside the game",
+  "author": "The-Profaned",
+  "private": true,
+  "type": "module",
+  "main": "app/main.cjs",
+  "scripts": {
+    "build": "tsc --noEmit -p . && npm --prefix .. run build && vite build -c vite.config.ts && node -e \"fs.cpSync('../dist', 'app/web', { recursive: true })\"",
+    "start": "npm run build && electron .",
+    "package": "npm run build && electron-builder --win --x64",
+    "smoke": "node smoke.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1"
+  },
+  "build": {
+    "appId": "io.github.the-profaned.blueprint-designer",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "publish": null,
+    "files": [
+      "app/**"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "resources/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Blueprint-Designer-Setup-${version}.${ext}"
+    }
+  }
+}

@@ -1,0 +1,264 @@
+# A controller, on a copy of "2-3 Balancer". Its buttons are keys, and "stick" and "steer" move its sticks.
+parts 11
+
+# The right stick turns the player a quarter to the right, and the left one walks that way.
+feet -1200 -1200 5 0 0
+wait 0.5
+stick right 1 0
+wait 1
+stick right 0 0
+stick left 0 1
+wait 0.8
+stick left 0 0
+wait 0.3
+near -1200 -800 300
+# Pushed halfway between its dead zone and its end, it walks at half the speed.
+feet 5000 0 5 0 0
+wait 0.5
+stick left 0 0.6
+wait 0.5
+moves 250 15
+stick left 0 1
+wait 0.5
+moves 500 15
+stick left 0 0
+wait 0.5
+moves 0 5
+# Forward is ahead, and to the right is to the right.
+near 5400 0 200
+stick left 1 0
+wait 0.8
+stick left 0 0
+wait 0.4
+near 5400 400 250
+feet -1200 -1200 5 0 0
+wait 0.3
+# The help names the buttons, until a key is pressed.
+read Hud.Hints=LB
+shot controller-1-walked
+tidy
+key LeftControl
+read Hud.Hints=Q
+
+# A tap on the left shoulder opens the build menu. The left stick moves the cursor, and A clicks.
+key Gamepad_LeftShoulder
+see Menu.Search
+steer Menu.Category.Foundations
+key Gamepad_FaceButton_Bottom
+see Part.Build_Foundation_8x4_01_C
+wait 0.5
+steer Part.Build_Foundation_8x4_01_C
+shot controller-2-menu
+tidy
+key Gamepad_FaceButton_Bottom
+gone Menu.Search
+see Hud.Hand
+
+# The cross turns the part, and the right trigger places it.
+stand 600 -1500 1400
+aim 1200 -1200 0
+wait 0.3
+ghost 1200 -1200 200 0
+is valid
+key Gamepad_DPad_Right
+wait 0.3
+ghost 1200 -1200 200 45
+felt Rotate
+key Gamepad_DPad_Left
+wait 0.3
+ghost 1200 -1200 200 0
+felt Rotate
+key Gamepad_RightTrigger
+parts 12
+felt Build
+shot controller-3-placed
+
+# Held, the trigger locks the part where it is. The cross nudges it then, or up and down with the right shoulder.
+aim -1200 -1200 0
+wait 0.3
+ghost -1200 -1200 200 0
+down Gamepad_RightTrigger
+wait 0.8
+up Gamepad_RightTrigger
+is locked
+read Hud.Hints=Hold RT
+wait 0.3
+shot controller-4-locked
+tidy Hud.Hints
+parts 12
+down Gamepad_RightShoulder
+key Gamepad_DPad_Up
+up Gamepad_RightShoulder
+wait 0.3
+ghost -1200 -1200 300 0
+down Gamepad_RightTrigger
+wait 0.8
+up Gamepad_RightTrigger
+is loose
+parts 12
+
+# B is C when it is held, and keeps the part.
+down Gamepad_FaceButton_Right
+wait 0.5
+up Gamepad_FaceButton_Right
+see Hud.Hand
+
+# Back: out of the menu, and then out of build mode.
+key Gamepad_LeftShoulder
+see Menu.Search
+key Gamepad_FaceButton_Right
+gone Menu.Search
+key Gamepad_LeftShoulder
+see Menu.Search
+key Gamepad_FaceButton_Right
+gone Menu.Search
+wait 0.3
+is mode Look
+
+# The trigger with X takes the same part. Dismantling is felt from the moment that the trigger is held.
+stand 0 -1300 500
+aim 0 -500 50
+wait 0.3
+felt None
+down Gamepad_RightTrigger
+key Gamepad_FaceButton_Left
+up Gamepad_RightTrigger
+is mode Build
+felt Sample
+key Gamepad_LeftTrigger
+is mode Dismantle
+aim 0 -500 50
+wait 0.3
+down Gamepad_RightTrigger
+wait 0.3
+felt Dismantle
+wait 0.8
+up Gamepad_RightTrigger
+parts 11
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+parts 12
+key Gamepad_LeftTrigger
+is mode Look
+stand 600 -1500 1400
+aim 1200 1200 0
+
+# A saved blueprint in hand: its build mode, turning, locking and nudging. B goes back to the blueprints.
+hold 2-3 Balancer
+read Hud.Hand=Build mode: Default
+read Hud.Hints=D-pad down
+key Gamepad_DPad_Down
+read Hud.Hand=Build mode: Blueprint Snap
+down Gamepad_DPad_Down
+wait 0.5
+see Hud.Modes
+key Gamepad_RightStick_Down
+read Hud.Hand=Build mode: Auto Connect
+key Gamepad_RightStick_Up
+up Gamepad_DPad_Down
+gone Hud.Modes
+read Hud.Hand=Build mode: Blueprint Snap
+key Gamepad_DPad_Right
+wait 0.3
+down Gamepad_RightTrigger
+wait 0.8
+up Gamepad_RightTrigger
+read Hud.Hand=Locked
+read Hud.Hints=Nudge, with RB for height
+key Gamepad_DPad_Down
+wait 0.3
+read Hud.Hand=Build mode: Blueprint Snap
+shot controller-5-blueprint
+tidy Hud.Hints
+parts 12
+key Gamepad_FaceButton_Right
+see Menu.Search
+key Gamepad_FaceButton_Right
+gone Menu.Search
+wait 0.3
+is mode Look
+
+# Undoing is a tap on Y, and holding it does it again. The game has no buttons for these.
+key Gamepad_FaceButton_Top
+parts 11
+down Gamepad_FaceButton_Top
+wait 0.8
+up Gamepad_FaceButton_Top
+parts 12
+key Gamepad_FaceButton_Top
+parts 11
+
+# Selecting: the cross starts it, the trigger selects, and the right shoulder adds.
+read Hud.Hints=Select parts
+key Gamepad_DPad_Down
+tool Selecting
+read Hud.Hints=Select every part
+stand 0 -1300 500
+aim 0 -500 50
+wait 0.3
+key Gamepad_RightTrigger
+tool 1 part selected
+read Hud.Hints=Move them
+wait 0.3
+shot controller-6-selected
+tidy
+key Gamepad_DPad_Up
+tool 11 parts selected
+# The panel gets a cursor, and B takes it back to the room.
+key Gamepad_RightThumbstick
+wait 0.5
+shot controller-7-panel
+key Gamepad_FaceButton_Right
+wait 0.3
+key Gamepad_FaceButton_Right
+tool Selecting
+# A copy, put down with the trigger, and taken back.
+key Gamepad_RightTrigger
+tool 1 part selected
+key Gamepad_DPad_Left
+tool Copying 1 part
+read Hud.Hints=Put them down
+stand 0 -2500 900
+aim 0 -1300 0
+wait 0.5
+shot controller-8-copy
+tidy
+key Gamepad_RightTrigger
+parts 12
+tool selected
+key Gamepad_FaceButton_Top
+parts 11
+# Removing is a longer press, so that a tap on the stick's button removes nothing.
+stand 0 -1300 500
+aim 0 -500 50
+wait 0.3
+key Gamepad_RightTrigger
+tool 1 part selected
+down Gamepad_RightThumbstick
+wait 0.8
+up Gamepad_RightThumbstick
+parts 10
+key Gamepad_FaceButton_Top
+parts 11
+key Gamepad_DPad_Down
+is mode Look
+read Hud.Hints=Select parts
+# Holding the View button saves, and a tap hides the help.
+key Gamepad_Special_Left
+gone Hud.Hints
+key Gamepad_Special_Left
+see Hud.Hints
+down Gamepad_Special_Left
+wait 0.8
+up Gamepad_Special_Left
+message Saved
+see Hud.Hints
+
+# The menu button opens the blueprints, and closes them.
+key Gamepad_Special_Right
+see Open.Continue
+key Gamepad_FaceButton_Right
+gone Open.Continue

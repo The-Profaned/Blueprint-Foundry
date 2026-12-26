@@ -1,0 +1,30 @@
+# Opening a file never leaves the player inside a part, not even with one where they start. On a copy of "2-3 Balancer".
+message parts
+stand -1200 -1500 900
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+aim -1200 0 0
+wait 0.3
+ghost -1200 0 200
+key LeftMouseButton
+parts 12
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+is mode None
+down LeftControl
+key S
+up LeftControl
+message Saved
+wait 0.5
+drag 2-3 Balancer (edited).sbp
+drop
+message 12 parts
+wait 1
+# In front of it, and stopped by its side.
+near -1950 0 5 0
+down W
+wait 1
+up W
+wait 0.3
+near -1640 0 5 0

@@ -1,0 +1,308 @@
+# Sorting saved blueprints into categories and subcategories. Starts on a copy of "2-3 Balancer", which has 11 parts.
+parts 11
+wait 5
+look -1500 -1300 700 -1000 -1000 0
+
+# Without categories the tab has one list.
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+see Menu.World.Test World
+read Menu.Group=Test World
+gone Menu.Unsorted
+gone Menu.AddShelf
+gone Menu.Cogwheel.*
+click Menu.Edit
+see Menu.AddShelf
+read Menu.Group=Add a category on the left
+wait 1
+shot categories-01-none
+tidy
+
+# The cogwheel of a blueprint leads to removing it. Esc, Enter, a right click and the first answer keep it.
+click Menu.Cogwheel.2Belt Platform
+see Menu.RemoveBlueprint
+read Question=2Belt Platform
+wait 0.5
+shot categories-01-cogwheel
+tidy Question
+key Escape
+gone Menu.RemoveBlueprint
+click Menu.Cogwheel.2Belt Platform
+click Menu.RemoveBlueprint
+see Menu.Sure.Delete
+gone Menu.RemoveBlueprint
+read Question=Delete "2Belt Platform" from the world "Test World"?
+wait 0.5
+shot categories-01-sure
+tidy Question
+key Enter
+gone Menu.Sure.Delete
+click Menu.Cogwheel.2Belt Platform
+see Menu.RemoveBlueprint
+rightclick Menu.RemoveBlueprint
+gone Menu.RemoveBlueprint
+click Menu.Cogwheel.2Belt Platform
+click Menu.KeepBlueprint
+gone Menu.KeepBlueprint
+see Menu.AddShelf
+see Blueprint.2Belt Platform
+
+# What is added gets its name next. The menu's own keys are letters, digits and spaces here.
+click Menu.AddShelf
+see Menu.ShelfName
+wait 0.5
+type Quick 3 x
+key Enter
+see Menu.Shelf.Quick 3 x
+see Menu.Search
+read Menu.Empty=This category is empty
+wait 0.5
+shot categories-02-empty
+tidy
+click Menu.AddGroup
+see Menu.GroupName.New subcategory
+wait 0.5
+type Coal
+key Enter
+see Menu.Group.Coal
+click Menu.AddGroup
+see Menu.GroupName.New subcategory
+wait 0.5
+type Fuel
+# A click on something else keeps what was typed, and still counts.
+click Menu.AddGroup
+see Menu.Group.Fuel
+see Menu.GroupName.New subcategory
+wait 0.5
+type never mind
+key Escape
+see Menu.Search
+see Menu.Group.New subcategory
+gone Menu.Group.never mind
+
+# No name twice.
+click Menu.GroupName.New subcategory
+key ctrl+A
+type coal
+key Enter
+message already
+see Menu.GroupName.New subcategory
+wait 0.5
+shot categories-03-refused-name
+tidy
+click Menu.ShelfName
+key ctrl+A
+type Power
+key Enter
+see Menu.Shelf.Power
+gone Menu.Shelf.Quick 3 x
+click Menu.ShelfIcon
+see Menu.IconSearch
+type heart
+see Menu.IconTile.602
+wait 1
+shot categories-04-icon
+tidy Menu.Icons
+click Menu.IconTile.602
+gone Menu.IconSearch
+wait 1
+shot categories-05-subcategories
+tidy
+
+# On a category, a blueprint goes to the first subcategory.
+click Menu.Unsorted
+see Blueprint.2Belt Platform
+wait 0.5
+pull Blueprint.2Belt Platform
+hover Menu.Shelf.Power
+wait 0.5
+shot categories-06-dragging
+release
+gone Blueprint.2Belt Platform
+wait 0.5
+shot categories-07-not-sorted
+tidy
+pull Blueprint.Double rail
+hover Menu.Shelf.Power
+release
+gone Blueprint.Double rail
+click Menu.Shelf.Power
+read Menu.Group.Coal=2Belt Platform
+read Menu.Group.Coal=Double rail
+pull Blueprint.2Belt Platform
+hover Menu.Group.Fuel
+wait 0.5
+shot categories-08-to-another
+release
+read Menu.Group.Fuel=2Belt Platform
+see Menu.Search
+
+# Dropped beside everything, or let go of with Esc, it stays.
+pull Blueprint.2Belt Platform
+hover Menu.Detail
+release
+wait 0.5
+read Menu.Group.Fuel=2Belt Platform
+pull Blueprint.2Belt Platform
+hover Menu.Group.Coal
+key Escape
+release
+wait 0.5
+see Menu.Search
+read Menu.Group.Fuel=2Belt Platform
+pull Blueprint.Double rail
+hover Menu.Unsorted
+release
+gone Blueprint.Double rail
+click Menu.Unsorted
+see Blueprint.Double rail
+click Menu.Shelf.Power
+
+# Only what is empty can be removed.
+click Menu.RemoveGroup.Fuel
+message still has 1 blueprint
+see Menu.Group.Fuel
+click Menu.RemoveShelf
+message "Power" still has 1 blueprint
+see Menu.Shelf.Power
+wait 0.5
+shot categories-09-not-removed
+tidy
+click Menu.RemoveGroup.New subcategory
+gone Menu.Group.New subcategory
+click Menu.AddShelf
+see Menu.Shelf.New category
+wait 0.5
+key Enter
+click Menu.RemoveShelf
+gone Menu.Shelf.New category
+see Menu.Group.Fuel
+
+# Without editing it only shows them.
+click Menu.Edit
+gone Menu.AddShelf
+gone Menu.RemoveShelf
+gone Menu.GroupName.Fuel
+read Menu.Group.Fuel=2Belt Platform
+wait 1
+shot categories-10-done
+tidy
+# The search looks in all of them.
+key SpaceBar
+type b
+see Blueprint.2Belt Platform
+see Blueprint.2-3 Balancer
+wait 0.5
+shot categories-11-search
+tidy
+key Escape
+see Menu.Group.Fuel
+
+# It is all there after closing the menu.
+key Escape
+gone Menu.Search
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+read Menu.Group.Fuel=2Belt Platform
+see Menu.Group.Coal
+click Menu.Unsorted
+gone Blueprint.2Belt Platform
+click Menu.Shelf.Power
+click Blueprint.2Belt Platform
+gone Menu.Search
+read Hud.Hand=4 parts
+wait 0.5
+# It is alone in its subcategory, so E has no other to take.
+key E
+quiet
+wait 0.3
+read Hud.Hand=2Belt Platform
+down E
+see Wheel.0
+gone Wheel.1
+up E
+gone Wheel.0
+wait 0.3
+key RightMouseButton
+read Menu.Group.Fuel=2Belt Platform
+key Escape
+gone Menu.Search
+
+# A blueprint that is being saved can go into one at once.
+key O
+see Open.Setup
+wait 1
+click Open.Setup
+see Setup.World.Test World
+wait 1
+click Setup.World.Test World
+see Setup.Category.Not sorted
+click Setup.Category.Power / Coal
+wait 1
+shot categories-12-saving
+tidy
+click Setup.Save
+gone Setup.Name
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+read Menu.Group.Coal=2-3 Balancer (edited)
+key Escape
+gone Menu.Search
+wait 1
+
+# And after starting the program again.
+reopen
+see Open.New.1
+wait 2
+click Open.New.1
+gone Open.New.1
+parts 0
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+see Menu.Shelf.Power
+read Menu.Group.Fuel=2Belt Platform
+read Menu.Group.Coal=2-3 Balancer (edited)
+wait 1
+shot categories-13-next-time
+tidy
+key Escape
+gone Menu.Search
+
+# One that is saved over a blueprint doesn't take it out of its category.
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x1_01.Build_Foundation_8x1_01_C
+look -600 -600 800 0 0 0
+wait 0.3
+is valid
+key LeftMouseButton
+parts 1
+key Escape
+see Menu.Search
+key Escape
+gone Menu.Search
+key O
+see Open.Setup
+wait 1
+click Open.Setup
+see Setup.World.Test World
+wait 1
+click Setup.World.Test World
+see Setup.Category.Not sorted
+click Setup.Name
+key ctrl+A
+type 2Belt Platform
+click Setup.Save
+see Setup.Replace
+click Setup.Replace
+gone Setup.Name
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+read Menu.Group.Fuel=2Belt Platform
+wait 1
+read Menu.Group.Fuel=2Belt Platform
+key Escape
+gone Menu.Search

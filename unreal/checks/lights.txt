@@ -1,0 +1,120 @@
+# Lights and light panels, in a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+
+take /Game/FactoryGame/Buildable/Factory/LightsControlPanel/Build_LightsControlPanel.Build_LightsControlPanel_C
+look 0 -700 500 0 0 0
+hands Light Control Panel | Default | new | valid | 1 | *
+click Hud.Crosshair
+parts 1
+take /Game/FactoryGame/Buildable/Factory/StreetLight/Build_StreetLight.Build_StreetLight_C
+look 800 -700 500 800 0 0
+hands Street Light | Default | new | valid | 1 | *
+click Hud.Crosshair
+parts 2
+look -800 -700 500 -800 0 0
+hands Street Light | Default | new | valid | 1 | *
+click Hud.Crosshair
+parts 3
+
+# A wire from the light connector of the panel to the first light.
+take /Game/FactoryGame/Buildable/Factory/PowerLine/Build_PowerLine.Build_PowerLine_C
+look 80 -400 300 80 0 272
+wait 0.5
+shot wire-1
+hands Power Line | * | new | valid | * | *
+read Hud.Hint=to change it. Right click goes back.
+click Hud.Crosshair
+look 800 -900 700 800 0 850
+wait 0.5
+shot wire-2
+hands Power Line | * | started | valid | * | *
+click Hud.Crosshair
+parts 4
+wait 0.5
+key Escape
+wait 0.3
+key Escape
+look 0 -1200 600 0 0 400
+wait 0.5
+shot wired
+
+# The panel sets the light on its wire, and not the other one.
+look 0 -400 250 0 0 150
+read Hud.Machine=Light Control Panel
+wait 0.5
+shot look
+tidy
+key E
+see Device.Intensity
+read Device.Intensity=100
+read Device.Lights=Every change here goes to the 1 light wired to its light connector.
+click Device.Color.4
+click Device.NightOnly.1
+click Device.Intensity
+key ctrl+A
+type 5
+key Enter
+read Device.Intensity=10
+click Device.Intensity
+key ctrl+A
+type 35
+key Enter
+wait 0.5
+shot panel
+tidy
+key Escape
+gone Device.Intensity
+look 800 -300 200 800 0 200
+read Hud.Machine=Street Light
+wait 0.5
+key E
+read Device.Intensity=35
+wait 0.5
+shot light-on-wire
+tidy
+key Escape
+gone Device.Intensity
+look -800 -300 200 -800 0 200
+read Hud.Machine=Street Light
+wait 0.5
+key E
+read Device.Intensity=100
+
+# One undo takes the change back for both.
+key Escape
+gone Device.Intensity
+wait 0.3
+down LeftControl
+key Z
+up LeftControl
+look 800 -300 200 800 0 200
+read Hud.Machine=Street Light
+wait 0.5
+key E
+read Device.Intensity=10
+key Escape
+gone Device.Intensity
+wait 0.3
+
+# Another panel has lights of its own, here none.
+take /Game/FactoryGame/Buildable/Factory/LightsControlPanel/Build_LightsControlPanel.Build_LightsControlPanel_C
+look 0 200 500 0 900 0
+hands Light Control Panel | Default | new | valid | 1 | *
+click Hud.Crosshair
+parts 5
+key Escape
+wait 0.3
+key Escape
+look 0 500 250 0 900 150
+read Hud.Machine=Light Control Panel
+wait 0.5
+key E
+read Device.Lights=No lights are wired to its light connector.
+key Escape
+gone Device.Lights

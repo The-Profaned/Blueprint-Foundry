@@ -1,0 +1,482 @@
+# Rails, a train station, hypertubes and floor holes, in the largest designer.
+message parts
+key O
+see Open.New.3
+wait 1
+click Open.New.3
+gone Open.New.3
+parts 0
+# Two tracks, the second in a bend, with a buffer stop and a signal.
+stand -1000 -900 1300
+take /Game/FactoryGame/Buildable/Factory/Train/Track/Build_RailroadTrack.Build_RailroadTrack_C
+aim -2000 -2000 0
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+aim -300 -2000 0
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+is mode
+parts 1
+aim -300 -2000 20
+wait 0.3
+is mode
+key RightMouseButton
+wait 0.2
+aim -300 -2000 20
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+stand 200 -1000 1300
+aim 1700 -2000 0
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+key RightMouseButton
+wait 0.2
+is mode
+parts 2
+take /Game/FactoryGame/Buildable/Factory/Train/EndStop/Build_RailroadEndStop.Build_RailroadEndStop_C
+stand 1200 -1000 900
+aim 1680 -2000 20
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is mode
+parts 3
+take /Game/FactoryGame/Buildable/Factory/Train/Signal/Build_RailroadBlockSignal.Build_RailroadBlockSignal_C
+stand -300 -1200 900
+aim -300 -2000 20
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is mode
+parts 4
+shot big-01-rails
+# A station.
+stand -1400 0 1700
+take /Game/FactoryGame/Buildable/Factory/Train/Station/Build_TrainStation.Build_TrainStation_C
+aim 500 500 0
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is mode
+parts 6
+shot big-02-station
+# Floors with a hole for each kind of line.
+stand -900 300 1300
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x2_01.Build_Foundation_8x2_01_C
+aim -1600 -400 0
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+aim -1600 400 0
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+aim -1600 1200 0
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+parts 9
+take /Game/FactoryGame/Buildable/Factory/FoundationPassthrough/Build_FoundationPassthrough_Lift.Build_FoundationPassthrough_Lift_C
+aim -1600 -400 200
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+take /Game/FactoryGame/Buildable/Factory/FoundationPassthrough/Build_FoundationPassthrough_Pipe.Build_FoundationPassthrough_Pipe_C
+aim -1600 400 200
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+take /Game/FactoryGame/Buildable/Factory/FoundationPassthrough/Build_FoundationPassthrough_Hypertube.Build_FoundationPassthrough_Hypertube_C
+aim -1600 1200 200
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+parts 12
+shot big-03-holes
+# A line up from each hole.
+take /Game/FactoryGame/Buildable/Factory/ConveyorLiftMk2/Build_ConveyorLiftMk2.Build_ConveyorLiftMk2_C
+aim -1600 -400 200
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+aim -1600 -400 1000
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is mode
+parts 13
+take /Game/FactoryGame/Buildable/Factory/Pipeline/Build_Pipeline.Build_Pipeline_C
+aim -1600 400 200
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+aim -1200 400 200
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+aim -1200 400 700
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is mode
+key RightMouseButton
+wait 0.2
+parts 15
+# A hypertube over supports, with a way in at its end. It has no way into the floor hole yet: no saved file shows how the game joins them.
+stand -1000 800 1200
+take /Game/FactoryGame/Buildable/Factory/PipeHyper/Build_PipeHyper.Build_PipeHyper_C
+aim -2000 2000 0
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+aim -2000 2000 100
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+aim -600 2000 0
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+aim -600 2000 100
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is mode
+key RightMouseButton
+wait 0.2
+is loose
+parts 18
+take /Game/FactoryGame/Buildable/Factory/PipeHyperStart/Build_PipeHyperStart.Build_PipeHyperStart_C
+aim -640 2000 180
+wait 0.3
+is valid
+ghost -791 2000 75 180
+is mode
+key LeftMouseButton
+wait 0.2
+is mode
+shot big-04-lines
+parts 19
+# All of it undone and redone, saved, and opened again.
+key Escape
+wait 0.5
+key Escape
+wait 0.5
+is mode Look
+save before
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+parts 0
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+parts 19
+save after
+wait 1
+key O
+see Open.Setup
+click Open.Setup
+see Setup.World.Test World
+wait 1
+click Setup.World.Test World
+click Setup.Name
+key ctrl+A
+type Big station
+shot big-05-save
+tidy
+click Setup.Save
+message Saved
+gone Setup.Name
+wait 6
+key O
+see Open.Quit
+wait 0.5
+click Open.Quit
+exits
+reopen
+see Open.Search
+see Open.Blueprint.Big station
+wait 1
+click Open.Blueprint.Big station
+gone Open.Search
+parts 19
+wait 6
+stand 2000 2000 1900
+aim -600 -400 0
+wait 2
+shot big-06-another-day
+save again
+wait 1

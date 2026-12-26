@@ -1,0 +1,37 @@
+# Whether a truck station fills vehicles, and what it does with another fuel. Starts on a copy of "2-3 Balancer".
+parts 11
+stand -200 900 900
+take /Game/FactoryGame/Buildable/Factory/TruckStation/Build_TruckStation.Build_TruckStation_C
+aim 0 -700 0
+wait 0.3
+key LeftMouseButton
+parts 12
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+
+visit Build_TruckStation_C
+wait 1
+read Hud.Machine=Truck Station
+key E
+wait 1
+see Device.Loading.0
+click Device.Loading.0
+click Device.ReplacesFuel.0
+quiet
+wait 0.3
+shot truck-station
+tidy
+key Escape
+gone Device.Loading.0
+
+# The fuel was the last change. The other one stays.
+down LeftControl
+key Z
+up LeftControl
+wait 0.5
+key E
+wait 1
+shot truck-station-undone
+key Escape

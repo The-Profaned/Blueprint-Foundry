@@ -1,0 +1,101 @@
+# What holograms do besides snapping: steep surfaces, moving apart, turning with the player, one click, and where a jump pad throws. In a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+stand 0 -1300 1300
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+aim 800 800 0
+wait 0.3
+key LeftMouseButton
+parts 1
+# A machine stands on it, but not against its side.
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+aim 800 400 200
+wait 0.3
+is Surface is too uneven!
+aim 800 800 400
+wait 0.3
+is valid
+aim -800 0 0
+wait 0.3
+is valid
+key LeftMouseButton
+parts 2
+# With Ctrl the next one goes right beside it.
+aim -400 0 0
+wait 0.3
+is blocked
+down LeftControl
+wait 0.3
+shot holograms-1-apart
+is valid
+key LeftMouseButton
+up LeftControl
+parts 3
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+is mode Look
+# The options. Turned with the player, the side of a machine is towards them.
+key O
+click Open.Options
+see Options.Back
+wait 1
+click Options.Page.2
+click Options.Facing.2
+click Options.Apart.1
+click Options.OneClick.1
+wait 0.3
+shot holograms-2-options
+click Options.Back
+click Open.Continue
+gone Open.Continue
+stand 0 0 1300
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+aim 0 -1200 0
+wait 0.3
+ghost 0 -1200 0 -90
+aim 1300 -900 0
+wait 0.3
+ghost 1300 -900 0 0
+# One press and letting go builds a pole, as high as is looked at then.
+take /Game/FactoryGame/Buildable/Factory/ConveyorPole/Build_ConveyorPole.Build_ConveyorPole_C
+aim 1200 -300 0
+wait 0.3
+down LeftMouseButton
+wait 0.3
+aim 1200 -300 520
+wait 0.3
+is now 5 m
+parts 3
+up LeftMouseButton
+parts 4
+is loose
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+is mode Look
+# A jump pad shows where it throws.
+key O
+click Open.Options
+see Options.Back
+wait 1
+click Options.Page.2
+click Options.Facing.0
+click Options.OneClick.0
+click Options.Back
+click Open.Continue
+gone Open.Continue
+stand -1300 -300 900
+take /Game/FactoryGame/Buildable/Factory/JumpPad/Build_JumpPadAdjustable.Build_JumpPadAdjustable_C
+aim -1300 1200 0
+wait 0.3
+is loose
+shot holograms-3-jump
+lands -1300 7957 -100

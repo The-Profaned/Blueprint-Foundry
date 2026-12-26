@@ -1,0 +1,18 @@
+# B turns the flashlight on and off. Compare the pictures.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+stand 0 0 400
+aim 60 0 0
+wait 0.3
+shot flashlight-1-off
+key B
+wait 0.3
+shot flashlight-2-on
+key B
+wait 0.3
+shot flashlight-3-off

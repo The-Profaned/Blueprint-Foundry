@@ -1,0 +1,50 @@
+# A personnel elevator: its two stops, a third between them, one turned, and all taken away. On a copy of "2-3 Balancer".
+parts 11
+stand 0 1100 300
+take /Game/FactoryGame/Buildable/Factory/Elevator/Build_Elevator.Build_Elevator_C
+aim 1200 1100 0
+wait 0.3
+is 3 holograms
+ghost 1200 1100 0 0
+key LeftMouseButton
+parts 11
+is started
+aim 1200 1100 1500
+wait 0.3
+is now 15 m
+shot elevator-1-height
+scroll 1
+wait 0.3
+key LeftMouseButton
+parts 14
+is loose
+
+take /Game/FactoryGame/Buildable/Factory/Elevator/Build_ElevatorFloorStop.Build_ElevatorFloorStop_C
+aim 800 1100 720
+wait 0.3
+ghost 1200 1100 700
+shot elevator-2-stop
+key LeftMouseButton
+parts 15
+# Pointing at a stop that is already there turns it.
+aim 800 1100 850
+wait 0.3
+is identical
+scroll 1
+wait 0.3
+is valid
+key LeftMouseButton
+parts 15
+wait 0.3
+is identical
+
+key F
+wait 0.3
+aim 800 1100 550
+wait 0.3
+shot elevator-3-red
+down LeftMouseButton
+wait 1.2
+up LeftMouseButton
+parts 11
+key Z

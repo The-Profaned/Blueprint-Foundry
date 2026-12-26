@@ -1,0 +1,29 @@
+# While the game runs, its saves aren't opened. Uses game-categories.sav, and screens.mjs says which program counts as the game.
+parts 11
+wait 5
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+see Menu.World.Test World
+see Menu.GameRuns
+gone Menu.Shelf.Logistics
+wait 1
+shot game-running-1
+tidy
+key Escape
+gone Menu.Search
+close
+exits
+
+# The game is closed now.
+reopen
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+wait 0.5
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+see Menu.Shelf.Logistics
+gone Menu.GameRuns

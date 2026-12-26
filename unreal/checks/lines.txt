@@ -1,0 +1,189 @@
+# Draws, changes and undoes one line of each kind with real clicks, in a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+
+# A belt between two poles, with a click on the start in between, which is refused.
+take /Game/FactoryGame/Buildable/Factory/ConveyorBeltMk1/Build_ConveyorBeltMk1.Build_ConveyorBeltMk1_C
+look -800 -450 600 -800 0 0
+hands Conveyor Belt Mk.1 | Default | new | valid | 2 | *
+click Hud.Crosshair
+look -800 -700 400 -800 0 100
+hands Conveyor Belt Mk.1 | Default | started | valid | 2 | *
+read Hud.Hint=The wheel turns the end, right click goes back.
+tidy Hud.Hint
+shot belt-hint
+click Hud.Crosshair
+look -790 -450 600 -790 0 0
+hands Conveyor Belt Mk.1 | Default | started | blocked | * | Move away from the start.
+click Hud.Crosshair
+message Move away
+look 0 -450 600 0 0 0
+hands Conveyor Belt Mk.1 | Default | started | valid | 3 | *
+click Hud.Crosshair
+look 0 -700 400 0 0 100
+hands Conveyor Belt Mk.1 | Default | started | valid | 3 | *
+click Hud.Crosshair
+parts 3
+key Escape
+
+# Pointing at it with another mark changes it.
+take /Game/FactoryGame/Buildable/Factory/ConveyorBeltMk4/Build_ConveyorBeltMk4.Build_ConveyorBeltMk4_C
+look -400 -500 500 -400 0 100
+hands Conveyor Belt Mk.4 | Default | new | valid | 1 | *
+shot belt-other-mark
+click Hud.Crosshair
+parts 3
+
+# A lift, which is changed by its shaft.
+take /Game/FactoryGame/Buildable/Factory/ConveyorLiftMk2/Build_ConveyorLiftMk2.Build_ConveyorLiftMk2_C
+look 900 -450 600 900 0 0
+click Hud.Crosshair
+look 900 -900 700 900 0 700
+hands Conveyor Lift Mk.2 | Default | started | valid | 1 | *
+click Hud.Crosshair
+parts 4
+take /Game/FactoryGame/Buildable/Factory/ConveyorLiftMk5/Build_ConveyorLiftMk5.Build_ConveyorLiftMk5_C
+look 900 -600 400 900 0 400
+hands Conveyor Lift Mk.5 | Default | new | valid | 1 | *
+click Hud.Crosshair
+parts 4
+
+# A pipe, in another build mode.
+take /Game/FactoryGame/Buildable/Factory/Pipeline/Build_Pipeline.Build_Pipeline_C
+key R
+hands Pipeline Mk.1 | Auto 2D | new | * | * | *
+look -800 -1250 600 -800 -800 0
+click Hud.Crosshair
+look -800 -1500 400 -800 -800 100
+click Hud.Crosshair
+look 0 -1250 600 0 -800 0
+hands Pipeline Mk.1 | Auto 2D | started | valid | 3 | *
+click Hud.Crosshair
+look 0 -1500 400 0 -800 100
+click Hud.Crosshair
+parts 7
+wait 1
+shot lines
+
+# A splitter cuts the belt in two. A pump is turned around its pipe with the wheel before it does.
+take /Game/FactoryGame/Buildable/Factory/CA_Splitter/Build_ConveyorAttachmentSplitter.Build_ConveyorAttachmentSplitter_C
+look -400 -500 500 -400 0 100
+hands Conveyor Splitter | Default | new | valid | 1 | *
+click Hud.Crosshair
+parts 9
+take /Game/FactoryGame/Buildable/Factory/PipePump/Build_PipelinePump.Build_PipelinePump_C
+look -400 -1300 500 -400 -800 210
+hands Pipeline Pump Mk.1 | Default | new | valid | 1 | *
+click Hud.Crosshair
+hands Pipeline Pump Mk.1 | Default | started | valid | 1 | *
+wheel Hud.Crosshair 1
+wait 0.3
+click Hud.Crosshair
+parts 11
+# With nothing in hand, so that the two parts can be seen.
+key Escape
+wait 0.5
+key Escape
+wait 0.5
+look 500 -1300 700 -400 -550 100
+wait 1
+shot on-lines
+
+# A lift up from a floor hole.
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x2_01.Build_Foundation_8x2_01_C
+look -1200 500 700 -1200 1200 0
+wait 0.5
+click Hud.Crosshair
+parts 12
+take /Game/FactoryGame/Buildable/Factory/FoundationPassthrough/Build_FoundationPassthrough_Lift.Build_FoundationPassthrough_Lift_C
+look -1200 700 800 -1200 1200 200
+wait 0.5
+click Hud.Crosshair
+parts 13
+take /Game/FactoryGame/Buildable/Factory/ConveyorLiftMk2/Build_ConveyorLiftMk2.Build_ConveyorLiftMk2_C
+look -1200 700 800 -1200 1200 200
+hands Conveyor Lift Mk.2 | Default | new | valid | 1 | *
+click Hud.Crosshair
+look -1200 300 700 -1200 1200 800
+hands Conveyor Lift Mk.2 | Default | started | valid | 1 | *
+click Hud.Crosshair
+parts 14
+wait 1
+shot floor-hole
+
+# A splitter cuts a lift in two, and a beam goes up, also seen from right in front.
+take /Game/FactoryGame/Buildable/Factory/CA_Splitter/Build_ConveyorAttachmentSplitter.Build_ConveyorAttachmentSplitter_C
+look 1200 -600 650 900 0 400
+hands Conveyor Splitter | Default | new | valid | 1 | *
+click Hud.Crosshair
+parts 16
+shot lift-splitter
+take /Game/FactoryGame/Prototype/Buildable/Beams/Build_Beam_Painted.Build_Beam_Painted_C
+look 400 600 700 400 1200 0
+hands Painted Beam | Default | new | valid | 1 | *
+click Hud.Crosshair
+look 400 100 900 400 1200 600
+wait 0.5
+hands Painted Beam | Default | started | valid | 1 | *
+click Hud.Crosshair
+parts 17
+shot beam
+down LeftControl
+key Z
+up LeftControl
+parts 16
+down LeftControl
+key Z
+up LeftControl
+parts 14
+
+# Ten steps back to nothing: the lift, the hole, the floor, the pump, the splitter, the pipe with its supports, the two lifts, the two belts.
+key Escape
+wait 0.5
+key Escape
+wait 0.5
+down LeftControl
+key Z
+up LeftControl
+parts 13
+down LeftControl
+key Z
+up LeftControl
+parts 12
+down LeftControl
+key Z
+up LeftControl
+parts 11
+down LeftControl
+key Z
+up LeftControl
+parts 9
+down LeftControl
+key Z
+up LeftControl
+parts 7
+down LeftControl
+key Z
+up LeftControl
+parts 4
+down LeftControl
+key Z
+up LeftControl
+wait 0.5
+down LeftControl
+key Z
+up LeftControl
+parts 3
+down LeftControl
+key Z
+up LeftControl
+wait 0.5
+down LeftControl
+key Z
+up LeftControl
+parts 0

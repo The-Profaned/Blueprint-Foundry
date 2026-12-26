@@ -1,0 +1,115 @@
+# What smart and programmable splitters let through each output. Starts on a copy of "2-3 Balancer".
+parts 11
+stand 200 1200 500
+take /Game/FactoryGame/Buildable/Factory/CA_SplitterSmart/Build_ConveyorAttachmentSplitterSmart.Build_ConveyorAttachmentSplitterSmart_C
+aim 1200 1200 0
+wait 0.3
+key LeftMouseButton
+parts 12
+take /Game/FactoryGame/Buildable/Factory/CA_SplitterProgrammable/Build_ConveyorAttachmentSplitterProgrammable.Build_ConveyorAttachmentSplitterProgrammable_C
+stand 600 -400 500
+aim 1200 -1000 0
+wait 0.3
+key LeftMouseButton
+parts 13
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+
+# A smart splitter has one for each output, and starts with everything at the center.
+visit Build_ConveyorAttachmentSplitterSmart_C
+wait 1
+read Hud.Machine=Smart Splitter
+key E
+wait 1
+see Splitter.Item.Left.1
+see Splitter.Item.Center.1
+see Splitter.Item.Right.1
+gone Splitter.Add.Left
+gone Splitter.Remove.Center.1
+shot smart-new
+tidy
+click Splitter.Item.Left.1
+see Splitter.IconSearch
+wait 0.3
+shot smart-items
+type iron plate
+wait 0.3
+gone Splitter.IconTile.Desc_Water_C
+click Splitter.IconTile.Desc_IronPlate_C
+wait 1
+gone Splitter.IconSearch
+click Splitter.Item.Right.1
+wait 0.3
+click Splitter.IconTile.Desc_Overflow_C
+wait 1
+# Esc clears the search, then closes the list, then the screen.
+click Splitter.Item.Center.1
+wait 0.3
+type water
+wait 0.3
+gone Splitter.IconTile.Desc_Water_C
+key Escape
+see Splitter.IconTile.Desc_Wildcard_C
+key Escape
+wait 0.3
+gone Splitter.IconSearch
+see Splitter.Item.Left.1
+shot smart-set
+tidy
+key Escape
+gone Splitter.Item.Left.1
+
+# A programmable one has a list for each output.
+visit Build_ConveyorAttachmentSplitterProgrammable_C
+wait 1
+key E
+wait 1
+see Splitter.Item.Center.1
+gone Splitter.Item.Left.1
+click Splitter.Add.Left
+wait 0.3
+type screw
+wait 0.3
+click Splitter.IconTile.Desc_IronScrew_C
+wait 1
+click Splitter.Add.Left
+wait 0.3
+type screw
+wait 0.3
+# Each item fits only once.
+gone Splitter.IconTile.Desc_IronScrew_C
+key ctrl+A
+type copper ingot
+wait 0.3
+click Splitter.IconTile.Desc_CopperIngot_C
+wait 1
+see Splitter.Item.Left.2
+click Splitter.Remove.Center.1
+wait 1
+gone Splitter.Item.Center.1
+shot programmable-set
+tidy
+# Two quick clicks take out two.
+click Splitter.Remove.Left.1
+click Splitter.Remove.Left.1
+wait 1
+gone Splitter.Item.Left.1
+click Splitter.Done
+wait 0.3
+gone Splitter.Name
+
+# Undo brings back what was removed, one at a time.
+down LeftControl
+key Z
+up LeftControl
+wait 0.5
+down LeftControl
+key Z
+up LeftControl
+wait 0.5
+key E
+wait 1
+see Splitter.Item.Left.2
+key Escape

@@ -1,0 +1,44 @@
+# The compass at the top, in a designer that stands unturned: north is -Y, where the computer is, and east +X.
+parts 11
+look 0 0 180 0 -1000 180
+see Hud.Compass.N
+gone Hud.Compass.E
+gone Hud.Compass.S
+gone Hud.Compass.W
+wait 9
+shot compass-1-north
+tidy
+# Between two of them, it shows both.
+look 0 0 180 1000 -1000 180
+see Hud.Compass.N
+see Hud.Compass.E
+gone Hud.Compass.S
+gone Hud.Compass.W
+look 0 0 180 1000 -300 180
+see Hud.Compass.E
+gone Hud.Compass.N
+shot compass-2-east
+tidy
+look 0 0 180 0 1000 180
+see Hud.Compass.S
+gone Hud.Compass.N
+gone Hud.Compass.E
+gone Hud.Compass.W
+# West is where the turn starts again from its other end.
+look 0 0 180 -1000 -100 180
+see Hud.Compass.W
+look 0 0 180 -1000 100 180
+see Hud.Compass.W
+look 0 0 180 -1000 1000 180
+see Hud.Compass.W
+see Hud.Compass.S
+# A message comes under it, and the build menu has the whole picture.
+key T
+see Hud.Message
+wait 0.3
+shot compass-3-message
+tidy
+key Q
+gone Hud.Compass
+key Q
+see Hud.Compass

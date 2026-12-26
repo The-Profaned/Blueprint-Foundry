@@ -1,0 +1,93 @@
+# How large and how dark the help is, a small cost list, and names in the wheels. A check doesn't save them, and always starts with the usual ones.
+parts 11
+take /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+stand 600 -1500 700
+aim 1200 -1200 0
+wait 0.5
+see Hud.Cost
+shot screen-1-usual
+tidy
+down E
+see Wheel.1
+wait 0.3
+shot screen-2-wheel
+tidy
+up E
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.Page.6
+read Options.HudSize=4.5
+read Options.TipSize=4.5
+read Options.Backdrop=0
+click Options.HudSize
+type 6
+key Enter
+read Options.HudSize=6
+click Options.Backdrop
+type 10
+key Enter
+read Options.Backdrop=10
+click Options.Contrast.1
+click Options.SmallCost.1
+click Options.Names.1
+wait 0.3
+shot screen-3-options
+tidy
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+take /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+wait 0.5
+see Hud.Cost
+shot screen-4-changed
+tidy
+# The wheel is larger too, and still points where the mouse is.
+down E
+see Wheel.1
+hover Wheel.1
+wait 0.3
+shot screen-5-names
+tidy
+up E
+wait 0.3
+# So is the hotbar as a ring.
+down Gamepad_LeftShoulder
+see Ring.Middle
+wait 0.3
+shot screen-6-ring
+tidy
+up Gamepad_LeftShoulder
+wait 0.3
+# As large as it can be, the wheels still fit on the screen.
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.Page.6
+click Options.HudSize
+type 10
+key Enter
+read Options.HudSize=10
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+take /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+wait 0.5
+down E
+see Wheel.1
+wait 0.3
+shot screen-7-largest
+tidy Wheel.Middle
+up E
+wait 0.3
+down Gamepad_LeftShoulder
+see Ring.Middle
+wait 0.3
+shot screen-8-largest-ring
+tidy Ring.0
+tidy Ring.5
+up Gamepad_LeftShoulder

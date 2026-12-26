@@ -1,0 +1,29 @@
+{
+  "name": "satisfactory-blueprint-designer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build:unreal-helper": "vite build -c unreal/helper/vite.config.ts",
+    "showcase": "vite showcase --open",
+    "build:showcase": "vite build showcase",
+    "build:showcase-data": "vitest run -c showcase/data/vitest.config.ts"
+  },
+  "dependencies": {
+    "@etothepii/satisfactory-file-parser": "^4.1.2",
+    "fflate": "^0.8.4",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

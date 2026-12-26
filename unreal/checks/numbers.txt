@@ -1,0 +1,94 @@
+# E on parts that only have numbers to show: a tank, a pole and a power storage. In a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+stand 0 -1500 1500
+take /Game/FactoryGame/Buildable/Factory/StorageTank/Build_PipeStorageTank.Build_PipeStorageTank_C
+aim -1000 0 0
+wait 0.3
+key LeftMouseButton
+parts 1
+take /Game/FactoryGame/Buildable/Factory/PowerStorage/Build_PowerStorageMk1.Build_PowerStorageMk1_C
+aim 1000 0 0
+wait 0.3
+key LeftMouseButton
+parts 2
+take /Game/FactoryGame/Buildable/Factory/PowerPoleMk1/Build_PowerPoleMk1.Build_PowerPoleMk1_C
+aim 0 -400 0
+wait 0.3
+key LeftMouseButton
+parts 3
+# A pump goes on a pipe.
+take /Game/FactoryGame/Buildable/Factory/Pipeline/Build_Pipeline.Build_Pipeline_C
+look -1300 650 600 -1300 1100 0
+wait 0.3
+click Hud.Crosshair
+look -1300 400 400 -1300 1100 100
+wait 0.3
+click Hud.Crosshair
+look -500 650 600 -500 1100 0
+wait 0.3
+click Hud.Crosshair
+look -500 400 400 -500 1100 100
+wait 0.3
+click Hud.Crosshair
+parts 6
+take /Game/FactoryGame/Buildable/Factory/PipePumpMk2/Build_PipelinePumpMK2.Build_PipelinePumpMk2_C
+look -900 600 500 -900 1100 210
+wait 0.3
+click Hud.Crosshair
+wait 0.3
+click Hud.Crosshair
+parts 8
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+
+visit Build_PipeStorageTank_C
+wait 1
+read Hud.Machine=Check Fluid Buffer
+key E
+wait 1
+read Device.Name=Fluid Buffer
+read Device.Numbers=0 of 400 m³
+shot numbers-1-tank
+tidy
+key Escape
+gone Device.Name
+
+visit Build_PowerPoleMk1_C
+wait 1
+key E
+wait 1
+read Device.Numbers=0 of 4 lines
+shot numbers-2-pole
+tidy
+click Device.Done
+gone Device.Name
+
+visit Build_PowerStorageMk1_C
+wait 1
+key E
+wait 1
+read Device.Numbers=0 of 100 MWh
+shot numbers-3-storage
+tidy
+key Escape
+gone Device.Name
+
+visit Build_PipelinePumpMk2_C
+wait 1
+read Hud.Machine=Check Pipeline Pump Mk.2
+shot numbers-4-ring
+key E
+wait 1
+read Device.Numbers=55 m
+shot numbers-5-pump
+tidy
+key Escape
+gone Device.Name

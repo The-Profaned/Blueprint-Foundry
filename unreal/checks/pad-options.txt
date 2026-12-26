@@ -1,0 +1,119 @@
+# Swapped sticks and buttons, other names for the buttons, a sprint that ends by itself, and a controller that is gone. A check doesn't save the settings, and always starts with the usual ones.
+parts 11
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.Page.4
+wait 0.3
+shot pad-options-1-top
+tidy
+wheel Options.Controller -20
+wait 0.5
+click Options.SouthPaw.1
+click Options.Swap.1
+click Options.PlayStation.1
+read Options.Swap.1=Circle chooses, Cross goes back
+wait 0.3
+shot pad-options-2-end
+tidy
+click Options.Page.1
+click Options.Sprint.0
+click Options.EndSprint.1
+wait 0.3
+shot pad-options-3-sprint
+tidy
+# The bottom button goes back now, and the right one chooses.
+key Gamepad_FaceButton_Bottom
+see Open.Continue
+steer Open.Continue
+key Gamepad_FaceButton_Right
+gone Open.Continue
+
+# The left stick turns a quarter to the right, and the right one walks that way.
+feet -1200 -1200 5 0 0
+wait 0.5
+stick left 1 0
+wait 1
+stick left 0 0
+stick right 0 1
+wait 0.8
+stick right 0 0
+wait 0.3
+near -1200 -800 300
+read Hud.Hints=L1
+
+# The sprint goes on until the player stops.
+feet 5000 0 5 0 0
+wait 0.5
+key Gamepad_LeftThumbstick
+stick right 0 1
+wait 0.7
+moves 900 20
+stick right 0 0
+wait 0.5
+moves 0 5
+stick right 0 1
+wait 0.7
+moves 500 15
+stick right 0 0
+wait 0.5
+
+# In the ring of the hotbar the right stick still points, and doesn't walk.
+down Gamepad_LeftShoulder
+see Ring.Middle
+read Ring.Middle=L1
+stick right 0 1
+wait 0.3
+moves 0 5
+stick right 0 0
+wait 1
+up Gamepad_LeftShoulder
+gone Ring.Middle
+
+# The menu and the keyboard on the screen go by the same buttons.
+key Gamepad_LeftShoulder
+see Menu.Search
+wait 0.5
+steer Menu.Search
+key Gamepad_FaceButton_Right
+see Keyboard
+read Keyboard=Circle types, Square deletes
+wait 0.3
+shot pad-options-4-keyboard
+tidy Keyboard
+key Gamepad_FaceButton_Bottom
+gone Keyboard
+key Gamepad_FaceButton_Bottom
+gone Menu.Search
+# In the room the right button still puts a part away.
+take /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+wait 0.3
+is mode Build
+key Gamepad_FaceButton_Right
+see Menu.Search
+key Gamepad_FaceButton_Bottom
+gone Menu.Search
+
+# Without the controller, the help names keys. Unless the person wants it to stay.
+read Hud.Hints=L1
+unplug
+wait 0.3
+lacks Hud.Hints=L1
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.Page.4
+wheel Options.Controller -20
+wait 0.5
+click Options.LeavesPad.0
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+key Gamepad_DPad_Down
+key Gamepad_DPad_Down
+unplug
+wait 0.3
+read Hud.Hints=L1

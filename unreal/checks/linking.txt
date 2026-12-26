@@ -1,0 +1,57 @@
+# Whether two blueprints would link up, asked in the panel of the select mode. Nothing of it may change the open one.
+message parts
+key O
+see Open.Blueprint.Smelter row
+wait 1
+click Open.Blueprint.Smelter row
+gone Open.Search
+wait 2
+key V
+see Panel.All
+key Tab
+wait 0.5
+wheel Panel.All -60
+wait 0.5
+lacks Panel.Link=connection
+click Panel.LinkSide
+see Panel.Option.+Y
+shot side
+click Panel.Option.+Y
+wait 0.3
+click Panel.LinkCheck
+read Panel.Link=1 connection, and
+read Panel.Link=with a new belt over
+read Panel.Link=Only how far it reaches
+wait 1
+shot copy
+tidy
+key Tab
+look 2900 1100 1500 0 1000 100
+wait 1
+shot hologram
+key Tab
+wait 0.3
+
+# Another saved one, that has no ends for these.
+click Panel.LinkWith
+see Panel.Option.Double rail
+click Panel.Option.Double rail
+wait 0.3
+click Panel.LinkCheck
+read Panel.Link=left open
+lacks Panel.Link=with a new belt over
+wait 1
+shot other
+tidy
+
+# The hologram goes with the panel, and there was nothing to undo or to save.
+key V
+gone Panel.All
+ghosts 0
+key O
+see Open.New.1
+wait 1
+click Open.New.1
+# It would ask first if something had changed.
+gone Open.New.1
+parts 0

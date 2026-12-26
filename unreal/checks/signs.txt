@@ -1,0 +1,62 @@
+# Signs on a wall, on a pole and laid flat, on a copy of "2-3 Balancer".
+parts 11
+stand 200 1200 700
+take /Game/FactoryGame/Buildable/Factory/SignDigital/Build_StandaloneWidgetSign_Large.Build_StandaloneWidgetSign_Large_C
+aim 1200 1200 0
+wait 0.3
+is 2 holograms
+ghost 1200 1200 0 0
+scroll 1
+scroll 1
+wait 0.3
+key LeftMouseButton
+parts 11
+is started
+aim 1200 1200 500
+wait 0.3
+is now 5 m
+shot signs-1-pole
+key LeftMouseButton
+parts 13
+is loose
+
+# Ctrl lays it flat, in one click.
+take /Game/FactoryGame/Buildable/Factory/SignDigital/Build_StandaloneWidgetSign_Square.Build_StandaloneWidgetSign_Square_C
+aim 1200 400 0
+wait 0.3
+down LeftControl
+wait 0.4
+is 1 holograms
+shot signs-2-flat
+key LeftMouseButton
+up LeftControl
+parts 14
+is loose
+
+# The pole comes down with its sign.
+key F
+wait 0.3
+aim 1200 1200 480
+wait 0.3
+down LeftMouseButton
+wait 1.2
+up LeftMouseButton
+parts 12
+shot signs-3-gone
+
+# A row of signs has a pole for each.
+take /Game/FactoryGame/Buildable/Factory/SignDigital/Build_StandaloneWidgetSign_Square.Build_StandaloneWidgetSign_Square_C
+aim 1200 900 0
+wait 0.3
+key R
+wait 0.3
+is Zoop
+key LeftMouseButton
+wait 0.3
+is started
+aim 700 900 0
+wait 0.3
+is 6 holograms
+shot signs-4-row
+key LeftMouseButton
+parts 18

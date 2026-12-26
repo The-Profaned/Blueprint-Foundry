@@ -1,0 +1,53 @@
+# A belt close above a container: the pointer meets the belt, also from the side and through the container's plain shape, and a better belt takes its place.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+look 0 -900 900 0 0 0
+click Hud.Crosshair
+look 1600 -900 900 1600 0 0
+click Hud.Crosshair
+parts 2
+take /Game/FactoryGame/Buildable/Factory/StorageContainerMk1/Build_StorageContainerMk1.Build_StorageContainerMk1_C
+look 800 -1200 900 800 0 0
+click Hud.Crosshair
+parts 3
+take /Game/FactoryGame/Buildable/Factory/ConveyorBeltMk1/Build_ConveyorBeltMk1.Build_ConveyorBeltMk1_C
+look 0 -900 1000 0 0 400
+click Hud.Crosshair
+click Hud.Crosshair
+look 1600 -900 1000 1600 0 400
+click Hud.Crosshair
+click Hud.Crosshair
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+parts 6
+stand 800 -900 700
+aim 800 0 500
+wait 0.3
+shot overhead-1
+is ConveyorBeltMk1
+stand 800 -300 1300
+aim 800 0 500
+wait 0.2
+is ConveyorBeltMk1
+aim 800 -300 400
+wait 0.2
+is StorageContainerMk1
+take /Game/FactoryGame/Buildable/Factory/ConveyorBeltMk3/Build_ConveyorBeltMk3.Build_ConveyorBeltMk3_C
+look 800 -700 1100 800 0 500
+click Hud.Crosshair
+wait 0.5
+parts 6
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+look 800 -700 1100 800 0 500
+is ConveyorBeltMk3

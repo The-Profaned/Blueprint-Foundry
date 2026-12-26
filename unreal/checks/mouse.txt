@@ -1,0 +1,227 @@
+# Other keys for the mouse, the wheel, Ctrl and the hotbar. A check doesn't save them, and always starts with the usual ones.
+parts 11
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.Page.3
+read Options.Key.LeftMouseButton=Left click
+
+# A second click on the same one is the answer, and a click somewhere else isn't. The two change places.
+click Options.Key.MiddleMouseButton
+read Options.Key.MiddleMouseButton=Press a key
+click Options.Key.MiddleMouseButton
+read Options.Key.MiddleMouseButton=Left click
+read Options.Key.LeftMouseButton=Middle click
+wait 0.3
+shot mouse-1-swapped
+tidy
+click Options.KeyReset.MiddleMouseButton
+read Options.Key.LeftMouseButton=Left click
+click Options.Key.RightMouseButton
+rightclick Options.Key.Q
+read Options.Key.RightMouseButton=Right click
+read Options.Key.Q=Q
+
+# Place with L, turn with U, line up with J, take the first slot with F5, and the next row is Alt with Y.
+click Options.Key.LeftMouseButton
+key L
+click Options.Key.MouseScrollUp
+key U
+click Options.Key.LeftControl
+key J
+read Options.Key.LeftControl=J
+click Options.Key.One
+key F5
+read Options.Key.One=F5
+read Options.Key.NextRow=Alt + Wheel up
+click Options.Key.NextRow
+key alt+Y
+read Options.Key.NextRow=Alt + Y
+# The key of a slot can't fill it any more when Alt with it changes the row.
+click Options.Key.NextRow
+key alt+F5
+read Options.KeysSaid=Alt with F5 doesn't fill the slot
+click Options.Key.NextRow
+key alt+Y
+read Options.KeysSaid=Changed.
+wait 0.3
+shot mouse-2-changed
+tidy
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+read Hud.Slot.0=F5
+read Hud.Row=Alt + Y
+
+# In the menus a click is still a click, and the new key of a slot fills it.
+key Q
+see Menu.Search
+click Menu.Category.Foundations
+see Part.Build_Foundation_8x4_01_C
+hover Part.Build_Foundation_8x4_01_C
+wait 0.3
+key F5
+read Part.Build_Foundation_8x4_01_C=F5
+click Part.Build_Foundation_8x4_01_C
+gone Menu.Search
+read Hud.Hints=L
+
+stand 600 -1500 1400
+aim 1200 -1200 0
+wait 0.3
+ghost 1200 -1200 200 0
+wheel Hud.Crosshair 1
+wait 0.3
+ghost 1200 -1200 200 0
+key U
+wait 0.3
+ghost 1200 -1200 200 45
+wheel Hud.Crosshair -1
+wait 0.3
+ghost 1200 -1200 200 0
+click Hud.Crosshair
+wait 0.3
+parts 11
+# Coming back from another window, that click catches the mouse for the view, though it does nothing any more.
+caught yes
+away
+back
+caught no
+click Hud.Crosshair
+caught yes
+wait 0.3
+parts 11
+key L
+parts 12
+shot mouse-3-room
+tidy
+# The left Ctrl still undoes.
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+parts 11
+rightclick Hud.Crosshair
+see Menu.Search
+key Escape
+gone Menu.Search
+
+# The rows.
+down LeftAlt
+wheel Hud.Crosshair 1
+wait 0.3
+read Hud.Row=1
+key Y
+read Hud.Row=2
+wheel Hud.Crosshair -1
+read Hud.Row=1
+up LeftAlt
+# In the build menu too.
+key Q
+see Menu.Search
+down LeftAlt
+key Y
+read Hud.Row=2
+wheel Menu.Category.Foundations 1
+wait 0.3
+read Hud.Row=2
+up LeftAlt
+key Escape
+gone Menu.Search
+down LeftAlt
+wheel Hud.Crosshair -1
+read Hud.Row=1
+up LeftAlt
+key One
+wait 0.3
+is mode Look
+key F5
+is mode Build
+key Escape
+see Menu.Search
+key Escape
+gone Menu.Search
+
+# Alt with the new key fills the slot while searching, and the old one does nothing any more.
+key N
+see Search.Field
+type nuclear
+see Search.Build_GeneratorNuclear_C
+key alt+One
+wait 0.3
+key Escape
+gone Search.Field
+key F5
+is mode Build
+read Hud.Hand=Foundation
+key N
+see Search.Field
+type nuclear
+see Search.Build_GeneratorNuclear_C
+key alt+F5
+read Search.Build_GeneratorNuclear_C=Key F5
+key Escape
+gone Search.Field
+key F5
+read Hud.Hand=Nuclear
+key Escape
+see Menu.Search
+key Escape
+gone Menu.Search
+
+# J marks several. While it is held, S doesn't save.
+stand 0 -1300 500
+aim 0 -500 50
+wait 0.3
+key F
+is mode Dismantle
+down LeftControl
+wait 0.3
+up LeftControl
+is 0 marked
+down J
+wait 0.3
+is 1 marked
+up J
+wait 0.2
+down L
+wait 1.1
+up L
+parts 10
+
+# While selecting, the hints name the new keys. With J one can walk on, and the left Ctrl still selects everything.
+key F
+is mode Look
+stand 0 -2500 500
+aim 0 -500 50
+key V
+tool L selects a part
+tool Shift + L selects a box
+down J
+wait 0.2
+down W
+moves 500 100
+up W
+moves 0 5
+down S
+moves 500 100
+up S
+up J
+wait 0.3
+down LeftControl
+wait 0.1
+key A
+up LeftControl
+wait 0.2
+tool 10 parts selected
+tool U and Wheel down turn
+tool J + L adds or removes one
+tool Ctrl + D copies
+key M
+wait 0.2
+tool L puts them down
+tool J is finer, right click puts them back
+rightclick Hud.Crosshair

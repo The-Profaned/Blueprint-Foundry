@@ -1,0 +1,54 @@
+# The categories that the game keeps in the save of the world: game-categories.sav, a made-up one. Starts on a copy of "2-3 Balancer".
+parts 11
+wait 5
+look -1500 -1300 700 -1000 -1000 0
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+see Menu.World.Test World
+see Menu.Shelf.Logistics
+see Menu.Shelf.Factory
+see Menu.Unsorted
+click Menu.Shelf.Logistics
+see Menu.Group.Balancers
+see Menu.Group.Transport
+see Blueprint.2-3 Balancer
+see Blueprint.Hypertube row
+gone Blueprint.2Belt Platform
+wait 1
+shot game-categories-1
+tidy
+click Menu.Unsorted
+see Blueprint.2Belt Platform
+gone Blueprint.2-3 Balancer
+
+# What is sorted here stays, also after the next start, as nothing has changed in the game since.
+click Menu.Edit
+click Menu.Shelf.Factory
+click Menu.ShelfName
+wait 0.5
+key ctrl+A
+type Smelters
+key Enter
+see Menu.Shelf.Smelters
+click Menu.Edit
+key Escape
+gone Menu.Search
+close
+exits
+reopen
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+wait 0.5
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+see Menu.Shelf.Smelters
+gone Menu.Shelf.Factory
+click Menu.Shelf.Smelters
+see Blueprint.Smelter row
+wait 1
+shot game-categories-2
+tidy

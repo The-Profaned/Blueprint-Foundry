@@ -1,0 +1,24 @@
+# A ladder is dragged down from the piece that the first click placed on a wall.
+message parts
+stand 0 1300 300
+take /Game/FactoryGame/Buildable/Building/Wall/Build_Wall_8x4_01.Build_Wall_8x4_01_C
+aim 1200 1200 0
+wait 0.3
+key LeftMouseButton
+parts 12
+
+take /Game/FactoryGame/Buildable/Building/Ladder/Build_Ladder.Build_Ladder_C
+aim 1190 1200 250
+wait 0.3
+is valid
+ghost 1150 1200 200 180
+shot ladder-1-first
+key LeftMouseButton
+aim 1190 1200 20
+wait 0.3
+is now 4 m
+is valid
+ghost 1150 1200 0 180
+shot ladder-2-down
+key LeftMouseButton
+parts 13

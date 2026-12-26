@@ -1,0 +1,128 @@
+# What parts snap to, on a copy of "2-3 Balancer".
+parts 11
+stand 1550 -1550 1500
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+aim 1200 -1200 0
+wait 0.3
+key LeftMouseButton
+parts 12
+# Next to it, on the side that is nearest to the pointer.
+aim 1200 -850 400
+wait 0.3
+ghost 1200 -400 200 0
+is valid
+aim 850 -1200 400
+wait 0.3
+ghost 400 -1200 200 0
+
+# A ramp goes down from it, or up when it is turned around.
+take /Game/FactoryGame/Buildable/Building/Ramp/Build_Ramp_8x4_01.Build_Ramp_8x4_01_C
+aim 850 -1200 400
+wait 0.3
+is mode
+scroll 1
+wait 0.3
+is mode
+scroll 1
+wait 0.3
+is mode
+scroll 1
+wait 0.3
+is mode
+scroll 1
+wait 0.3
+key LeftMouseButton
+parts 13
+shot snapping-1-ramp
+
+# Machines go on the 1 m grid of the floor.
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+aim 1160 -1080 400
+wait 0.3
+is mode
+key LeftMouseButton
+parts 14
+aim 1200 -1080 1100
+wait 0.3
+is mode
+shot snapping-2-machine
+
+stand -100 -1550 1600
+# Splitters stand 1 m up, and on each other.
+take /Game/FactoryGame/Buildable/Factory/CA_Splitter/Build_ConveyorAttachmentSplitter.Build_ConveyorAttachmentSplitter_C
+aim -800 -1200 0
+wait 0.3
+is mode
+key LeftMouseButton
+parts 15
+aim -800 -1200 190
+wait 0.3
+is mode
+key LeftMouseButton
+parts 16
+aim -390 -1200 0
+wait 0.3
+is mode
+down LeftControl
+wait 0.3
+is mode
+shot snapping-3-guidelines
+aim -760 -760 0
+wait 0.3
+is mode
+up LeftControl
+
+# The middle button takes a part like the one pointed at.
+aim 1160 -1080 700
+wait 0.3
+key MiddleMouseButton
+wait 0.3
+is ConstructorMk1_C
+is mode
+
+# Outside the room nothing can be built, but the hologram shows.
+aim -2500 -500 -100
+wait 0.3
+is outside
+key LeftMouseButton
+wait 0.3
+parts 16
+key Escape
+is mode Menu
+wait 0.3
+key Escape
+is mode Look
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+parts 11
+save undone
+wait 1
+same undone

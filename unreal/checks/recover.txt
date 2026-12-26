@@ -1,0 +1,30 @@
+# Unsaved work comes back at the next start, but not after "Don't save".
+message parts
+key O
+see Open.Setup
+click Open.Setup
+see Setup.Description
+click Setup.Description
+key ctrl+A
+type Not saved yet.
+wait 1
+click Setup.Color.6
+wait 7
+reopen
+message Brought back your unsaved changes
+wait 2
+shot brought-back
+key O
+see Open.Continue
+wait 1
+shot unsaved
+tidy
+click Open.Quit
+see Open.Ask.Discard
+click Open.Ask.Discard
+exits
+reopen
+see Open.Quit
+wait 3
+gone Open.Continue
+shot nothing-left

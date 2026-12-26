@@ -1,0 +1,42 @@
+# What a generator burns, and with which water and waste. Starts on a copy of "2-3 Balancer".
+parts 11
+# The nuclear one needs the largest room, with nothing else in it.
+key O
+see Open.Setup
+click Open.Setup
+see Setup.World.Test World
+wait 1
+click Setup.Size.3
+wait 0.5
+click Setup.Clear
+gone Setup.Name
+parts 0
+stand -200 900 900
+take /Game/FactoryGame/Buildable/Factory/GeneratorNuclear/Build_GeneratorNuclear.Build_GeneratorNuclear_C
+aim 0 0 0
+wait 0.3
+key LeftMouseButton
+parts 1
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+
+visit Build_GeneratorNuclear_C
+wait 1
+key E
+wait 1
+read Machine.Fuel.Uranium Fuel Rod=Needs 240 m³ of water per min. Leaves 10 Uranium Waste per min.
+shot generator
+tidy
+# At half the speed it needs half of everything.
+click Machine.Percent
+key ctrl+A
+type 50
+key Enter
+quiet
+read Machine.Fuel.Uranium Fuel Rod=Needs 120 m³ of water per min. Leaves 5 Uranium Waste per min.
+shot generator-half
+tidy
+key Escape
+gone Machine.Percent

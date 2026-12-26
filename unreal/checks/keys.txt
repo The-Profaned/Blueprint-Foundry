@@ -1,0 +1,349 @@
+# Choosing other keys. A check doesn't save them, and always starts with the usual ones.
+message parts
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.Page.3
+read Options.Key.Q=Q
+gone Options.KeyReset.Q
+gone Options.KeysReset
+wait 0.5
+shot keys-1
+tidy
+
+# Esc leaves the key as it was, and the settings stay open.
+click Options.Key.Q
+read Options.Key.Q=Press a key
+wait 0.3
+shot keys-2-asking
+tidy
+key Escape
+read Options.Key.Q=Q
+see Options.Back
+# So does a click somewhere else.
+click Options.Key.Q
+click Options.Page.1
+click Options.Page.3
+read Options.Key.Q=Q
+
+# Some keys have to stay what they are, and it goes on waiting for another one.
+click Options.Key.Q
+key Enter
+read Options.KeysSaid=can't be used
+key RightControl
+read Options.KeysSaid=can't be used
+key J
+read Options.Key.Q=J
+see Options.KeyReset.Q
+see Options.KeysReset
+
+# In the room, the new key opens the build menu and the old one does nothing.
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+read Hud.Hints=J
+wait 0.5
+shot keys-3-room
+tidy
+key Q
+wait 0.5
+gone Menu.Search
+key J
+see Menu.Search
+read Menu.Page.build=(J)
+# Both are plain letters in a text field.
+key SpaceBar
+type jqj
+read Menu.Search=jqj
+shot keys-4-typing
+key Escape
+wait 0.3
+see Menu.Search
+key J
+gone Menu.Search
+# A key that is still down when the keyboard goes to a text field, and is let go there, doesn't stay down.
+down J
+see Menu.Search
+key SpaceBar
+up J
+type j
+read Menu.Search=j
+key Escape
+wait 0.3
+key J
+gone Menu.Search
+wait 0.3
+
+# A key that something else has: the two change places.
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.Key.X
+key J
+read Options.KeysSaid=Build menu
+read Options.Key.X=J
+read Options.Key.Q=X
+wait 0.3
+shot keys-5-swapped
+tidy
+# Back to its own key, which the build menu has now, so those two change places again.
+click Options.KeyReset.X
+read Options.Key.X=X
+read Options.Key.Q=J
+gone Options.KeyReset.X
+
+# A button on the side of the mouse.
+click Options.Key.N
+key ThumbMouseButton
+read Options.Key.N=Mouse 4
+wheel Options.Keys -20
+wait 0.5
+shot keys-6-end
+tidy
+wheel Options.Keys 20
+wait 0.5
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+key ThumbMouseButton
+see Search.Field
+key Escape
+gone Search.Field
+
+# The key that walks left now doesn't select everything with Ctrl. The A of Ctrl+A still does.
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+wheel Options.Keys -8
+wait 0.5
+click Options.Key.A
+key K
+read Options.Key.A=K
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+key V
+read Hud.Hints=Click selects a part
+down LeftControl
+key K
+wait 0.5
+up LeftControl
+read Hud.Hints=Click selects a part
+down LeftControl
+key A
+up LeftControl
+read Hud.Hints=M moves
+key V
+read Hud.Hints=Dismantle
+
+# Everything back.
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.KeysReset
+read Options.Key.Q=Q
+read Options.Key.N=N
+gone Options.KeyReset.Q
+gone Options.KeysReset
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+key J
+wait 0.5
+gone Menu.Search
+key Q
+see Menu.Search
+read Menu.Page.build=(Q)
+key Escape
+gone Menu.Search
+
+# With the left Alt on something else, the help asks for the right one.
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.Key.Q
+key LeftAlt
+read Options.Key.Q=Left Alt
+read Options.Key.RowBefore=Right Alt + Wheel down
+wait 0.3
+shot keys-right-alt
+tidy
+# From a damaged file with settings, what can't have been chosen is left out, and of two actions with the same key one gets its usual key back.
+chosen X=Escape G=P
+read Options.Key.X=X
+read Options.Key.G=P
+read Options.Key.Q=Left Alt
+chosen R=P
+read Options.Key.G=G
+read Options.Key.R=P
+read Options.Key.Q=Left Alt
+# G can't go back to a key that Q has by now.
+chosen G=P Q=G
+read Options.Key.R=P
+read Options.Key.G=G
+read Options.Key.Q=Q
+click Options.KeysReset
+read Options.Key.R=R
+# When the wheel goes the other way through the rows, what has one of its ways changes places with a row again.
+click Options.Key.N
+down LeftAlt
+wheel Options.Keys 1
+up LeftAlt
+read Options.Key.N=Alt + Wheel up
+click Options.Page.1
+click Options.Rows.0
+click Options.Page.3
+read Options.Key.N=Alt + Wheel down
+wheel Options.Keys -5
+wait 0.5
+read Options.Key.NextRow=N
+read Options.Key.RowBefore=Alt + Wheel up
+click Options.Page.1
+click Options.Rows.1
+click Options.Page.3
+wait 0.3
+read Options.Key.RowBefore=Alt + Wheel down
+click Options.KeysReset
+wait 0.3
+wheel Options.Keys 20
+wait 0.5
+
+# A key together with another one. Ctrl is only the answer if it is let go alone.
+click Options.Key.X
+down LeftControl
+wait 0.2
+read Options.Key.X=Press a key
+key J
+read Options.Key.X=Ctrl + J
+up LeftControl
+wait 0.2
+read Options.Key.X=Ctrl + J
+see Options.KeyReset.X
+# One that something else has: the two change places, as with single keys.
+click Options.Key.F
+key ctrl+Z
+read Options.KeysSaid=Undo
+read Options.Key.F=Ctrl + Z
+wheel Options.Keys -40
+wait 0.5
+read Options.Key.Undo=F
+read Options.Key.Redo=Ctrl + Y
+wheel Options.Keys 40
+wait 0.5
+wheel Options.Keys -5
+wait 0.5
+# The rows of the hotbar don't need Alt any more, and a file from before says it differently.
+click Options.Key.NextRow
+key K
+read Options.Key.NextRow=K
+read Options.Key.RowBefore=Alt + Wheel down
+chosen HotbarRowBefore=PageDown PageDown=L N=Ctrl+Alt+Shift+M
+read Options.Key.RowBefore=Alt + Page Down
+read Options.Key.N=Ctrl + Alt + Shift + M
+# Alt with the key of a slot fills it, so a slot can't be on Alt itself.
+wheel Options.Keys 20
+wait 0.5
+click Options.KeyReset.N
+read Options.Key.N=N
+click Options.Key.One
+key alt+J
+read Options.KeysSaid=can't be used
+key alt+F4
+read Options.KeysSaid=can't be used
+key ctrl+shift+J
+read Options.Key.One=Ctrl + Shift + J
+wait 0.3
+shot keys-together
+tidy
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+is mode Look
+
+# In the room, the key alone does nothing, and both do it. The menu names them, and they close it again.
+key J
+key X
+wait 0.5
+gone Menu.Search
+key ctrl+J
+see Menu.Search
+read Menu.Page.customize=(Ctrl + J)
+key ctrl+J
+gone Menu.Search
+wait 0.3
+read Hud.Row=1
+key K
+read Hud.Row=2
+key K
+read Hud.Row=3
+down LeftAlt
+key PageDown
+read Hud.Row=2
+key PageDown
+read Hud.Row=1
+up LeftAlt
+# The slot, with the foundation that Alt and its key put there.
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+is mode Build
+down LeftAlt
+key Two
+up LeftAlt
+key Escape
+see Menu.Search
+key Escape
+gone Menu.Search
+wait 0.3
+is mode Look
+key J
+wait 0.2
+is mode Look
+# Of the menu on Ctrl + J and this slot, the one that needs more keys held wins.
+key ctrl+shift+J
+is mode Build
+is PowerPoleMk1
+wait 0.3
+shot keys-together-room
+tidy
+# Ctrl+Z dismantles now, and F undoes.
+stand 600 -1500 1400
+aim 1200 -1200 0
+key Two
+is mode Build
+# Pasting and copying are for empty hands. A slip with them doesn't put the part away, and nobody crouches.
+key ctrl+V
+wait 0.2
+is mode Build
+down LeftControl
+wait 0.1
+down C
+wait 0.3
+rises 0 5
+up C
+up LeftControl
+wait 0.3
+key LeftMouseButton
+parts 12
+key ctrl+Z
+is mode Dismantle
+read Hud.Hints=F
+key F
+parts 11
+# With Shift it does it again.
+key shift+F
+parts 12
+key F
+parts 11
+key ctrl+Z
+is mode Look
+key O
+see Open.Options

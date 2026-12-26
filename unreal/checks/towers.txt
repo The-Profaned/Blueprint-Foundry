@@ -1,0 +1,54 @@
+# A power tower goes into the line between two others, with both of its wires. In a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+stand 0 -1500 1500
+take /Game/FactoryGame/Buildable/Factory/PowerTower/Build_PowerTower.Build_PowerTower_C
+aim -1000 400 0
+wait 0.3
+is valid
+key LeftMouseButton
+parts 1
+aim 1000 400 0
+wait 0.3
+is valid
+key LeftMouseButton
+parts 2
+take /Game/FactoryGame/Buildable/Factory/PowerLine/Build_PowerLine.Build_PowerLine_C
+stand 0 -1500 2600
+aim -1000 400 2700
+wait 0.3
+is valid
+# Its arms take three lines, and its foot four.
+read Hud.Pole=0/3
+key LeftMouseButton
+wait 0.2
+aim 1000 400 2700
+wait 0.3
+is valid
+wait 0.3
+read Hud.Pole=0/3
+shot towers-1-line
+key LeftMouseButton
+parts 3
+wait 0.3
+read Hud.Pole=1/3
+shot towers-1-used
+take /Game/FactoryGame/Buildable/Factory/PowerTower/Build_PowerTower.Build_PowerTower_C
+wait 0.3
+gone Hud.Pole
+shot towers-2-look
+# The near one of the two wires, which sags 40 cm.
+aim 0 -210 2405
+wait 0.3
+is Build_PowerLine_C
+is 3 holograms
+# So close together they are in each other's way, which the game allows.
+is warning
+shot towers-3-into
+key LeftMouseButton
+parts 5

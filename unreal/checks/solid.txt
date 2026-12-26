@@ -1,0 +1,189 @@
+# Parts stop the player where the game's own hit shapes are, and nobody gets stuck in one. In a new blueprint.
+# Where nothing stops the player, W is down until they are there: after a fixed time, one slow frame takes them too far.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+# Two foundations of 4 m with a gap between them, and a belt across.
+stand 0 -1300 1300
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+aim -800 1200 0
+wait 0.3
+key LeftMouseButton
+parts 1
+aim 800 1200 0
+wait 0.3
+key LeftMouseButton
+parts 2
+take /Game/FactoryGame/Buildable/Factory/ConveyorBeltMk1/Build_ConveyorBeltMk1.Build_ConveyorBeltMk1_C
+aim -600 1200 400
+wait 0.3
+key LeftMouseButton
+wait 0.2
+aim -600 1200 500
+wait 0.3
+key LeftMouseButton
+wait 0.2
+aim 600 1200 400
+wait 0.3
+key LeftMouseButton
+wait 0.2
+aim 600 1200 500
+wait 0.3
+is valid
+key LeftMouseButton
+parts 5
+# A machine, a wall, stairs, a frame and a ramp.
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+aim -1000 -900 0
+wait 0.3
+key LeftMouseButton
+parts 6
+take /Game/FactoryGame/Buildable/Building/Wall/Build_Wall_8x4_01.Build_Wall_8x4_01_C
+aim 0 -400 0
+wait 0.3
+key LeftMouseButton
+parts 7
+take /Game/FactoryGame/Buildable/Building/Foundation/FicsitSet/Build_Stair_FicsitSet_8x2_01.Build_Stair_FicsitSet_8x2_01_C
+aim 1200 0 0
+wait 0.3
+key LeftMouseButton
+parts 8
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_Frame_01.Build_Foundation_Frame_01_C
+aim 1000 -1200 0
+wait 0.3
+key LeftMouseButton
+parts 9
+take /Game/FactoryGame/Buildable/Building/Ramp/Build_Ramp_8x2_01.Build_Ramp_8x2_01_C
+stand -400 500 1300
+aim -1200 0 0
+wait 0.3
+ghost -1200 0 100
+key LeftMouseButton
+parts 10
+shot solid-1-all
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+is mode None
+# On foot, against the wall and the machine.
+key SpaceBar
+key SpaceBar
+wait 0.5
+feet -500 -400 5 0 0
+down W
+wait 1.5
+up W
+wait 0.3
+near -65 -400 10 0
+feet -300 -1000 5 180 0
+down W
+wait 1.5
+up W
+wait 0.3
+near -615 -1000 40 0
+shot solid-2-machine
+# Between the posts of the frame, onto the beam in the middle of its floor.
+feet 1000 -650 5 -90 0
+down W
+near 1000 -1130 90 41
+up W
+wait 0.3
+shot solid-3-frame
+# Up the ramp, which is a hull and not a box.
+feet -700 0 5 180 0
+down W
+near -1450 0 100 167 30
+up W
+wait 0.3
+shot solid-6-ramp
+feet -1200 0 400 180 0
+wait 1
+near -1200 0 5 105
+# Up the stairs.
+feet 1580 0 5 180 0
+down W
+near 890 0 100 204
+up W
+wait 0.3
+shot solid-4-stairs
+# Under the belt, and on top of it.
+feet 0 700 5 90 0
+down W
+near 0 1490 60 0
+up W
+wait 0.3
+feet 0 1200 700 0 0
+# It carries the player along.
+near 100 1200 100 515
+shot solid-5-belt
+# On the machine and on a foundation.
+feet -1000 -900 900 0 0
+wait 1.5
+near -1000 -900 5 578
+feet 800 900 700 0 0
+wait 1
+near 800 900 5 400
+# Flying doesn't take the player through a wall either.
+feet -800 -400 100 0 0
+key SpaceBar
+key SpaceBar
+down W
+wait 1
+up W
+wait 0.3
+near -65 -400 10
+key SpaceBar
+key SpaceBar
+wait 0.5
+# A foundation where the player stands lets them out, and is solid from then on.
+feet 0 1100 5 -90 -89
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+wait 0.5
+ghost 0 1100 200
+is valid
+key LeftMouseButton
+parts 11
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+is mode None
+near 0 1100 20 0
+feet 0 1100 5 -90 0
+down W
+wait 1.2
+up W
+wait 0.3
+near 0 510 60 0
+feet 0 300 5 90 0
+down W
+wait 1
+up W
+wait 0.3
+near 0 660 10 0
+# Undone while standing on it, the player falls. Redone, it lets them out again.
+feet 0 900 500 -90 0
+wait 1
+near 0 900 5 400
+down LeftControl
+key Z
+up LeftControl
+wait 1
+parts 10
+near 0 900 5 0
+down LeftControl
+key Y
+up LeftControl
+wait 0.5
+parts 11
+near 0 900 5 0
+down W
+wait 1
+up W
+wait 0.3
+near 0 420 60 0

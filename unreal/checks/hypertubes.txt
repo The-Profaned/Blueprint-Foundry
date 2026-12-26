@@ -1,0 +1,90 @@
+# Rides the sample's hypertubes: in at one end, and at a branch out at the first entrance or, with E, at the second one.
+key O
+see Open.Blueprint.Hypertube row
+wait 1
+click Open.Blueprint.Hypertube row
+gone Open.Continue
+parts 26
+stand 1210 -800 400
+key SpaceBar
+key SpaceBar
+wait 0.3
+# Walks in from the side of the entrance.
+feet 1210 -400 0 90 0
+wait 0.3
+down W
+wait 0.5
+up W
+see Hud.Machine
+key E
+shot hypertubes-1-inside
+wait 3
+near -1730 600 150 0 10
+gone Hud.Machine
+shot hypertubes-2-out
+
+# A tube that climbs. Who holds S in it turns round, and gets out where they got in.
+key O
+see Open.New.3
+wait 1
+click Open.New.3
+gone Open.New.3
+parts 0
+stand 0 -200 900
+take /Game/FactoryGame/Buildable/Factory/PipeHyper/Build_PipeHyper.Build_PipeHyper_C
+aim -2000 2000 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+is started
+aim -2000 2000 100
+wait 0.3
+key LeftMouseButton
+wait 0.2
+aim 600 2000 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+aim 600 2000 1500
+wait 0.3
+key LeftMouseButton
+wait 0.3
+aim 600 -2000 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+aim 600 -2000 1500
+wait 0.3
+key LeftMouseButton
+wait 0.3
+key RightMouseButton
+wait 0.2
+parts 5
+take /Game/FactoryGame/Buildable/Factory/PipeHyperStart/Build_PipeHyperStart.Build_PipeHyperStart_C
+aim -1960 2000 180
+wait 0.3
+is valid
+key LeftMouseButton
+wait 0.2
+parts 6
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+stand -1800 800 500
+aim -1600 2000 200
+wait 1
+shot hypertubes-3-climbs
+key SpaceBar
+key SpaceBar
+wait 0.3
+feet -2200 2000 0 0 0
+wait 0.2
+down S
+wait 1.5
+shot hypertubes-4-up
+moves 700 400
+wait 9.5
+shot hypertubes-5-back
+up S
+near -3000 2000 700 0 10

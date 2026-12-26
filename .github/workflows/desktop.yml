@@ -1,0 +1,39 @@
+name: Windows app
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['desktop/**', 'src/desktop/**', '.github/workflows/desktop.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+      - run: npm ci
+      - run: npx vitest run desktop
+      - run: npm ci
+        working-directory: desktop
+      - run: npm run package
+        working-directory: desktop
+      - name: Install it and try it
+        run: npm run smoke
+        working-directory: desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: |
+            desktop/release/*Setup*.exe
+            desktop/release/smoke.png
+          retention-days: 14

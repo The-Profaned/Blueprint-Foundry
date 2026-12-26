@@ -1,0 +1,48 @@
+# A saved blueprint on a frame foundation. In a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+# A belt of 6 m between two poles.
+stand 0 -1200 900
+take /Game/FactoryGame/Buildable/Factory/ConveyorBeltMk1/Build_ConveyorBeltMk1.Build_ConveyorBeltMk1_C
+aim -300 0 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+key LeftMouseButton
+wait 0.2
+is started
+aim 300 0 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+key LeftMouseButton
+parts 3
+save belt
+wait 1
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+# On a frame foundation it stands on top, also when the pointer goes between the upper bars and meets a lower one.
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_Frame_01.Build_Foundation_Frame_01_C
+look 0 -900 900 0 0 0
+click Hud.Crosshair
+parts 1
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+look 200 700 1300 200 0 39.4
+is Z=39.
+hold belt
+read Hud.Hand=3 parts
+wait 1
+shot placing-frame
+carried -100 0 400

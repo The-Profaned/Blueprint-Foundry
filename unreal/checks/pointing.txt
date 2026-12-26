@@ -1,0 +1,85 @@
+# The pointer hits what one sees: thin parts are easy to hit, and beside a machine it hits the floor. In a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+look 0 -900 900 0 0 0
+click Hud.Crosshair
+parts 1
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+look -1100 -900 900 -1100 0 0
+click Hud.Crosshair
+parts 2
+take /Game/FactoryGame/Buildable/Building/Fence/Build_Fence_01.Build_Fence_01_C
+look 0 -1200 900 0 -390 400
+click Hud.Crosshair
+parts 3
+take /Game/FactoryGame/Buildable/Building/Fence/Build_Railing_01.Build_Railing_01_C
+look 0 -200 1000 0 390 400
+click Hud.Crosshair
+parts 4
+# A floor hole in the foundation, a sign on it, and a power line between two poles on it.
+take /Game/FactoryGame/Buildable/Factory/FoundationPassthrough/Build_FoundationPassthrough_Lift.Build_FoundationPassthrough_Lift_C
+look 0 -200 1200 0 0 400
+click Hud.Crosshair
+parts 5
+take /Game/FactoryGame/Buildable/Factory/SignDigital/Build_StandaloneWidgetSign_Medium.Build_StandaloneWidgetSign_Medium_C
+look -300 -600 1000 -300 200 400
+click Hud.Crosshair
+click Hud.Crosshair
+parts 7
+take /Game/FactoryGame/Buildable/Factory/PowerPoleMk1/Build_PowerPoleMk1.Build_PowerPoleMk1_C
+look 300 -700 1000 300 -200 400
+click Hud.Crosshair
+parts 8
+look 900 200 1000 300 200 400
+click Hud.Crosshair
+parts 9
+take /Game/FactoryGame/Buildable/Factory/PowerLine/Build_PowerLine.Build_PowerLine_C
+look 1100 -200 900 300 -200 900
+click Hud.Crosshair
+look 1100 200 900 300 200 900
+click Hud.Crosshair
+parts 10
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+stand 1100 -200 1300
+aim 0 0 500
+wait 0.3
+shot pointing-1
+is Passthrough_Lift
+# Through the middle of the hole, between the bars, and at the wire itself.
+aim 0 0 400
+wait 0.2
+is Passthrough_Lift
+aim 100 390 455
+wait 0.2
+is Railing_01
+aim -300 200 520
+wait 0.2
+is WidgetSign_Medium
+aim 300 0 1052
+wait 0.2
+is PowerLine
+stand 0 0 1300
+aim 0 1 400
+wait 0.2
+is Passthrough_Lift
+# The floor right in front of a constructor, and its foot.
+stand -1100 -1200 700
+aim -1100 -480 0
+wait 0.2
+is Y=-480.00
+aim -1450 -350 0
+wait 0.2
+is ConstructorMk1
+# Of the low fence, the game's own pointer meets only the rail.
+visit Fence_01
+wait 0.2
+is Fence_01

@@ -1,0 +1,130 @@
+# Choosing other buttons for a controller. A check doesn't save them, and always starts with the usual ones.
+message parts
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.Page.5
+read Options.Button.Dismantling=LT
+gone Options.ButtonReset.Dismantling
+gone Options.ButtonsReset
+wait 0.5
+shot buttons-1
+tidy
+
+# A key of the keyboard is no answer, and Esc leaves the button as it was.
+click Options.Button.Dismantling
+read Options.Button.Dismantling=Press a button
+key K
+read Options.Button.Dismantling=Press a button
+key Escape
+read Options.Button.Dismantling=LT
+see Options.Back
+# The menu button of the controller does the same.
+click Options.Button.Dismantling
+key Gamepad_Special_Right
+read Options.Button.Dismantling=LT
+click Options.Button.Dismantling
+key Gamepad_FaceButton_Top
+read Options.Button.Dismantling=Y
+see Options.ButtonReset.Dismantling
+see Options.ButtonsReset
+
+# One that does something else already is named, as the game does it.
+click Options.Button.TurnRight
+key Gamepad_DPad_Up
+read Options.ButtonsSaid=also the button for
+wait 0.3
+shot buttons-2-shared
+tidy
+click Options.ButtonReset.TurnRight
+read Options.Button.TurnRight=D-pad right
+# A that is held isn't also a click on the row under the cursor.
+click Options.Button.Place
+down Gamepad_FaceButton_Bottom
+read Options.ButtonsSaid=Jump
+again Gamepad_FaceButton_Bottom
+wait 0.3
+up Gamepad_FaceButton_Bottom
+wait 0.3
+read Options.Button.Place=A
+click Options.ButtonReset.Place
+# The cross nudges, and says so.
+wheel Options.Buttons -4
+wait 0.3
+click Options.Button.Height
+key Gamepad_DPad_Up
+read Options.ButtonsSaid=While a hologram is locked, D-pad up nudges it
+click Options.ButtonReset.Height
+read Options.ButtonsSaid=Changed.
+wheel Options.Buttons 20
+wait 0.3
+# Locking goes to another button than placing. While locked, it is before what that button does usually.
+click Options.Button.Lock
+key Gamepad_RightThumbstick
+read Options.ButtonsSaid=Nudge half a meter
+
+# The vibration.
+click Options.Page.4
+wait 0.3
+click Options.Rumble.0
+read Options.RumbleStrength=10
+click Options.RumbleStrength
+type 25
+key Enter
+read Options.RumbleStrength=10
+wait 0.3
+shot buttons-3-vibration
+tidy
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+
+# In the room, the new button dismantles and the old one does nothing.
+key Gamepad_LeftTrigger
+wait 0.3
+is mode Look
+read Hud.Hints=Y
+key Gamepad_FaceButton_Top
+is mode Dismantle
+key Gamepad_FaceButton_Top
+is mode Look
+
+# With RT alone, a long press doesn't lock any more. The stick's button does, without placing.
+stand 600 -1500 1400
+aim 1200 -1200 0
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+wait 0.3
+ghost 1200 -1200 200 0
+key Gamepad_DPad_Right
+read Hud.Hints=Hold RS
+wait 0.3
+ghost 1200 -1200 200 45
+# Without vibration, it feels nothing.
+felt None
+down Gamepad_RightTrigger
+wait 0.8
+up Gamepad_RightTrigger
+wait 0.3
+is loose
+parts 11
+down Gamepad_RightThumbstick
+wait 0.8
+up Gamepad_RightThumbstick
+is locked
+parts 11
+key Gamepad_RightTrigger
+parts 12
+
+# From a damaged file with settings, what can't have been chosen is left out.
+chosen Jump=Gamepad_RightTrigger Sprint=Gamepad_Special_Right Nothing=Gamepad_FaceButton_Top
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.Page.5
+wheel Options.Buttons -20
+wait 0.3
+read Options.Button.Jump=RT
+read Options.Button.Sprint=LS

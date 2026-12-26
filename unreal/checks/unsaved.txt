@@ -1,0 +1,134 @@
+# What is being typed, dragged or clicked when something else comes in between. Starts on a copy of "2-3 Balancer".
+parts 11
+drag game/Test World/Smelter row.sbpcfg
+wait 0.5
+drop
+message Smelter row
+wait 5
+
+# A number that is still being typed counts as a change when a file is dropped.
+down LeftControl
+key F
+up LeftControl
+wait 0.5
+visit Build_SmelterMk1_C
+see Hud.Machine
+wait 1
+key E
+wait 0.5
+click Machine.Percent
+key ctrl+A
+type 150
+drag 2-3 Balancer.sbp
+drop
+see Open.Ask.Discard
+key Escape
+gone Open.Ask.Discard
+key Escape
+gone Open.Search
+wait 1
+key E
+read Machine.Percent=150
+wait 0.5
+
+# The second of two quick clicks counts too.
+click Machine.Sloop.1
+click Machine.Sloop.1
+wait 1
+read Machine.Boost=They make more
+click Machine.Shard.2
+click Machine.Shard.2
+wait 1
+read Machine.Percent=150
+click Machine.Recipe.Recipe_IngotCopper_C
+click Machine.Recipe.Recipe_IngotIron_C
+wait 1
+read Machine.Name=Smelter
+key Escape
+gone Machine.Name
+read Hud.Machine=Iron Ingot
+wait 0.5
+
+# E right after an undo shows what is left.
+key E
+wait 0.5
+click Machine.Percent
+key ctrl+A
+type 60
+key Enter
+read Machine.Percent=60
+key Escape
+gone Machine.Name
+wait 0.5
+down LeftControl
+key Z
+up LeftControl
+key E
+see Machine.Name
+wait 1
+read Machine.Percent=150
+key Escape
+gone Machine.Name
+
+# The same with what is typed on a sign, in a blueprint that was just saved.
+take /Game/FactoryGame/Buildable/Factory/SignDigital/Build_StandaloneWidgetSign_SmallVeryWide.Build_StandaloneWidgetSign_SmallVeryWide_C
+stand 1200 0 300
+aim 1200 400 0
+wait 0.3
+down LeftControl
+wait 0.4
+key LeftMouseButton
+up LeftControl
+wait 0.5
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+aim 1200 400 15
+see Hud.Machine
+down LeftControl
+key S
+up LeftControl
+message Saved
+wait 1
+key E
+wait 0.5
+click Sign.Text.Name
+key ctrl+A
+type Typed
+drag 2-3 Balancer.sbp
+drop
+see Open.Ask.Discard
+key Escape
+gone Open.Ask.Discard
+key Escape
+gone Open.Search
+wait 1
+
+# A list that was open doesn't come back.
+key E
+wait 0.5
+read Sign.Text.Name=Typed
+click Sign.Icon.Icon
+see Sign.IconSearch
+drag 2-3 Balancer.sbp
+drop
+see Open.Ask.Discard
+key Escape
+gone Open.Ask.Discard
+key Escape
+gone Open.Search
+wait 1
+key E
+see Sign.Preview
+wait 0.5
+gone Sign.IconSearch
+
+# Esc in the middle of dragging a color.
+slide Sign.Hue Escape
+gone Sign.Preview
+wait 0.5
+key E
+see Sign.Preview
+key Escape
+gone Sign.Preview

@@ -1,0 +1,51 @@
+# E on a door in a wall goes to its next mode at once. Starts on a copy of "2-3 Balancer".
+parts 11
+stand 200 1200 700
+take /Game/FactoryGame/Buildable/Building/Wall/Build_Wall_Door_8x4_01.Build_Wall_Door_8x4_01_C
+aim 1200 1200 0
+wait 0.3
+key LeftMouseButton
+parts 12
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+# An automatic door opens for who comes near, and closes again. The other modes stay as they are.
+stand 1200 1200 700
+wait 1
+opened Build_Wall_Door_8x4_01_C 0
+stand 800 1200 200
+wait 1
+opened Build_Wall_Door_8x4_01_C 100
+stand 300 1200 200
+wait 1
+opened Build_Wall_Door_8x4_01_C 0
+visit Build_Wall_Door_8x4_01_C
+wait 1
+read Hud.Machine=always closed (now automatic)
+shot doors-1-new
+key E
+quiet
+read Hud.Machine=always open (now always closed)
+# Twice right after each other goes two further.
+key E
+key E
+wait 0.5
+quiet
+read Hud.Machine=always closed (now automatic)
+key E
+quiet
+key E
+quiet
+read Hud.Machine=automatic (now always open)
+shot doors-2-open
+stand 300 1200 200
+wait 1
+opened Build_Wall_Door_8x4_01_C 100
+visit Build_Wall_Door_8x4_01_C
+wait 0.5
+down LeftControl
+key Z
+up LeftControl
+quiet
+read Hud.Machine=always open (now always closed)

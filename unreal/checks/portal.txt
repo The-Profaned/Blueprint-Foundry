@@ -1,0 +1,34 @@
+# The name of a portal. Starts on a copy of "2-3 Balancer".
+parts 11
+stand -1000 1400 900
+take /Game/FactoryGame/Buildable/Factory/Portal/Build_PortalSatellite.Build_PortalSatellite_C
+aim 600 1000 0
+wait 0.3
+shot portal-0-place
+key LeftMouseButton
+parts 12
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+visit Build_PortalSatellite_C
+wait 1
+read Hud.Machine=Portal
+key E
+wait 1
+see Device.Tag
+gone Device.Group.1
+click Device.Tag
+type A name that is longer than one on a switch
+wait 0.3
+shot portal-1-name
+tidy
+# Esc keeps what was typed.
+key Escape
+gone Device.Tag
+quiet
+key E
+wait 0.5
+read Device.Tag=A name that is longer than one on a switch
+key Escape
+gone Device.Tag

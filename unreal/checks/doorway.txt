@@ -1,0 +1,70 @@
+# A door stops the player while it is always closed, and nobody gets stuck in it. Starts on a copy of "2-3 Balancer".
+message parts
+stand 1100 -1300 500
+take /Game/FactoryGame/Buildable/Building/Wall/Build_Wall_Door_8x4_01.Build_Wall_Door_8x4_01_C
+aim 1100 -400 0
+wait 0.3
+ghost 1100 -400 0
+key LeftMouseButton
+parts 12
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+is mode None
+# On foot from here.
+key SpaceBar
+key SpaceBar
+wait 1
+# Automatic: through it.
+feet 700 -400 1 0 0
+wait 0.3
+down W
+wait 1.2
+up W
+wait 0.3
+near 1400 -400 200
+# Always closed: stopped in front of it, from both sides.
+feet 800 -400 1 0 0
+wait 1
+read Hud.Machine=always closed (now automatic)
+key E
+quiet
+read Hud.Machine=always open (now always closed)
+down W
+wait 1.2
+up W
+wait 0.3
+near 1054 -400 5
+shot doorway-1-closed
+feet 1400 -400 1 180 0
+down W
+wait 1.2
+up W
+wait 0.3
+near 1146 -400 5
+# Always open: through it.
+key E
+quiet
+read Hud.Machine=automatic (now always open)
+down W
+wait 1.2
+up W
+wait 0.3
+near 570 -400 100
+# Undone while standing in it: the door is closed again, and the player can still leave on either side.
+feet 1100 -400 1 0 0
+down LeftControl
+key Z
+up LeftControl
+wait 0.5
+down W
+wait 0.5
+up W
+wait 0.3
+near 1350 -400 100
+down S
+wait 1
+up S
+wait 0.3
+near 1146 -400 5

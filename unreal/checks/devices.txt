@@ -1,0 +1,122 @@
+# What priority mergers, power switches, valves and stations are set to. Starts on a copy of "2-3 Balancer".
+parts 11
+stand 200 1200 500
+take /Game/FactoryGame/Buildable/Factory/CA_MergerPriority/Build_ConveyorAttachmentMergerPriority.Build_ConveyorAttachmentMergerPriority_C
+aim 1200 1200 0
+wait 0.3
+key LeftMouseButton
+parts 12
+take /Game/FactoryGame/Buildable/Factory/PriorityPowerSwitch/Build_PriorityPowerSwitch.Build_PriorityPowerSwitch_C
+stand 600 -400 500
+aim 1200 -1000 0
+wait 0.3
+shot switch-placing
+key LeftMouseButton
+parts 13
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+
+visit Build_ConveyorAttachmentMergerPriority_C
+wait 1
+read Hud.Machine=Priority Merger
+key E
+wait 1
+see Device.Input2.0
+gone Device.On.0
+# Right after each other. Both are kept.
+click Device.Input2.2
+click Device.Input0.1
+wait 0.5
+tidy
+key Escape
+gone Device.Input2.0
+key E
+see Device.Input2.0
+wait 0.5
+shot merger
+key Escape
+gone Device.Input2.0
+
+visit Build_PriorityPowerSwitch_C
+wait 1
+read Hud.Machine=Priority Power Switch
+key E
+wait 1
+gone Device.Input2.0
+click Device.On.1
+click Device.Group.8
+wait 0.5
+click Device.Tag
+type Smelters north and one more
+read Device.Tag=Smelters north and o
+shot switch
+tidy
+# Esc keeps what was typed.
+key Escape
+gone Device.Tag
+wait 0.5
+key E
+wait 1
+read Device.Tag=Smelters north and o
+click Device.Done
+wait 0.3
+gone Device.Tag
+
+# The last change was the name.
+down LeftControl
+key Z
+up LeftControl
+wait 0.5
+key E
+wait 1
+gone Device.Flow
+see Device.Tag
+shot switch-undone
+key Escape
+
+# A valve sits on a pipe.
+take /Game/FactoryGame/Buildable/Factory/Pipeline/Build_Pipeline.Build_Pipeline_C
+look -1300 650 600 -1300 1100 0
+wait 0.3
+click Hud.Crosshair
+look -1300 400 400 -1300 1100 100
+wait 0.3
+click Hud.Crosshair
+look -500 650 600 -500 1100 0
+wait 0.3
+click Hud.Crosshair
+look -500 400 400 -500 1100 100
+wait 0.3
+click Hud.Crosshair
+parts 16
+take /Game/FactoryGame/Buildable/Factory/PipeValve/Build_Valve.Build_Valve_C
+look -900 600 500 -900 1100 210
+wait 0.3
+click Hud.Crosshair
+wait 0.3
+click Hud.Crosshair
+parts 18
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+visit Build_Valve_C
+wait 1
+key E
+wait 1
+read Device.Flow=600
+click Device.Flow
+key ctrl+A
+type 120.5
+key Enter
+wait 0.5
+read Device.Flow=120.5
+shot valve
+tidy
+key Escape
+key E
+wait 1
+read Device.Flow=120.5
+key Escape

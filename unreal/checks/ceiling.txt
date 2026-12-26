@@ -1,0 +1,35 @@
+# What is held against the underside of a foundation. In a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+stand -700 900 900
+take /Game/FactoryGame/Buildable/Building/Wall/Build_Wall_8x4_01.Build_Wall_8x4_01_C
+aim 500 900 0
+wait 0.3
+is valid
+key LeftMouseButton
+parts 1
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x1_01.Build_Foundation_8x1_01_C
+aim 490 900 380
+wait 0.3
+is valid
+shot ceiling-0-floor
+key LeftMouseButton
+parts 2
+# A machine doesn't go there, and a wall outlet hangs from it.
+stand 0 600 150
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+aim 0 800 400
+wait 0.3
+is Surface is too uneven!
+shot ceiling-1-machine
+take /Game/FactoryGame/Buildable/Factory/PowerPoleWall/Build_PowerPoleWall.Build_PowerPoleWall_C
+wait 0.3
+is valid
+shot ceiling-2-outlet
+key LeftMouseButton
+parts 3

@@ -1,0 +1,7 @@
+# The two pictures have to differ: the belts of the sample move.
+message parts
+look 1200 -900 700 0 0 150
+wait 2
+shot moving-1
+wait 0.6
+shot moving-2

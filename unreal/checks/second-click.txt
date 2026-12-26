@@ -1,0 +1,117 @@
+# Parts that take two clicks: the first puts them down, the second sets their height or angle. On a copy of "2-3 Balancer".
+parts 11
+stand 200 1200 700
+take /Game/FactoryGame/Buildable/Factory/ConveyorPole/Build_ConveyorPole.Build_ConveyorPole_C
+aim 1200 1200 0
+wait 0.3
+ghost 1200 1200 0 0
+is loose
+key LeftMouseButton
+parts 11
+is started
+is now 1 m
+aim 1200 1200 500
+wait 0.3
+is now 5 m
+shot second-click-1-pole
+# The wheel still turns it.
+scroll 1
+wait 0.3
+ghost 1200 1200 0 45
+aim 1200 1200 2000
+wait 0.3
+is now 7 m
+# Right click takes it up again, and the next one starts low.
+key RightMouseButton
+is loose
+aim 1200 1200 0
+wait 0.3
+key LeftMouseButton
+aim 1200 1200 300
+wait 0.3
+is now 3 m
+key LeftMouseButton
+parts 12
+is loose
+
+# A pipe support tilts by looking up or down with Ctrl, and keeps its height.
+take /Game/FactoryGame/Buildable/Factory/PipelineSupport/Build_PipelineSupport.Build_PipelineSupport_C
+aim 1200 800 0
+wait 0.3
+key LeftMouseButton
+aim 1200 800 280
+wait 0.3
+is now 2.75 m
+down LeftControl
+aim 1200 800 900
+wait 0.3
+is now 2.75 m
+shot second-click-2-tilted
+ghost 1200 800 0 0
+key LeftMouseButton
+wait 0.2
+up LeftControl
+parts 13
+
+take /Game/FactoryGame/Buildable/Building/Ladder/Build_Ladder.Build_Ladder_C
+aim 800 1200 0
+wait 0.3
+key LeftMouseButton
+aim 800 1200 830
+wait 0.3
+is now 8 m
+shot second-click-3-ladder
+key LeftMouseButton
+parts 14
+
+stand 1000 -500 900
+take /Game/FactoryGame/Buildable/Factory/JumpPad/Build_JumpPadAdjustable.Build_JumpPadAdjustable_C
+aim 1000 -1200 0
+wait 0.3
+key LeftMouseButton
+is now 45
+scroll 1
+scroll 1
+wait 0.3
+is now 55
+key LeftMouseButton
+parts 15
+
+# Something that hangs on a wall says so at the floor.
+take /Game/FactoryGame/Buildable/Factory/PowerPoleWall/Build_PowerPoleWall.Build_PowerPoleWall_C
+aim 1200 -400 0
+wait 0.3
+is Must snap to a Wall or similar!
+is blocked
+
+shot second-click-4-wall
+
+# Undoing it all leaves the file as it was.
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+parts 11
+save second-click
+wait 1
+same second-click

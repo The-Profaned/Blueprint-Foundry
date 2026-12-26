@@ -1,0 +1,79 @@
+# The computer at the edge of the designer opens the settings of the blueprint, on a copy of "2-3 Balancer".
+parts 11
+# The laptop on its desk.
+look -100 -1300 180 -100 -1940 130
+wait 1
+read Hud.Machine=E
+read Hud.Machine=Name, save or clear
+shot computer-1
+tidy
+key E
+see Setup.Name
+read Setup.Name=2-3 Balancer
+wait 0.5
+shot computer-2-settings
+tidy
+click Setup.Back
+gone Setup.Name
+# From its back too.
+look 0 -2700 180 0 -1900 60
+read Hud.Machine=Name, save or clear
+# Beside it, through its frame, from too far away and with a part in hand it isn't there.
+look 700 -1300 180 700 -1940 60
+gone Hud.Machine
+look 0 -1300 180 0 -1940 210
+gone Hud.Machine
+look -100 700 180 -100 -1940 130
+gone Hud.Machine
+look -100 -1300 180 -100 -1940 130
+read Hud.Machine=Name, save or clear
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+gone Hud.Machine
+key E
+wait 0.5
+gone Setup.Name
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+# With a controller.
+key Gamepad_LeftStick_Up
+look -100 -1300 180 -100 -1940 130
+read Hud.Machine=X
+key Gamepad_FaceButton_Left
+see Setup.Name
+# And from there to the list of the others.
+click Setup.Others
+gone Setup.Name
+see Open.Continue
+
+# The larger designers have it at their own edge. A new blueprint has nothing to clear.
+click Open.New.2
+gone Open.New.2
+parts 0
+look -100 -1700 180 -100 -2340 130
+read Hud.Machine=Name, save or clear
+wait 0.5
+shot computer-3-mk2
+key O
+see Open.New.3
+click Open.New.3
+gone Open.New.3
+wait 1
+look -100 -2100 180 -100 -2740 130
+read Hud.Machine=Name, save or clear
+down E
+see Setup.Name
+wait 0.5
+# E is still down, and the field has the keyboard.
+again E
+again E
+wait 0.2
+up E
+read Setup.Name=New blueprint
+type Eel
+read Setup.Name=Eel
+again L
+read Setup.Name=Eell
+click Setup.Back
+gone Setup.Name

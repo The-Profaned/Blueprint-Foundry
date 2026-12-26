@@ -1,0 +1,98 @@
+# The open area: finished blueprints side by side without a designer around them, and what links up between them.
+message parts
+key O
+see Open.Area
+wait 1
+shot open
+tidy
+click Open.Area
+gone Open.Area
+message Place saved blueprints here
+parts 0
+wait 1
+shot empty
+
+# Three straight pieces of railway in a row, each against the one before. Their tracks are 10 m above the floor of their designer, so here too.
+stand -3000 -4500 2500
+aim 0 0 0
+hold game/Test World/Double rail
+wait 0.5
+is valid
+key LeftMouseButton
+wait 0.5
+# The mode that only this place has: one click for each, exactly end to end.
+read Hud.Hand=Build mode: End to End (only here)
+stand 5000 600 2000
+aim 1980 600 1000
+wait 0.5
+read Hud.Hand=2 connections fixed. The next click places the blueprint.
+shot second
+key LeftMouseButton
+wait 0.5
+# And as in the game, with a click that fixes the connections first.
+down R
+wait 0.4
+see Hud.Modes
+shot modes
+tidy Hud.Modes
+up R
+gone Hud.Modes
+key R
+key R
+key R
+key R
+read Hud.Hand=Build mode: Blueprint Snap & Auto Connect
+stand 9000 600 2000
+aim 5980 600 1000
+wait 0.5
+shot third
+read Hud.Hand=2 connections to fix
+key LeftMouseButton
+read Hud.Hand=2 connections fixed
+key LeftMouseButton
+wait 0.5
+# Back to the list of blueprints, and out of that.
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+
+# What links up in all of it.
+look 1000 -7000 4500 4000 0 1000
+key V
+see Panel.All
+key Tab
+wait 0.5
+click Panel.LinkCheck
+read Panel.Link=3 blueprints, 4 connections between them, and 0 ends that could meet
+wait 1
+shot links
+tidy Panel.All
+key V
+gone Panel.All
+
+# It isn't saved, says why, and opens another blueprint without a question.
+down LeftControl
+key S
+up LeftControl
+message only for trying blueprints out
+gone Setup.Name
+key O
+see Open.New.1
+gone Open.Setup
+wait 1
+click Open.New.1
+gone Open.New.1
+parts 0
+
+# It comes back as it was.
+key O
+see Open.Area
+wait 1
+click Open.Area
+gone Open.Area
+message The open area, with 3 blueprints.
+wait 1
+look 1000 -7000 4500 4000 0 1000
+wait 1
+shot again

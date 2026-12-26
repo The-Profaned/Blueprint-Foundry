@@ -1,0 +1,101 @@
+# Items fly to parts, which rise when they are built and dissolve when they are dismantled. Undo and redo do neither. In a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+collect
+wait 1
+stand 100 -2000 500
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+aim -400 0 0
+wait 0.3
+is valid
+key LeftMouseButton
+parts 1
+aim 600 0 100
+wait 0.25
+shot effects-0-thrown
+wait 0.5
+shot effects-1-rising
+wait 0.5
+shot effects-2-risen
+wait 2
+shot effects-3-built
+# A belt grows along its length, and the poles rise.
+take /Game/FactoryGame/Buildable/Factory/ConveyorBeltMk1/Build_ConveyorBeltMk1.Build_ConveyorBeltMk1_C
+aim -900 -900 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+key LeftMouseButton
+wait 0.2
+aim 900 -900 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+key LeftMouseButton
+parts 4
+aim 0 -900 0
+wait 0.7
+shot effects-4-belt
+wait 2.5
+aim -400 -300 300
+wait 0.3
+key F
+is mode Dismantle
+wait 0.5
+down LeftMouseButton
+parts 3
+up LeftMouseButton
+wait 0.2
+shot effects-5-dismantled
+wait 1
+shot effects-6-gone
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+parts 4
+shot effects-7-undone
+# A power line keeps the older effect, and a row of foundations grows along the row.
+key Escape
+wait 0.3
+take /Game/FactoryGame/Buildable/Factory/PowerPoleMk1/Build_PowerPoleMk1.Build_PowerPoleMk1_C
+look 0 -1900 700 0 -1300 0
+click Hud.Crosshair
+parts 5
+look 800 -1900 700 800 -1300 0
+click Hud.Crosshair
+parts 6
+take /Game/FactoryGame/Buildable/Factory/PowerLine/Build_PowerLine.Build_PowerLine_C
+wait 2
+look 0 -2100 900 0 -1300 500
+click Hud.Crosshair
+look 800 -2100 900 800 -1300 500
+click Hud.Crosshair
+parts 7
+wait 0.15
+shot effects-8-line
+wait 2
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+stand 0 -3400 1500
+aim -1200 -1200 0
+wait 0.3
+key R
+is Zoop
+key LeftMouseButton
+is started
+aim 1200 -1200 0
+wait 0.3
+is 4 holograms
+key LeftMouseButton
+parts 11
+aim 0 1300 0
+wait 1.3
+shot effects-9-row
+wait 2.5
+shot effects-9-row-built

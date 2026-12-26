@@ -1,0 +1,6 @@
+# The same line ends everywhere, whatever Git is set to on this PC. Some tests read files as they are.
+* text=auto eol=lf
+*.sbp binary
+*.sbpcfg binary
+# Made by `npm run build:showcase`.
+/docs/index.html linguist-generated -diff

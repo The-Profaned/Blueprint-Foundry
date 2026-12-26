@@ -1,0 +1,75 @@
+# Pointing at a placed part puts another in its place, and a power pole goes into a power line. In a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+stand 0 -1300 900
+take /Game/FactoryGame/Buildable/Factory/PowerPoleMk1/Build_PowerPoleMk1.Build_PowerPoleMk1_C
+aim -800 0 0
+wait 0.3
+key LeftMouseButton
+parts 1
+aim 800 0 0
+wait 0.3
+key LeftMouseButton
+parts 2
+take /Game/FactoryGame/Buildable/Factory/PowerLine/Build_PowerLine.Build_PowerLine_C
+aim -800 0 700
+wait 0.3
+is valid
+key LeftMouseButton
+wait 0.2
+aim 800 0 700
+wait 0.3
+is valid
+key LeftMouseButton
+parts 3
+# The pointer meets the line where it hangs.
+take /Game/FactoryGame/Buildable/Factory/PowerPoleMk1/Build_PowerPoleMk1.Build_PowerPoleMk1_C
+aim 0 0 652
+wait 0.3
+is Build_PowerLine_C
+is 3 holograms
+is valid
+shot replacing-1-line
+key LeftMouseButton
+parts 5
+# A better pole takes the place of the first, and its line stays.
+take /Game/FactoryGame/Buildable/Factory/PowerPoleMk3/Build_PowerPoleMk3.Build_PowerPoleMk3_C
+aim -800 0 300
+wait 0.3
+is valid
+ghost -800 0 0
+shot replacing-2-pole
+key LeftMouseButton
+parts 5
+# FICSMAS lights take the place of a power line.
+take /Game/FactoryGame/Events/Christmas/Buildings/PowerLineLights/Build_XmassLightsLine.Build_XmassLightsLine_C
+aim 400 0 652
+wait 0.3
+is Build_PowerLine_C
+is valid
+shot replacing-3-lights
+key LeftMouseButton
+parts 5
+wait 0.3
+is Build_XmassLightsLine_C
+# A window in a wall, with Ctrl.
+take /Game/FactoryGame/Buildable/Building/Wall/Build_Wall_8x4_01.Build_Wall_8x4_01_C
+aim 500 900 0
+wait 0.3
+key LeftMouseButton
+parts 6
+take /Game/FactoryGame/Buildable/Building/Wall/Build_Wall_Window_8x4_01.Build_Wall_Window_8x4_01_C
+aim 475 900 200
+down LeftControl
+wait 0.3
+is valid
+shot replacing-4-window
+key LeftMouseButton
+wait 0.2
+up LeftControl
+parts 6

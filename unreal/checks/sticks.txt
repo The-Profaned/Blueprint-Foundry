@@ -1,0 +1,198 @@
+# The settings for a controller's sticks and for lining up with it, and a pipe support that tilts without Ctrl. A check doesn't save them, and always starts with the usual ones.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.Page.4
+read Options.LookX=5
+read Options.LookY=5
+read Options.LookQuiet=2
+read Options.MoveX=10
+read Options.MoveY=10
+read Options.MoveQuiet=2
+wait 0.5
+shot sticks-1
+tidy
+click Options.LookX
+type 10
+key Enter
+read Options.LookX=10
+click Options.MoveY
+type 5
+key Enter
+read Options.MoveY=5
+click Options.MoveQuiet
+type 5
+key Enter
+read Options.MoveQuiet=5
+click Options.InvertMoveX
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+
+# Twice as fast, a second of the right stick is half a turn. Ahead at half the speed is then the other way.
+feet 0 0 5 0 0
+wait 0.5
+stick right 1 0
+wait 1
+stick right 0 0
+wait 0.3
+stick left 0 1
+wait 0.5
+moves 273 12
+wait 1.5
+stick left 0 0
+wait 0.3
+near -500 0 300
+# Under the larger dead zone nothing moves, and halfway above it is half of that speed. What is held isn't W any more.
+stick left 0 0.45
+down Gamepad_LeftStick_Up
+wait 0.5
+moves 0 5
+up Gamepad_LeftStick_Up
+stick left 0 0.75
+wait 0.5
+moves 136 12
+stick left 0 0
+wait 0.5
+# To the right is to the left.
+feet 0 0 5 0 0
+wait 0.5
+stick left 1 0
+wait 1
+stick left 0 0
+wait 0.3
+near 0 -450 250
+
+# In menus even the largest dead zone leaves a way back.
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.Page.4
+click Options.MoveQuiet
+type 10
+key Enter
+read Options.MoveQuiet=10
+click Options.InvertMoveX
+steer Options.Page.5
+key Gamepad_FaceButton_Bottom
+see Options.Buttons
+click Options.Page.4
+wheel Options.Controller -20
+wait 0.5
+click Options.Snap.0
+wait 0.3
+shot sticks-2-lining-up
+tidy
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+
+# The right shoulder turns lining up on, and off again. The help says so.
+stand 1100 0 700
+take /Game/FactoryGame/Buildable/Factory/CA_Splitter/Build_ConveyorAttachmentSplitter.Build_ConveyorAttachmentSplitter_C
+aim 0 -1400 0
+wait 0.3
+key LeftMouseButton
+parts 1
+take /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+aim 130 600 0
+wait 0.3
+ghost 100 600 0
+key Gamepad_RightShoulder
+wait 0.3
+ghost 200 600 0
+read Hud.Hints=(on)
+shot sticks-3-on
+tidy Hud.Hints
+# Also after a look at another window.
+away
+wait 0.3
+back
+wait 0.3
+aim 130 500 0
+wait 0.3
+ghost 200 500 0
+read Hud.Hints=(on)
+aim 130 600 0
+wait 0.3
+key Gamepad_RightShoulder
+wait 0.3
+ghost 100 600 0
+lacks Hud.Hints=(on)
+# It ends with building.
+key Gamepad_RightShoulder
+wait 0.3
+ghost 200 600 0
+key Gamepad_LeftShoulder
+see Menu.Search
+key Gamepad_FaceButton_Right
+gone Menu.Search
+take /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+wait 0.3
+ghost 100 600 0
+lacks Hud.Hints=(on)
+
+# Or stays on for the next part.
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+click Options.Page.4
+wheel Options.Controller -20
+wait 0.5
+click Options.KeepSnap.1
+click Options.Page.1
+click Options.Tilt.0
+wait 0.3
+shot sticks-4-controls
+tidy
+click Options.Back
+see Open.Continue
+click Open.Continue
+gone Open.Continue
+take /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+aim 130 600 0
+key Gamepad_RightShoulder
+wait 0.3
+ghost 200 600 0
+key Gamepad_LeftShoulder
+see Menu.Search
+key Gamepad_FaceButton_Right
+gone Menu.Search
+take /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+wait 0.3
+ghost 200 600 0
+# With the keyboard it isn't on.
+key LeftShift
+wait 0.3
+ghost 100 600 0
+
+# A pipe support tilts without Ctrl now, and gets its height with it.
+take /Game/FactoryGame/Buildable/Factory/PipelineSupport/Build_PipelineSupport.Build_PipelineSupport_C
+aim 0 600 0
+wait 0.3
+key LeftMouseButton
+aim 0 600 900
+read Hud.Hint=to tilt it
+wait 0.3
+is now 1.75 m
+shot sticks-5-tilted
+down LeftControl
+aim 0 600 280
+wait 0.3
+is now 2.75 m
+up LeftControl
+key LeftMouseButton
+wait 0.2
+parts 2

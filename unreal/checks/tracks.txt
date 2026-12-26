@@ -1,0 +1,83 @@
+# A signal cuts a track where it is pointed at, and a track that starts on another one branches off with a switch control. In the largest designer.
+message parts
+key O
+see Open.New.3
+wait 1
+click Open.New.3
+gone Open.New.3
+parts 0
+stand -1200 -1000 1300
+take /Game/FactoryGame/Buildable/Factory/Train/Track/Build_RailroadTrack.Build_RailroadTrack_C
+aim -2100 -1000 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+is started
+stand 1000 -1000 1300
+aim 2100 -1000 0
+wait 0.3
+is valid
+key LeftMouseButton
+parts 1
+# The signal comes with the two pieces of the track.
+take /Game/FactoryGame/Buildable/Factory/Train/Signal/Build_RailroadBlockSignal.Build_RailroadBlockSignal_C
+stand 600 -1700 900
+aim 600 -1000 20
+wait 0.3
+is mode
+is valid
+shot tracks-1-signal
+key LeftMouseButton
+parts 3
+# A path signal takes the place of the block signal.
+take /Game/FactoryGame/Buildable/Factory/Train/Signal/Build_RailroadPathSignal.Build_RailroadPathSignal_C
+stand 600 -1700 900
+wait 0.3
+aim 600 -550 200
+wait 0.3
+is 1 holograms
+is valid
+key LeftMouseButton
+wait 0.2
+parts 3
+is Build_RailroadPathSignal_C
+# A track that starts in the middle of another one.
+take /Game/FactoryGame/Buildable/Factory/Train/Track/Build_RailroadTrack.Build_RailroadTrack_C
+stand -800 -1500 1300
+aim -800 -1000 20
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+stand 1000 -600 1300
+aim 2200 -400 0
+wait 0.3
+is mode
+is valid
+shot tracks-2-branch
+key LeftMouseButton
+parts 6
+shot tracks-3-switch
+# E on the switch leads trains to its other track at once. The first Esc lets go of the next track, which goes on from this one.
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+visit Build_RailroadSwitchControl_C
+wait 1
+read Hud.Machine=Set this switch to track 2 of 2 (now 1)
+key E
+quiet
+read Hud.Machine=Set this switch to track 1 of 2 (now 2)
+shot tracks-4-turned
+key E
+quiet
+read Hud.Machine=Set this switch to track 2 of 2 (now 1)
+down LeftControl
+key Z
+up LeftControl
+quiet
+read Hud.Machine=Set this switch to track 1 of 2 (now 2)

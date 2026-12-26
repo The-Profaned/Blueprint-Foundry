@@ -1,0 +1,196 @@
+# The build menu and the customizer. Starts on a copy of "2-3 Balancer".
+parts 11
+wait 2
+
+key Q
+see Menu.Search
+see Menu.Detail
+gone Menu.Clear
+click Menu.Category.Production
+hover Part.Build_ConstructorMk1_C
+wait 2
+shot menu-1-production
+tidy
+
+# Hovering and a number key fill the hotbar. The number shows on the tile and in the detail pane.
+key One
+wait 1
+shot menu-2-assigned
+tidy
+
+# Only the parts in the chosen material show.
+click Menu.Category.Foundations
+see Part.Build_Foundation_8x4_01_C
+gone Part.Build_Foundation_Concrete_8x4_C
+click Menu.Material.Foundations.Concrete Foundation
+see Part.Build_Foundation_Concrete_8x4_C
+gone Part.Build_Foundation_8x4_01_C
+hover Part.Build_Foundation_Concrete_8x4_C
+wait 2
+shot menu-3-concrete
+tidy
+
+# One click gives every group the same material, and one group can still differ.
+click Menu.All.Asphalt Foundation
+see Part.Build_Foundation_Asphalt_8x4_C
+gone Part.Build_Foundation_Concrete_8x4_C
+click Menu.Material.Foundations.Concrete Foundation
+see Part.Build_Foundation_Concrete_8x4_C
+wait 1
+shot menu-3b-all
+tidy
+
+# A category keeps its place and its material.
+wheel Part.Build_Foundation_Concrete_8x4_C -3
+wait 1
+click Menu.Category.Logistics
+wait 1
+shot menu-4-logistics
+tidy
+click Menu.Category.Foundations
+gone Part.Build_Foundation_8x4_01_C
+wait 1
+shot menu-5-scrolled
+tidy
+
+# The longest texts that the game has about a part.
+key SpaceBar
+type portal
+hover Part.Build_Portal_C
+wait 2
+shot menu-5b-long
+tidy
+key Escape
+
+# The first find is shown on the right at once, and a number key goes to what is shown there.
+hover Menu.Search
+key SpaceBar
+type smelter
+read Menu.Detail=Smelter
+wait 0.5
+shot menu-5c-first
+tidy
+hover Part.Build_SmelterMk1_C
+hover Menu.Search
+key Escape
+hover Menu.Category.Production
+key Six
+read Menu.Detail=In the hotbar on key 6
+
+# The space that goes to the search is not typed. Q, X and numbers are.
+key SpaceBar
+type qx1
+wait 1
+see Menu.Clear
+gone Part.*
+shot menu-6-no-match
+tidy
+key Escape
+gone Menu.Clear
+see Menu.Search
+
+# All materials, over all categories.
+key ctrl+F
+type foundation 4
+see Part.Build_Foundation_8x4_01_C
+see Part.Build_Foundation_Concrete_8x4_C
+hover Part.Build_Foundation_8x4_01_C
+key alt+Two
+wait 2
+shot menu-7-search
+tidy
+click Menu.Clear
+gone Menu.Clear
+
+# More matches than are shown.
+click Menu.Search
+type o
+wait 2
+wheel Part.* -40
+wait 1
+shot menu-8-many
+tidy
+key Escape
+
+# Enter takes the first match.
+key SpaceBar
+type constructor
+see Part.Build_ConstructorMk1_C
+key Enter
+gone Menu.Search
+wait 1
+shot menu-9-in-hand
+tidy
+
+# A click takes a part, right click closes the menu.
+key Q
+see Menu.Search
+gone Menu.Clear
+click Menu.Category.Production
+click Part.Build_AssemblerMk1_C
+gone Menu.Search
+key Q
+see Menu.Search
+rightclick Menu.Detail
+gone Menu.Search
+
+# The customizer.
+key X
+see Swatch.SwatchDesc_Slot1_C
+hover Swatch.SwatchDesc_Slot1_C
+key Three
+wait 2
+shot menu-10-customizer
+tidy
+hover Swatch.PaintFinishDesc_Copper_C
+wait 1
+shot menu-11-finish
+tidy
+key SpaceBar
+type concrete
+see Material.Concrete Wall
+hover Material.Concrete Foundation
+wait 1
+shot menu-12-material
+tidy
+# Kept by a right click, it can go on the foundation in the hotbar, on key 2.
+rightclick Material.Concrete Foundation
+see Menu.ChangeHotbar
+hover Material.Concrete Wall
+click Menu.ChangeHotbar
+message Changed 1 part in the hotbar to Concrete Foundation.
+wait 1
+shot menu-12b-hotbar
+tidy
+key Escape
+see Swatch.SwatchDesc_Slot1_C
+# A swatch can be the one that new parts get.
+rightclick Swatch.SwatchDesc_Slot7_C
+see Menu.New.concreteFoundation
+click Menu.New.concreteFoundation
+click Menu.New.pipe
+wait 1
+shot menu-12c-new-parts
+tidy
+# A second right click lets go of it.
+rightclick Swatch.SwatchDesc_Slot7_C
+gone Menu.New.pipe
+hover Swatch.SwatchDesc_Slot1_C
+read Menu.Detail=Swatch 1
+key Escape
+
+# Q goes to the build menu, and closes it.
+key Q
+see Menu.Category.Production
+key X
+gone Menu.Category.Production
+see Swatch.SwatchDesc_Slot1_C
+click Swatch.SwatchDesc_Slot1_C
+gone Menu.Search
+wait 1
+shot menu-13-painting
+tidy
+key Q
+see Menu.Category.Production
+key Q
+gone Menu.Search

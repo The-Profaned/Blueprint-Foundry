@@ -1,0 +1,226 @@
+# The setup and open screens. The game's folder is a copy of the samples, in "Test World".
+message parts
+key O
+see Open.Continue
+wait 2
+shot open
+tidy
+wait 0.5
+click Open.Setup
+see Setup.World.files
+wait 2
+shot setup
+tidy
+wait 0.5
+
+# A name that Windows doesn't take
+click Setup.Name
+key ctrl+A
+type a:b
+see Setup.NameProblem
+shot name-problem
+tidy
+wait 0.5
+# Nor that the game doesn't take.
+click Setup.Name
+key ctrl+A
+type Builder's own
+read Setup.NameProblem=apostrophe
+key ctrl+A
+type .hidden
+read Setup.NameProblem=starts with a dot
+key ctrl+A
+type 2-3 Balancer (edited)
+gone Setup.NameProblem
+
+click Setup.Description
+type Splits two belts over three. Needs 270 items a minute.
+click Setup.Icon
+see Setup.IconSearch
+wait 2
+shot icons
+tidy Setup.Icons
+wait 0.5
+type heart
+see Setup.IconTile.602
+wait 1
+shot icon-search
+tidy Setup.Icons
+wait 0.5
+click Setup.IconTile.602
+gone Setup.IconSearch
+click Setup.Color.6
+click Setup.Size.2
+wait 1.5
+shot setup-changed
+tidy
+wait 0.5
+
+# Changes that aren't saved are never lost without a question
+key Escape
+gone Setup.Name
+key O
+see Open.New.1
+wait 1
+click Open.New.1
+see Open.Ask.Discard
+shot unsaved
+tidy Question
+wait 0.5
+click Open.Ask.Cancel
+gone Open.Ask.Discard
+parts 11
+
+# Nor when the window closes. The description that is being typed counts too.
+click Open.Setup
+see Setup.World.files
+wait 1
+click Setup.Description
+type Also typed.
+close
+see Open.Ask.Save
+key Escape
+gone Open.Ask.Save
+click Open.Continue
+gone Open.Continue
+close
+see Open.Ask.Save
+click Open.Ask.Save
+see Setup.World.files
+wait 1
+key Escape
+gone Setup.Name
+key O
+see Open.New.1
+click Open.New.1
+see Open.Ask.Save
+click Open.Ask.Save
+see Setup.World.files
+wait 1
+
+# The name of the original is taken
+click Setup.Name
+key ctrl+A
+type 2-3 Balancer
+click Setup.Save
+see Setup.Replace
+shot replace
+tidy Question
+wait 0.5
+click Setup.KeepOld
+gone Setup.Replace
+click Setup.Name
+key ctrl+A
+type 2-3 Balancer (edited)
+click Setup.Save
+message Saved
+gone Setup.Name
+
+# Then it goes on with what the question was about.
+parts 0
+wait 1
+shot saved
+tidy
+wait 0.5
+
+# A new blueprint needs a name before Ctrl+S can save it.
+key O
+see Open.New.2
+wait 1
+click Open.New.2
+gone Open.New.2
+parts 0
+down LeftControl
+key S
+up LeftControl
+see Setup.World.Test World
+wait 1
+shot setup-new
+tidy
+click Setup.Name
+key ctrl+A
+type Made by the check
+click Setup.Save
+message There are no parts to save yet.
+wait 0.5
+shot nothing-to-save
+tidy
+key Escape
+gone Setup.Name
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+look -800 0 600 0 0 0
+hands Foundation* | valid | *
+click Hud.Crosshair
+parts 1
+# The name is still what was typed.
+key O
+see Open.Setup
+wait 1
+click Open.Setup
+see Setup.Save
+wait 0.5
+click Setup.Save
+message Saved
+gone Setup.Name
+key O
+see Open.Blueprint.Made by the check
+see Open.Search
+wait 3
+shot list
+tidy
+wait 0.5
+click Open.Search
+type no blueprint has this name
+wait 1
+shot list-empty
+tidy
+wait 0.5
+# The search goes first.
+key Escape
+see Open.Blueprint.Made by the check
+key Escape
+gone Open.Search
+
+# Nothing is lost now, so it closes at once.
+close
+exits
+reopen
+# Without a blueprint. The last one that was saved is on the list.
+see Open.Search
+gone Open.Continue
+see Open.Blueprint.Made by the check
+wait 1
+shot reopened
+tidy
+click Open.Quit
+exits
+
+# One that has such a name already can still be opened and saved. Only a new name has to be better.
+key O
+see Open.Blueprint.An old 'name'
+wait 1
+click Open.Blueprint.An old 'name'
+gone Open.New.1
+parts 4
+key O
+see Open.Setup
+click Open.Setup
+see Setup.World.Test World
+wait 1
+gone Setup.NameProblem
+click Setup.Size.3
+click Setup.Save
+message Saved
+gone Setup.Name
+key O
+see Open.Setup
+click Open.Setup
+see Setup.World.Test World
+wait 1
+click Setup.Name
+key ctrl+A
+type A new 'name'
+read Setup.NameProblem=apostrophe
+click Setup.Save
+wait 0.5
+see Setup.Name

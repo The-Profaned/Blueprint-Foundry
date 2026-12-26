@@ -1,0 +1,178 @@
+# The HUD in every mode. Starts on a copy of "2-3 Balancer".
+parts 11
+see Hud.Message
+see Hud.Slot.0
+see Hud.Slot.9
+see Hud.Row
+see Hud.Hints
+see Hud.Crosshair
+gone Hud.Hand
+# The parts are drawn for the first time.
+wait 5
+shot hud-1-look
+tidy
+gone Hud.Message
+
+# To the right, until a merger is straight ahead.
+down D
+wait 0.8
+up D
+
+# Build mode: a constructor, kept in the first slot.
+key Q
+see Menu.Search
+gone Hud.Crosshair
+gone Hud.Hints
+see Hud.Slot.0
+click Menu.Category.Production
+click Part.Build_ConstructorMk1_C
+gone Menu.Search
+see Hud.Hand
+see Hud.Cost
+gone Hud.Modes
+# Alt has to be down for a frame before the number is pressed.
+down LeftAlt
+key One
+up LeftAlt
+wait 1
+shot hud-2-build
+tidy
+
+# A foundation has three build modes. It would stand in the merger, so there is a warning.
+key Q
+see Menu.Search
+click Menu.Category.Foundations
+click Part.Build_Foundation_8x4_01_C
+gone Menu.Search
+see Hud.Cost
+see Hud.Issues
+down LeftAlt
+key Two
+up LeftAlt
+down R
+see Hud.Modes
+wait 0.5
+shot hud-3-build-modes
+tidy
+up R
+gone Hud.Modes
+key H
+wait 0.5
+shot hud-4-locked
+tidy
+key H
+wait 0.5
+# The next mode is a row, and its first click only sets the start.
+key R
+wait 0.5
+key LeftMouseButton
+wait 0.5
+shot hud-5-row
+tidy
+
+# Dismantling the merger: what it gives back, and the ring while the click is held.
+key F
+gone Hud.Issues
+see Hud.Hand
+see Hud.Cost
+down LeftMouseButton
+wait 0.25
+shot hud-6-dismantle
+tidy
+up LeftMouseButton
+key G
+wait 0.5
+shot hud-7-dismantle-one-kind
+tidy
+key F
+gone Hud.Hand
+parts 11
+
+# From the hotbar, and another row.
+key One
+see Hud.Hand
+wait 0.5
+shot hud-8-from-hotbar
+tidy
+down LeftAlt
+wheel Hud.Crosshair 1
+wait 0.3
+shot hud-9-next-row
+tidy
+up LeftAlt
+wait 1.5
+shot hud-10-row-after
+tidy
+
+# The quick switch wheel. The mouse is on the third part when E is let go.
+key One
+see Hud.Hand
+down E
+see Wheel.2
+gone Hud.Crosshair
+hover Wheel.2
+wait 0.5
+shot hud-11-wheel
+tidy
+up E
+gone Wheel.2
+wait 0.5
+shot hud-12-switched
+tidy
+# A click shows the same shapes in the next material. The foundation is in the first row.
+down LeftAlt
+wheel Hud.Crosshair -1
+up LeftAlt
+wait 0.5
+key Two
+wait 0.5
+down E
+see Wheel.2
+key RightMouseButton
+hover Wheel.2
+wait 1
+shot hud-13-wheel-material
+tidy
+up E
+gone Wheel.2
+wait 0.5
+# A screen that opens over the wheel has the mouse and the keys.
+down E
+see Wheel.2
+key O
+see Open.Continue
+up E
+wait 0.5
+key Escape
+gone Open.Continue
+wait 0.5
+shot hud-14-material-switched
+tidy
+key Escape
+see Menu.Search
+wait 0.2
+key Escape
+gone Menu.Search
+
+# Selecting has its own panel. The Esc that ends it does not open the blueprints.
+wait 0.5
+key V
+wait 1
+shot hud-15-selecting
+tidy
+key Escape
+wait 1
+gone Open.Search
+shot hud-16-end
+tidy
+parts 11
+
+# A part that points at the sky has its price all the same. A belt's goes by its length.
+look -1500 -1300 700 -1400 -1300 5000
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+wait 0.5
+ghosts 0
+read Hud.Cost=Reinforced Iron Plate
+take /Game/FactoryGame/Buildable/Factory/ConveyorBeltMk1/Build_ConveyorBeltMk1.Build_ConveyorBeltMk1_C
+wait 0.5
+gone Hud.Cost

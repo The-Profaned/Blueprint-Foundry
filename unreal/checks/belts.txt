@@ -1,0 +1,48 @@
+# A belt carries the player along, and off its end. In a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+stand 0 -1300 1300
+take /Game/FactoryGame/Buildable/Factory/ConveyorBeltMk1/Build_ConveyorBeltMk1.Build_ConveyorBeltMk1_C
+aim -600 0 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+aim -600 0 100
+wait 0.3
+key LeftMouseButton
+wait 0.2
+aim 600 0 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+aim 600 0 100
+wait 0.3
+is valid
+key LeftMouseButton
+parts 3
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+wait 0.3
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+is mode Look
+down LeftControl
+wait 0.1
+key F
+wait 0.1
+up LeftControl
+wait 0.5
+feet -400 0 140 90 0
+wait 0.5
+shot belts-1
+near -200 0 30 100 60
+near 200 0 30 100 60
+wait 6
+# A Mk.1 is slow, so it ends on the edge of the pole.
+near 640 0 30 84 5

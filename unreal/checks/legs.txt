@@ -1,0 +1,34 @@
+# The legs of machines reach down to what is under each foot. In a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+stand 0 -900 700
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x1_01.Build_Foundation_8x1_01_C
+aim 0 0 0
+wait 0.3
+key LeftMouseButton
+parts 1
+# On the floor there are none.
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+aim -1100 0 0
+wait 0.3
+ground
+key LeftMouseButton
+parts 2
+# Half on the foundation, two feet stand on it and two on the floor.
+stand 900 -1100 400
+aim 380 0 100
+wait 0.3
+shot legs-1-hologram
+ground 1 -100 2 -100
+key LeftMouseButton
+parts 3
+key Escape
+wait 0.3
+key Escape
+wait 8
+shot legs-2-built

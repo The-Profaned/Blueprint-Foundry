@@ -1,0 +1,41 @@
+# A jump pad throws the player to where its arrows end, and a landing pad catches them. On a copy of "2-3 Balancer".
+parts 11
+stand -1300 -300 900
+take /Game/FactoryGame/Buildable/Factory/JumpPad/Build_JumpPadAdjustable.Build_JumpPadAdjustable_C
+aim -1300 1200 0
+wait 0.3
+key LeftMouseButton
+is started
+wait 0.3
+lands -1300 7957 -100
+shot jump-pads-1-arrows
+key LeftMouseButton
+parts 12
+take /Game/FactoryGame/Buildable/Factory/LandingPad/Build_LandingPad.Build_LandingPad_C
+stand 0 -600 1200
+aim 1000 -1000 0
+wait 0.3
+key LeftMouseButton
+parts 13
+shot jump-pads-2-built
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+# Drops onto the plate, and lands 67 m away.
+key SpaceBar
+key SpaceBar
+wait 0.5
+feet -1300 1200 300 90 0
+wait 0.6
+rises 1500 600
+shot jump-pads-3-thrown
+wait 5
+near -1300 7957 150 -100 30
+# Falls into the jelly, sinks slowly and stands on the ground of the pad.
+feet 1000 -1000 1600 90 0
+wait 1.6
+rises -92 20
+shot jump-pads-4-jelly
+wait 5
+rises 0 1

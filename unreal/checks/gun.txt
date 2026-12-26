@@ -1,0 +1,87 @@
+# The build gun in the player's hands, on a copy of "2-3 Balancer". Without the exported gun only the rest is checked.
+gun away
+feet -1200 -1200 5 0 0
+wait 0.5
+key F
+is mode Dismantle
+gun equip
+wait 0.4
+shot gun-1-equip
+wait 1
+gun idle
+key Escape
+gun away
+
+# Every click plays the move for building.
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+wait 2
+gun idle
+shot gun-2-idle
+key LeftMouseButton
+gun build
+wait 0.15
+shot gun-3-build
+wait 1
+gun idle
+
+# Walking and running swing it.
+aim 1200 -1200 160
+down W
+wait 0.5
+gun run
+shot gun-4-run
+up W
+wait 0.6
+gun idle
+key Escape
+is mode Menu
+wait 0.3
+key Escape
+is mode Look
+
+# Dismantling plays while the button is held, and stops with it. R held shows both modes, and the wheel changes them.
+key F
+is mode Dismantle
+stand 0 -1300 500
+aim 0 -500 50
+wait 2
+down LeftMouseButton
+gun dismantle
+wait 0.3
+shot gun-5-dismantle
+up LeftMouseButton
+wait 0.8
+gun idle
+is build mode Default
+down R
+wait 0.4
+scroll -1
+wait 0.3
+is build mode Blueprint
+shot gun-6-modes
+scroll 1
+wait 0.3
+is build mode Default
+up R
+wait 0.3
+is build mode Default
+key R
+is build mode Blueprint
+# This part came in no placed blueprint, so a hold leaves it alone.
+down LeftMouseButton
+wait 1.2
+up LeftMouseButton
+parts 11
+key R
+key Escape
+gun away
+
+# Close to a part it isn't cut off by it, and it follows the eyes up and down.
+feet 0 -760 5 90 0
+wait 0.5
+key F
+wait 1.6
+gun idle
+shot gun-7-near
+key Escape
+gun away

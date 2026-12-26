@@ -1,0 +1,78 @@
+# More parts that take the place of the one that is pointed at. In a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+# A better pipe. Each support takes a click for its place and one for its height.
+stand 0 -1300 900
+take /Game/FactoryGame/Buildable/Factory/Pipeline/Build_Pipeline.Build_Pipeline_C
+aim -800 0 0
+wait 0.3
+is valid
+key LeftMouseButton
+wait 0.2
+key LeftMouseButton
+wait 0.2
+aim 800 0 0
+wait 0.3
+is valid
+key LeftMouseButton
+wait 0.2
+key LeftMouseButton
+parts 3
+take /Game/FactoryGame/Buildable/Factory/PipelineMk2/Build_PipelineMK2.Build_PipelineMK2_C
+aim 0 0 175
+wait 0.3
+is Build_Pipeline_C
+is valid
+shot upgrading-1-pipe
+key LeftMouseButton
+wait 0.3
+parts 3
+is Build_PipelineMK2_C_
+# A better wall outlet.
+take /Game/FactoryGame/Buildable/Building/Wall/Build_Wall_8x4_01.Build_Wall_8x4_01_C
+aim 500 900 0
+wait 0.3
+is valid
+key LeftMouseButton
+parts 4
+stand 0 700 400
+take /Game/FactoryGame/Buildable/Factory/PowerPoleWall/Build_PowerPoleWall.Build_PowerPoleWall_C
+aim 490 900 200
+wait 0.3
+is valid
+key LeftMouseButton
+parts 5
+take /Game/FactoryGame/Buildable/Factory/PowerPoleWall/Build_PowerPoleWall_Mk2.Build_PowerPoleWall_Mk2_C
+wait 0.3
+is Build_PowerPoleWall_C
+is valid
+shot upgrading-2-outlet
+key LeftMouseButton
+wait 0.3
+parts 5
+is Build_PowerPoleWall_Mk2_C_
+# A merger in place of a splitter, with Ctrl.
+stand -800 -1300 500
+take /Game/FactoryGame/Buildable/Factory/CA_Splitter/Build_ConveyorAttachmentSplitter.Build_ConveyorAttachmentSplitter_C
+aim -800 -800 0
+wait 0.3
+is valid
+key LeftMouseButton
+parts 6
+take /Game/FactoryGame/Buildable/Factory/CA_Merger/Build_ConveyorAttachmentMerger.Build_ConveyorAttachmentMerger_C
+aim -800 -800 100
+down LeftControl
+wait 0.3
+is Build_ConveyorAttachmentSplitter_C
+is valid
+shot upgrading-3-merger
+key LeftMouseButton
+wait 0.3
+up LeftControl
+parts 6
+is Build_ConveyorAttachmentMerger_C_

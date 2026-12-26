@@ -1,0 +1,189 @@
+# Build modes, turning, locking and nudging, on a copy of "2-3 Balancer". HandsCheck.cpp has these steps.
+parts 11
+stand 600 -1500 1400
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+aim 1200 -1200 0
+wait 0.3
+ghost 1200 -1200 200 0
+is valid
+scroll 1
+wait 0.3
+ghost 1200 -1200 200 45
+scroll -1
+wait 0.3
+key LeftMouseButton
+parts 12
+
+# A row goes whichever way the pointer is further from its start.
+key R
+is Zoop
+aim -1200 -1200 0
+wait 0.3
+key LeftMouseButton
+is started
+aim 400 -1200 0
+wait 0.3
+is 3 holograms
+aim -1200 400 0
+wait 0.3
+is 3 holograms
+ghost -1200 -1200 200 0
+key LeftMouseButton
+parts 15
+is loose
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+parts 12
+
+# Vertical goes up, also while pointing at nothing.
+key R
+is Vertical
+aim -1200 -1200 0
+wait 0.3
+key LeftMouseButton
+is started
+aim -1200 -1200 1100
+wait 0.3
+is mode
+shot building-1-vertical
+key RightMouseButton
+is loose
+
+# Holding R shows the modes, and the wheel picks one.
+down R
+wait 0.3
+scroll 1
+wait 0.3
+is build mode Zoop
+scroll 1
+wait 0.3
+is build mode Default
+up R
+wait 0.3
+is build mode Default
+
+# A wall on the edge, turned around with one notch, and a row of walls going up.
+take /Game/FactoryGame/Buildable/Building/Wall/Build_Wall_8x4_01.Build_Wall_8x4_01_C
+aim 1200 -850 400
+wait 0.3
+ghost 1200 -800 400 90
+scroll 1
+wait 0.3
+ghost 1200 -800 400 -90
+scroll 1
+wait 0.3
+ghost 1200 -800 400 90
+key LeftMouseButton
+parts 13
+aim 1200 -820 700
+wait 0.3
+ghost 1200 -800 800 90
+key R
+is Zoop
+key LeftMouseButton
+is started
+aim 1200 -820 1700
+wait 0.3
+is 3 holograms
+key LeftMouseButton
+parts 16
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+parts 13
+key R
+is Default
+
+# Locked, the arrow keys move it along the nearest axis, by a metre or by half of one with Ctrl.
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+aim 1000 -1120 400
+wait 0.3
+key H
+is locked
+shot building-2-locked
+aim 1300 -1200 400
+wait 0.3
+ghost 1000 -1100 400 0
+key PageUp
+wait 0.3
+ghost 1000 -1100 500 0
+down LeftControl
+wait 0.1
+key PageUp
+wait 0.1
+up LeftControl
+wait 0.3
+ghost 1000 -1100 550 0
+key Right
+wait 0.3
+ghost 1000 -1000 550 0
+key Left
+wait 0.3
+key Up
+wait 0.3
+ghost 1100 -1100 550 0
+scroll 1
+wait 0.3
+ghost 1100 -1100 550 90
+down Down
+wait 1
+up Down
+wait 0.3
+is mode
+is locked
+key H
+is loose
+key Escape
+is mode Menu
+wait 0.3
+key Escape
+is mode Look
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+parts 11
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+parts 13
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+parts 11
+save undone
+wait 1
+same undone

@@ -1,0 +1,48 @@
+{
+ "parts": {
+  "Huge": "2x1",
+  "Large": "2x1",
+  "Medium": "2x1",
+  "Portrait": "2x3",
+  "Small": "4x1",
+  "SmallVeryWide": "8x1",
+  "SmallWide": "6x1",
+  "Square": "1x1",
+  "Square_Small": "1x1",
+  "Square_Tiny": "1x1"
+ },
+ "kinds": {
+  "2x1": {"layouts":["BPW_Sign2x1_2","BPW_Sign2x1_4","BPW_Sign2x1_1","BPW_Sign2x1_5","BPW_Sign2x1_9","BPW_Sign2x1_10","BPW_Sign2x1_12","BPW_Sign2x1_13","BPW_Sign2x1_14"],"texts":{"Name":"Set Text Here…","Other_0":"Other Text","Other_1":"10"},"icons":{"Icon":194,"Other_Icon":332,"{BG}Background":369},"foreground":[0.783538,0.291771,0.057805,1],"background":[0,0,0,1],"auxiliary":[0.030613,0.030613,0.03125,1]},
+  "2x3": {"layouts":["BPW_Sign2x3_0","BPW_Sign2x3_1","BPW_Sign2x3_2","BPW_Sign2x3_3","BPW_Sign2x3_4"],"texts":{"Name":"Set Text Here…","Label":"A"},"icons":{"Icon":194,"{BG}Background":369},"foreground":[0.783538,0.291771,0.057805,1],"background":[0,0,0,1],"auxiliary":[0,0,0,0]},
+  "4x1": {"layouts":["BPW_Sign4x1_2","BPW_Sign4x1_3","BPW_Sign4x1_1","BPW_Sign4x1_4","BPW_Sign4x1_5","BPW_Sign4x1_6"],"texts":{"Name":"Set Text Here…","Label":"A"},"icons":{"Icon":194,"Other_Icon":332},"foreground":[0.783538,0.291771,0.057805,1],"background":[0,0,0,1],"auxiliary":[0,0,0,0]},
+  "8x1": {"layouts":["BPW_Sign4x1_2","BPW_Sign4x1_3","BPW_Sign4x1_1","BPW_Sign4x1_4","BPW_Sign4x1_5","BPW_Sign4x1_6"],"texts":{"Name":"Set Text Here…","Label":"A"},"icons":{"Icon":194,"Other_Icon":332},"foreground":[0.783538,0.291771,0.057805,1],"background":[0,0,0,1],"auxiliary":[0,0,0,0]},
+  "6x1": {"layouts":["BPW_Sign4x1_2","BPW_Sign4x1_3","BPW_Sign4x1_1","BPW_Sign4x1_4","BPW_Sign4x1_5","BPW_Sign4x1_6"],"texts":{"Name":"Set Text Here…","Label":"A"},"icons":{"Icon":194,"Other_Icon":332},"foreground":[0.783538,0.291771,0.057805,1],"background":[0,0,0,1],"auxiliary":[0,0,0,0]},
+  "1x1": {"layouts":["BPW_Sign1x1_0","BPW_Sign1x1_1","BPW_Sign1x1_2","BPW_Sign1x1_3"],"texts":{"Name":"Set Text Here…","Other_Text":"10"},"icons":{"Icon":194,"{BG}Background":369},"foreground":[0.783538,0.291771,0.057805,1],"background":[0,0,0,1],"auxiliary":[0.030613,0.030613,0.03125,1]}
+ },
+ "layouts": {
+  "BPW_Sign2x1_2": {"texts":["Name"],"icons":["Icon","{BG}Background"]},
+  "BPW_Sign2x1_4": {"texts":["Name"],"icons":["Icon","{BG}Background"]},
+  "BPW_Sign2x1_1": {"texts":["Name"],"icons":["{BG}Background"]},
+  "BPW_Sign2x1_5": {"texts":[],"icons":["Icon","{BG}Background"]},
+  "BPW_Sign2x1_9": {"texts":["Name"],"icons":["Icon","{BG}Background"]},
+  "BPW_Sign2x1_10": {"texts":["Name"],"icons":["Icon","{BG}Background"]},
+  "BPW_Sign2x1_12": {"texts":[],"icons":["Icon","Other_Icon","{BG}Background"]},
+  "BPW_Sign2x1_13": {"texts":[],"icons":["Icon","Other_Icon","{BG}Background"]},
+  "BPW_Sign2x1_14": {"texts":["Other_1"],"icons":["{BG}Background"]},
+  "BPW_Sign2x3_0": {"texts":["Name"],"icons":["Icon","{BG}Background"]},
+  "BPW_Sign2x3_1": {"texts":["Name"],"icons":["Icon","{BG}Background"]},
+  "BPW_Sign2x3_2": {"texts":["Name","Label"],"icons":["Icon","{BG}Background"]},
+  "BPW_Sign2x3_3": {"texts":["Name"],"icons":["{BG}Background"]},
+  "BPW_Sign2x3_4": {"texts":["Label"],"icons":["{BG}Background"]},
+  "BPW_Sign4x1_2": {"texts":["Name"],"icons":["Icon"]},
+  "BPW_Sign4x1_3": {"texts":["Name"],"icons":["Icon"]},
+  "BPW_Sign4x1_1": {"texts":["Name"],"icons":[]},
+  "BPW_Sign4x1_4": {"texts":["Name","Label"],"icons":[]},
+  "BPW_Sign4x1_5": {"texts":["Name"],"icons":["Icon"]},
+  "BPW_Sign4x1_6": {"texts":["Name"],"icons":["Icon","Other_Icon"]},
+  "BPW_Sign1x1_0": {"texts":[],"icons":["Icon","{BG}Background"]},
+  "BPW_Sign1x1_1": {"texts":[],"icons":["Icon","{BG}Background"]},
+  "BPW_Sign1x1_2": {"texts":["Name"],"icons":["{BG}Background"]},
+  "BPW_Sign1x1_3": {"texts":["Other_Text"],"icons":["{BG}Background"]}
+ }
+}

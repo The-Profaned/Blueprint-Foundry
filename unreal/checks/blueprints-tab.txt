@@ -1,0 +1,306 @@
+# Placing saved blueprints from the build menu. Starts on a copy of "2-3 Balancer", which has 11 parts. "2Belt
+# Platform" has 4 and fits beside it, "Double rail" is from a larger designer.
+parts 11
+wait 5
+# At free floor, so that a click too many would place something.
+look -1500 -1300 700 -1000 -1000 0
+
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+gone Menu.Category.Production
+see Menu.World.Test World
+see Blueprint.2-3 Balancer
+read Menu.Detail=Point at a blueprint
+wait 1
+shot blueprints-1-tab
+tidy
+hover Blueprint.2Belt Platform
+read Menu.Detail=2Belt Platform
+read Menu.Detail=Press a number key to put it in the hotbar
+# It goes in the hotbar like a part.
+key Three
+read Menu.Detail=In the hotbar on key 3
+wait 1
+shot blueprints-2-detail
+tidy
+
+# Also when the mouse has left it.
+hover Menu.Search
+key Seven
+read Menu.Detail=In the hotbar on key 7
+key Three
+read Menu.Detail=In the hotbar on key 3
+
+# The search, by name.
+key SpaceBar
+type no such name
+gone Blueprint.*
+wait 0.5
+shot blueprints-3-no-match
+tidy
+key Escape
+see Blueprint.2-3 Balancer
+key SpaceBar
+type row smelt
+see Blueprint.Smelter row
+gone Blueprint.2-3 Balancer
+wait 0.5
+shot blueprints-4-search
+tidy
+key Escape
+see Blueprint.2-3 Balancer
+
+# Q and X go to their own pages, and the tab comes back from both.
+key Q
+see Menu.Category.Production
+gone Menu.World.Test World
+click Menu.Page.blueprints
+see Menu.World.Test World
+key X
+see Swatch.SwatchDesc_Slot1_C
+click Menu.Page.blueprints
+see Menu.World.Test World
+gone Swatch.SwatchDesc_Slot1_C
+
+# One that can't be placed here leaves nothing in hand.
+click Blueprint.Double rail
+gone Menu.Search
+message larger designer
+read Hud.Hints=Dismantle
+wait 0.5
+shot blueprints-5-refused
+tidy
+click Hud.Crosshair
+wait 0.5
+parts 11
+
+# The click that takes it doesn't place it.
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+click Blueprint.2Belt Platform
+gone Menu.Search
+read Hud.Hand=2Belt Platform
+read Hud.Hand=4 parts
+read Hud.Hints=Place
+see Hud.Cost
+wait 1.5
+parts 11
+shot blueprints-6-in-hand
+tidy
+wheel Hud.Crosshair 1
+wait 1
+shot blueprints-7-turned
+key H
+read Hud.Hand=Locked
+key Up
+wait 1
+shot blueprints-8-nudged
+tidy
+click Hud.Crosshair
+parts 15
+# It stays in hand, and is no longer locked. Here it would stand in the one just placed, which is said under the crosshair.
+read Hud.Hand=4 parts
+read Hud.Hints=Lock in place
+see Hud.Issues
+wait 1
+shot blueprints-9-placed
+tidy
+# Tab has no panel to give the mouse to.
+key Tab
+look 1500 1300 700 1000 1000 0
+read Hud.Hints=Place
+gone Hud.Issues
+# The help can be hidden, as with a part in hand.
+key T
+gone Hud.Hand
+gone Hud.Hints
+key T
+see Hud.Hints
+wait 1
+click Hud.Crosshair
+parts 19
+wait 1
+shot blueprints-10-second
+
+# It is still in hand after undo and redo.
+down LeftControl
+key Z
+up LeftControl
+parts 15
+down LeftControl
+key Z
+up LeftControl
+parts 11
+down LeftControl
+key Y
+up LeftControl
+parts 15
+down LeftControl
+key Z
+up LeftControl
+parts 11
+read Hud.Hand=4 parts
+wait 1
+click Hud.Crosshair
+parts 15
+down LeftControl
+key Z
+up LeftControl
+parts 11
+
+# Right click and Esc go back to the tab.
+key RightMouseButton
+see Menu.World.Test World
+wait 0.5
+shot blueprints-11-back
+tidy
+key SpaceBar
+type 2belt
+see Blueprint.2Belt Platform
+gone Blueprint.2-3 Balancer
+key Enter
+gone Menu.Search
+read Hud.Hand=4 parts
+wait 0.5
+key Escape
+see Menu.World.Test World
+
+# V goes on to selecting, and F to dismantling.
+click Blueprint.2Belt Platform
+gone Menu.Search
+read Hud.Hints=Back to the blueprints
+wait 0.5
+key V
+read Hud.Hints=Selecting
+key V
+read Hud.Hints=Build menu
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+click Blueprint.2Belt Platform
+gone Menu.Search
+read Hud.Hints=Back to the blueprints
+wait 0.5
+key F
+read Hud.Hints=Hold click
+key F
+read Hud.Hints=Build menu
+
+# From the hotbar, and with Alt into another slot.
+key Three
+read Hud.Hand=4 parts
+wait 0.5
+down LeftAlt
+key Five
+up LeftAlt
+wait 0.5
+read Hud.Hand=4 parts
+ghosts 4
+
+# E takes the next one from the same place in the menu that fits in this designer. Held, it shows all of them.
+read Hud.Hints=The next one, hold for the wheel
+key E
+read Hud.Hand=Hypertube row
+quiet
+wait 0.5
+down E
+see Wheel.6
+gone Wheel.7
+gone Hud.Crosshair
+read Wheel.Middle=Point at one
+hover Wheel.1
+read Wheel.Middle=2Belt Platform
+lacks Wheel.Middle=click
+wait 0.5
+shot blueprints-12-wheel
+tidy
+# A click there places nothing and puts nothing away.
+key LeftMouseButton
+key RightMouseButton
+wait 0.3
+parts 11
+up E
+gone Wheel.6
+read Hud.Hand=2Belt Platform
+quiet
+ghosts 4
+# Without pointing at one, it stays the same.
+down E
+see Wheel.6
+hover Wheel.Middle
+up E
+gone Wheel.6
+wait 0.5
+read Hud.Hand=2Belt Platform
+key Gamepad_DPad_Up
+read Hud.Hand=Hypertube row
+quiet
+# Another one is taken before the helper has said which is next. Holding E afterwards only shows them.
+key E
+key Five
+read Hud.Hand=2Belt Platform
+quiet
+down E
+see Wheel.6
+hover Wheel.Middle
+up E
+gone Wheel.6
+wait 0.5
+read Hud.Hand=2Belt Platform
+ghosts 4
+shot blueprints-11b-hotbar
+tidy
+key RightMouseButton
+see Menu.World.Test World
+hover Blueprint.2Belt Platform
+read Menu.Detail=In the hotbar on key 5
+key Escape
+gone Menu.Search
+# Its old slot is empty, so that key takes nothing.
+key Three
+wait 0.5
+read Hud.Hints=Build menu
+key Five
+read Hud.Hand=4 parts
+key F
+read Hud.Hints=Hold click
+key F
+read Hud.Hints=Build menu
+
+# A part still goes back to the parts.
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+hands Foundation*
+key RightMouseButton
+see Menu.Category.Production
+gone Menu.World.Test World
+key Escape
+gone Menu.Search
+parts 11
+
+# In a new blueprint, where there is no part to point at.
+key O
+see Open.New.1
+wait 1
+click Open.New.1
+gone Open.New.1
+parts 0
+look -1500 -1300 700 -1000 -1000 0
+key Q
+see Menu.Category.Production
+click Menu.Page.blueprints
+click Blueprint.2-3 Balancer
+gone Menu.Search
+look -800 0 1200 0 0 0
+read Hud.Hints=Place
+wait 1.5
+click Hud.Crosshair
+parts 11
+key RightMouseButton
+see Menu.World.Test World
+key Escape
+gone Menu.Search
+wait 0.5
+shot blueprints-12-new
+tidy

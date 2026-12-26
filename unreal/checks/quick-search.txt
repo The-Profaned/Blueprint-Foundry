@@ -1,0 +1,173 @@
+# The quick search and its sums. Starts on a copy of "2-3 Balancer".
+parts 11
+wait 2
+
+# N opens it with the keyboard in the field, and typing finds parts. More are found than are shown.
+key N
+see Search.Field
+gone Hud.Hints
+read Search.Note=Type words
+wait 0.5
+shot quick-1-empty
+tidy
+type conveyor
+see Search.Build_ConveyorBeltMk1_C
+gone Search.Build_ConveyorLiftMk3_C
+read Search.Note=There are
+wait 2
+shot quick-2-many
+tidy
+
+# The arrows choose, past the end too, and Enter takes the part.
+key Down
+key Down
+key Up
+wait 0.5
+shot quick-3-second
+key Enter
+gone Search.Field
+hands Conveyor Belt Mk.2 | *
+key N
+see Search.Field
+type conveyor
+key Up
+key Enter
+gone Search.Field
+hands Conveyor Lift Mk.2 | *
+
+# Every word has to be in the name, in any order. A click takes a part, also in place of another.
+key N
+see Search.Field
+type mk.2 belt
+see Search.Build_ConveyorBeltMk2_C
+gone Search.Build_ConveyorBeltMk1_C
+key Escape
+gone Search.Field
+hands Conveyor Lift Mk.2 | *
+key N
+see Search.Field
+type constructor
+click Search.Build_ConstructorMk1_C
+gone Search.Field
+hands Constructor | *
+wait 1
+shot quick-4-in-hand
+tidy
+
+# Esc and right click close it, and what was in hand stays there.
+key N
+see Search.Field
+# The field starts empty again.
+read Search.Note=Type words
+key Escape
+gone Search.Field
+hands Constructor | *
+key N
+see Search.Field
+type smelter
+rightclick Search.Field
+gone Search.Field
+hands Constructor | *
+
+# An N in the field is a letter.
+key N
+see Search.Field
+type nuclear
+see Search.Build_GeneratorNuclear_C
+# Alt and a number put the part in the hotbar, and keep the search open.
+key alt+Four
+read Search.Build_GeneratorNuclear_C=Key 4
+shot quick-5-hotbar
+tidy
+key Escape
+gone Search.Field
+hands Constructor | *
+
+# Nothing to take.
+key N
+see Search.Field
+type no such part
+read Search.Note=No part has "no such part"
+key Enter
+wait 0.5
+see Search.Field
+shot quick-6-no-match
+tidy
+key Escape
+gone Search.Field
+
+# Sums. Powers and roots are right to more than seven digits.
+key N
+see Search.Field
+type 4 * 37.5 / 2
+read Search.Sum== 75
+gone Search.Note
+wait 0.5
+shot quick-7-sum
+tidy
+key ctrl+A
+type 2+3*(4-1)^2
+read Search.Sum== 29
+key ctrl+A
+type 18%7
+read Search.Sum== 4
+key ctrl+A
+type sqrt(2)
+read Search.Sum== 1.41421356237
+key ctrl+A
+type 3^20
+read Search.Sum== 3486784401
+key ctrl+A
+type 0.1+0.2
+read Search.Sum== 0.3
+# These are no sums, or have no answer.
+key ctrl+A
+type 2 0
+gone Search.Sum
+key ctrl+A
+type 12
+gone Search.Sum
+key ctrl+A
+type 1/0
+gone Search.Sum
+key ctrl+A
+type 5%0
+gone Search.Sum
+key ctrl+A
+type sqrt(-1)
+gone Search.Sum
+key ctrl+A
+type 5*(2+
+gone Search.Sum
+gone Search.Note
+key ctrl+A
+type wall 8 m
+gone Search.Sum
+see Search.Build_Wall_Orange_Tris_8x8_C
+key Escape
+gone Search.Field
+hands Constructor | *
+
+# It opens while dismantling and while looking around too.
+key F
+is mode Dismantle
+key N
+see Search.Field
+key Escape
+gone Search.Field
+is mode Dismantle
+key F
+is mode Look
+key N
+see Search.Field
+type smelter
+key Enter
+gone Search.Field
+hands Smelter | *
+
+# The build menu has a search of its own.
+key Q
+see Menu.Search
+key N
+wait 0.5
+gone Search.Field

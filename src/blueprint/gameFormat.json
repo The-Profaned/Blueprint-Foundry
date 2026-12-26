@@ -1,0 +1,149 @@
+{
+ "compressionInfo": {
+  "chunkHeaderVersion": 572662306,
+  "packageFileTag": 2653586369,
+  "maxUncompressedChunkContentSize": 131072,
+  "compressionAlgorithm": 3
+ },
+ "header": {
+  "headerVersion": 2,
+  "saveVersion": 60,
+  "buildVersion": 502094,
+  "objectVersionData": {
+   "saveObjectVersionDataVersion": 0,
+   "packageFileVersion": {
+    "ue4Version": 522,
+    "ue5Version": 1017
+   },
+   "licenceVersion": 3,
+   "engineVersion": {
+    "major": 5,
+    "minor": 6,
+    "patch": 1,
+    "changelist": 2147985742,
+    "branch": "++FactoryGame+rel-main-anniversary-2026"
+   },
+   "customVersionContainer": {
+    "versions": [
+     {
+      "guid": [
+       2622805282,
+       2821083070,
+       2485192518,
+       1639219920
+      ],
+      "version": 44
+     },
+     {
+      "guid": [
+       3836766445,
+       4103357161,
+       2721176075,
+       776387393
+      ],
+      "version": 40
+     },
+     {
+      "guid": [
+       3489428543,
+       1135625344,
+       2475758815,
+       387784819
+      ],
+      "version": 37
+     },
+     {
+      "guid": [
+       1612519558,
+       2892255108,
+       2853622750,
+       233490390
+      ],
+      "version": 207
+     },
+     {
+      "guid": [
+       3876086632,
+       1797475416,
+       2218335088,
+       371613329
+      ],
+      "version": 17
+     },
+     {
+      "guid": [
+       2650782934,
+       1229914456,
+       3793818242,
+       1016244360
+      ],
+      "version": 11
+     },
+     {
+      "guid": [
+       1769854337,
+       3863953835,
+       2856997356,
+       3199710760
+      ],
+      "version": 121
+     },
+     {
+      "guid": [
+       3634060866,
+       616385862,
+       2215816360,
+       3747878777
+      ],
+      "version": 56
+     },
+     {
+      "guid": [
+       1507482962,
+       305285448,
+       3094894968,
+       1891166603
+      ],
+      "version": 9
+     },
+     {
+      "guid": [
+       516966644,
+       791563368,
+       2312131492,
+       4052684845
+      ],
+      "version": 1
+     },
+     {
+      "guid": [
+       4108721601,
+       2080545486,
+       2245514593,
+       3828312637
+      ],
+      "version": 28
+     },
+     {
+      "guid": [
+       553926191,
+       333848534,
+       1362861393,
+       909550128
+      ],
+      "version": 60
+     },
+     {
+      "guid": [
+       3120624734,
+       1463746657,
+       1525216625,
+       1766559729
+      ],
+      "version": 4
+     }
+    ]
+   }
+  }
+ }
+}

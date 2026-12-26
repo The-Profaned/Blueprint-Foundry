@@ -1,0 +1,101 @@
+# Typing with a controller, on a keyboard that comes once a text field was clicked with it. On a copy of "2-3 Balancer".
+parts 11
+
+# The menu has a search field that is ready for typing. A click on something else doesn't bring the keyboard.
+key Gamepad_LeftShoulder
+see Menu.Search
+steer Menu.Category.Foundations
+key Gamepad_FaceButton_Bottom
+wait 0.5
+gone Keyboard
+steer Menu.Search
+key Gamepad_FaceButton_Bottom
+see Keyboard
+read Keyboard.1.0=q
+wait 0.3
+shot typing-1-search
+tidy Keyboard
+# p, i, p, e: once around to the left, and back.
+key Gamepad_DPad_Left
+key Gamepad_FaceButton_Bottom
+key Gamepad_DPad_Left
+key Gamepad_DPad_Left
+key Gamepad_FaceButton_Bottom
+key Gamepad_LeftStick_Right
+key Gamepad_LeftStick_Right
+key Gamepad_FaceButton_Bottom
+key Gamepad_FaceButton_Bottom
+read Menu.Search=pipp
+key Gamepad_FaceButton_Left
+read Menu.Search=pip
+again Gamepad_FaceButton_Left
+again Gamepad_FaceButton_Left
+again Gamepad_FaceButton_Left
+again Gamepad_FaceButton_Left
+lacks Menu.Search=p
+# The cursor stays where it is meanwhile, and B closes the keyboard before the menu.
+key Gamepad_FaceButton_Right
+gone Keyboard
+see Menu.Search
+key Gamepad_FaceButton_Right
+gone Menu.Search
+
+# A number is replaced, and Menu is done with it.
+key O
+see Open.Options
+click Open.Options
+see Options.Back
+steer Options.Volume
+key Gamepad_FaceButton_Bottom
+see Keyboard
+key Gamepad_DPad_Up
+key Gamepad_DPad_Right
+key Gamepad_DPad_Right
+key Gamepad_DPad_Right
+key Gamepad_FaceButton_Bottom
+key Gamepad_DPad_Left
+key Gamepad_DPad_Left
+key Gamepad_FaceButton_Bottom
+key Gamepad_Special_Right
+gone Keyboard
+read Options.Volume=42
+# A key of the real keyboard takes over.
+steer Options.Volume
+key Gamepad_FaceButton_Bottom
+see Keyboard
+key Seven
+gone Keyboard
+click Options.Back
+see Open.Setup
+click Open.Setup
+
+# Capitals, signs, a space, and a second line.
+see Setup.Description
+steer Setup.Description
+key Gamepad_FaceButton_Bottom
+see Keyboard
+key Gamepad_LeftTrigger
+read Keyboard.1.0=Q
+key Gamepad_FaceButton_Bottom
+key Gamepad_LeftTrigger
+key Gamepad_FaceButton_Top
+key Gamepad_RightTrigger
+read Keyboard.1.0=!
+key Gamepad_FaceButton_Bottom
+key Gamepad_LeftShoulder
+key Gamepad_FaceButton_Bottom
+key Gamepad_RightShoulder
+key Gamepad_Special_Right
+see Keyboard
+wait 0.3
+shot typing-2-description
+tidy Keyboard
+key Gamepad_DPad_Up
+key Gamepad_DPad_Up
+key Gamepad_DPad_Right
+read Keyboard.4.1=Letters
+key Gamepad_FaceButton_Bottom
+read Keyboard.1.0=q
+key Gamepad_FaceButton_Right
+gone Keyboard
+read Setup.Description=Q !!

@@ -1,0 +1,109 @@
+# The floors of a personnel elevator: their names, icons and colors, and the music. Starts on a copy of "2-3 Balancer".
+parts 11
+stand 0 1100 300
+take /Game/FactoryGame/Buildable/Factory/Elevator/Build_Elevator.Build_Elevator_C
+aim 1200 1100 0
+wait 0.3
+key LeftMouseButton
+is started
+aim 1200 1100 1500
+wait 0.3
+key LeftMouseButton
+parts 14
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+
+visit Build_ElevatorFloorStop_C
+wait 1
+see Hud.Machine
+key E
+wait 1
+see Elevator.Floor.1
+gone Elevator.Floor.3
+gone Elevator.NoIcon
+shot floors-1-new
+tidy
+
+# A name goes to the floor it was typed for, also when another floor is chosen before Enter.
+click Elevator.Floor.1
+wait 0.3
+click Elevator.FloorName
+key ctrl+A
+type Lobby
+click Elevator.Floor.2
+quiet
+read Elevator.FloorName.1=Lobby
+click Elevator.FloorName
+key ctrl+A
+type Roof
+key Enter
+quiet
+read Elevator.FloorName.2=Roof
+
+click Elevator.Icon
+see Elevator.IconSearch
+wait 0.3
+type iron plate
+wait 0.3
+shot floors-2-icons
+click Elevator.IconTile.195
+wait 0.3
+gone Elevator.IconSearch
+see Elevator.NoIcon
+read Elevator.IconName=Iron Plate
+gone Elevator.BrightnessNumber
+click Elevator.Color.10
+click Elevator.Song.7
+quiet
+wait 0.3
+shot floors-3-set
+tidy
+
+# The other floor has its own, and Esc keeps what was typed.
+click Elevator.Floor.1
+wait 0.3
+gone Elevator.NoIcon
+click Elevator.FloorName
+key ctrl+A
+type Ground floor
+key Escape
+gone Elevator.Floor.1
+quiet
+
+# From the elevator itself it's the same screen, with the lowest floor chosen.
+visit Build_Elevator_C
+wait 1
+key E
+wait 1
+read Elevator.FloorName.2=Roof
+read Elevator.FloorName.1=Ground floor
+read Elevator.FloorName=Ground floor
+click Elevator.FloorName
+key ctrl+A
+key Delete
+key Enter
+quiet
+read Elevator.FloorName.1=0m
+click Elevator.Floor.2
+wait 0.3
+click Elevator.NoIcon
+quiet
+gone Elevator.NoIcon
+shot floors-4-again
+key Escape
+gone Elevator.Floor.2
+
+# Each change is one step to undo.
+down LeftControl
+key Z
+up LeftControl
+quiet
+key E
+wait 0.5
+click Elevator.Floor.2
+wait 0.3
+read Elevator.IconName=Iron Plate
+key Escape
+gone Elevator.Floor.2

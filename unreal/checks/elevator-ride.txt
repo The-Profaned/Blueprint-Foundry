@@ -1,0 +1,99 @@
+# The buttons in an elevator's cabin and beside its doors, with E: it carries the player, also while they jump. On a copy of "2-3 Balancer".
+parts 11
+stand 0 1100 300
+take /Game/FactoryGame/Buildable/Factory/Elevator/Build_Elevator.Build_Elevator_C
+aim 1200 1100 0
+wait 0.3
+key LeftMouseButton
+is started
+aim 1200 1100 1500
+wait 0.3
+key LeftMouseButton
+parts 14
+take /Game/FactoryGame/Buildable/Factory/Elevator/Build_ElevatorFloorStop.Build_ElevatorFloorStop_C
+aim 800 1100 720
+wait 0.3
+ghost 1200 1100 700
+key LeftMouseButton
+parts 15
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+is mode None
+cabin 0
+# On foot in the cabin. The top floor first and then the one between: it stops at that one on its way.
+key SpaceBar
+key SpaceBar
+wait 0.5
+feet 1200 1100 5 -135 0
+wait 0.5
+aim 935 838 123
+wait 0.3
+read Hud.Machine=Go to 15m
+shot elevator-ride-1-buttons
+key E
+aim 925 848 123
+wait 0.1
+read Hud.Machine=Go to 7m
+key E
+wait 0.2
+shot elevator-ride-2-pressed
+wait 1.6
+cabin 700
+near 1200 1100 20 703
+wait 1.5
+opened Build_ElevatorFloorStop_C 100
+wait 7
+cabin 1500
+near 1200 1100 20 1503
+wait 1.5
+opened Build_ElevatorFloorStop_C 100
+shot elevator-ride-3-top
+# The file keeps the cabin at the bottom, so nothing can be built on its floor up here.
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+aim 1250 1150 1500
+wait 0.5
+ghost 1600 1500 495.9 0
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+# Down again, with a jump on the way.
+aim 915 858 1623
+wait 0.3
+read Hud.Machine=Go to 0m
+key E
+wait 1.9
+key SpaceBar
+wait 0.2
+shot elevator-ride-4-jump
+wait 2.5
+cabin 0
+near 1200 1100 20 3
+# Beside the board, E still opens the floors.
+aim 980 900 60
+wait 0.5
+read Hud.Machine=Configure Personnel Elevator
+# Someone else calls it from the middle floor.
+wait 5
+stand 2000 915 880
+wait 0.3
+aim 1597 915 863
+wait 0.5
+read Hud.Machine=Call the elevator
+shot elevator-ride-5-call
+key E
+wait 1.1
+opened Build_ElevatorFloorStop_C 0
+wait 2.3
+cabin 700
+opened Build_ElevatorFloorStop_C 100
+shot elevator-ride-6-called
+# When the stop where the cabin stands is taken away, it is back where the file has it.
+down LeftControl
+key Z
+up LeftControl
+wait 0.5
+parts 14
+cabin 0

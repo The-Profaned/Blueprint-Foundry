@@ -1,0 +1,213 @@
+# Copying the settings of a part to others of its kind, in a new blueprint.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+
+take /Game/FactoryGame/Buildable/Factory/StreetLight/Build_StreetLight.Build_StreetLight_C
+look 800 -700 500 800 0 0
+hands Street Light | Default | new | valid | 1 | *
+click Hud.Crosshair
+parts 1
+look -800 -700 500 -800 0 0
+hands Street Light | Default | new | valid | 1 | *
+click Hud.Crosshair
+parts 2
+key Escape
+wait 0.3
+key Escape
+look 800 -300 200 800 0 200
+read Hud.Machine=Street Light
+wait 0.5
+key E
+see Device.Intensity
+click Device.Intensity
+key ctrl+A
+type 10
+key Enter
+key Escape
+gone Device.Intensity
+wait 0.3
+
+# Copying to the other light. Before that there is nothing to paste.
+down LeftControl
+key V
+up LeftControl
+message Nothing was copied
+down LeftControl
+key C
+up LeftControl
+message Copied the settings of Street Light.
+look -800 -300 200 -800 0 200
+read Hud.Machine=Paste settings
+wait 0.5
+shot paste
+tidy
+down LeftControl
+key V
+up LeftControl
+message Pasted the settings to Street Light.
+wait 0.5
+key E
+read Device.Intensity=10
+key Escape
+gone Device.Intensity
+wait 0.3
+down LeftControl
+key Z
+up LeftControl
+wait 0.5
+key E
+read Device.Intensity=100
+key Escape
+gone Device.Intensity
+parts 2
+
+# With a controller too, also when RT does something else alone.
+chosen Jump=Gamepad_RightTrigger
+look 800 -300 200 800 0 200
+read Hud.Machine=Street Light
+wait 0.3
+down Gamepad_RightTrigger
+key Gamepad_DPad_Left
+wait 0.1
+up Gamepad_RightTrigger
+message Copied the settings of Street Light.
+look -800 -300 200 -800 0 200
+read Hud.Machine=Paste settings
+wait 0.3
+down Gamepad_RightTrigger
+key Gamepad_DPad_Right
+wait 0.1
+up Gamepad_RightTrigger
+message Pasted the settings to Street Light.
+is mode Look
+wait 0.5
+# With the left Ctrl's job on J, the C and V in it still do nothing else: nobody flies down or starts selecting.
+chosen Jump=Gamepad_FaceButton_Bottom LeftControl=J
+down Gamepad_RightTrigger
+key Gamepad_DPad_Right
+wait 0.3
+read Hud.Hints=B
+down Gamepad_DPad_Left
+wait 0.3
+rises 0 5
+up Gamepad_DPad_Left
+up Gamepad_RightTrigger
+message Copied
+# J is no Ctrl for shortcuts: C flies down then, and copies nothing.
+look 800 -300 1500 800 0 200
+wait 0.3
+down J
+wait 0.1
+down C
+rises -500 300
+up C
+up J
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.5
+parts 2
+
+# A machine has a memory of its own, and other kinds of machines can't use it.
+take /Game/FactoryGame/Buildable/Factory/SmelterMk1/Build_SmelterMk1.Build_SmelterMk1_C
+look 0 300 900 0 1000 0
+hands Smelter | Default | new | valid | 1 | *
+click Hud.Crosshair
+parts 3
+look -1000 300 900 -1000 1000 0
+hands Smelter | Default | new | valid | 1 | *
+click Hud.Crosshair
+parts 4
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+look 1000 300 900 1000 1000 0
+hands Constructor | Default | new | valid | 1 | *
+click Hud.Crosshair
+parts 5
+key Escape
+wait 0.3
+key Escape
+look 0 300 400 0 1000 200
+read Hud.Machine=Configure Smelter
+wait 0.5
+key E
+see Machine.Name
+click Machine.Recipe.Recipe_IngotCopper_C
+click Machine.Percent
+key ctrl+A
+type 175.5
+key Enter
+click Machine.Sloop.1
+wait 0.5
+key Escape
+gone Machine.Name
+read Hud.Machine=Copper Ingot
+down LeftControl
+key C
+up LeftControl
+message Copied the settings of Smelter.
+look 1000 300 400 1000 1000 200
+read Hud.Machine=Configure Constructor
+down LeftControl
+key V
+up LeftControl
+message Nothing was copied for Constructor yet.
+look -1000 300 400 -1000 1000 200
+read Hud.Machine=Paste settings
+down LeftControl
+key V
+up LeftControl
+read Hud.Machine=Copper Ingot
+key E
+read Machine.Percent=175.5
+read Machine.Boost=2 times
+key Escape
+gone Machine.Name
+
+# With a controller when another key does Ctrl's work. Copying doesn't crouch, pasting doesn't start selecting, and pulling the stick back doesn't save.
+chosen LeftControl=J
+look 800 -300 200 800 0 200
+read Hud.Machine=Street Light
+wait 0.3
+down Gamepad_RightTrigger
+key Gamepad_DPad_Left
+wait 0.1
+up Gamepad_RightTrigger
+message Copied the settings of Street Light.
+look -800 -300 200 -800 0 200
+read Hud.Machine=Paste settings
+wait 0.3
+down Gamepad_RightTrigger
+key Gamepad_DPad_Right
+wait 0.1
+stick left 0 -1
+wait 0.3
+stick left 0 0
+up Gamepad_RightTrigger
+message Pasted the settings to Street Light.
+gone Setup.Name
+see Hud.Machine
+# With J one flies back, and only the real Ctrl saves.
+look -800 -300 200 -800 0 200
+down J
+wait 0.2
+down S
+wait 0.3
+moves 1400 60
+up S
+up J
+gone Setup.Name
+# If the left Ctrl does something else, only the right one does shortcuts.
+chosen Q=LeftControl
+# The part that was pasted to is still selected.
+key V
+tool Right Ctrl + D copies
+rightclick Hud.Crosshair
+wait 0.2
+tool Right Ctrl + A everything

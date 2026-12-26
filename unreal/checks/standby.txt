@@ -1,0 +1,60 @@
+# Standby: a machine that also has a recipe and a clock speed, and the AWESOME Sink, which has nothing else. Starts on a copy of "2-3 Balancer".
+parts 11
+stand 200 1200 700
+take /Game/FactoryGame/Buildable/Factory/SmelterMk1/Build_SmelterMk1.Build_SmelterMk1_C
+aim 1200 1000 0
+wait 0.3
+key LeftMouseButton
+parts 12
+take /Game/FactoryGame/Buildable/Factory/ResourceSink/Build_ResourceSink.Build_ResourceSink_C
+stand 0 -400 700
+aim 600 -850 0
+wait 0.3
+key LeftMouseButton
+parts 13
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+
+visit Build_SmelterMk1_C
+wait 1
+read Hud.Machine=Smelter
+key E
+wait 1
+see Machine.Paused.1
+# There and back again before the first answer, then for good.
+click Machine.Paused.1
+click Machine.Paused.0
+click Machine.Paused.1
+click Machine.Recipe.Recipe_IngotIron_C
+quiet
+wait 0.3
+shot standby-1-machine
+tidy
+key Escape
+gone Machine.Paused.1
+wait 0.3
+read Hud.Machine=on standby
+shot standby-2-hud
+
+visit Build_ResourceSink_C
+wait 1
+key E
+wait 1
+see Device.Paused.1
+gone Machine.Paused.1
+gone Device.On.1
+click Device.Paused.1
+quiet
+wait 0.3
+shot standby-3-sink
+tidy
+key Escape
+gone Device.Paused.1
+read Hud.Machine=on standby
+down LeftControl
+key Z
+up LeftControl
+quiet
+gone Device.Paused.1

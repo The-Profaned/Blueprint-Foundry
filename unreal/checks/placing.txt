@@ -1,0 +1,171 @@
+# Places a saved blueprint in the open one: its build modes, the click that fixes its connections, and undoing it.
+message parts
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+# A belt of 6 m between two poles.
+stand 0 -1200 900
+take /Game/FactoryGame/Buildable/Factory/ConveyorBeltMk1/Build_ConveyorBeltMk1.Build_ConveyorBeltMk1_C
+aim -300 0 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+key LeftMouseButton
+wait 0.2
+is started
+aim 300 0 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+key LeftMouseButton
+parts 3
+save belt
+wait 1
+key O
+see Open.New.*
+wait 1
+click Open.New.*
+gone Open.New.*
+parts 0
+stand 0 -1700 1300
+aim -1200 0 0
+hold belt
+read Hud.Hand=Build mode: Default
+read Hud.Hand=3 parts
+wait 0.5
+shot placing-1-front
+key LeftMouseButton
+parts 3
+# It stays in hand. In the plain mode nothing connects.
+aim 0 0 0
+wait 0.5
+read Hud.Hand=Build mode: Default
+read Hud.Hints=Place
+key R
+read Hud.Hand=Build mode: Blueprint Snap
+key R
+read Hud.Hand=Build mode: Auto Connect
+read Hud.Hand=1 connection to fix
+read Hud.Hints=Fix the connections
+wait 0.3
+shot placing-2-connect
+key LeftMouseButton
+read Hud.Hand=1 connection fixed
+read Hud.Hints=Place
+parts 3
+# It can still be moved.
+key Right
+read Hud.Hand=Locked
+read Hud.Hints=Nudge
+wait 0.3
+key LeftMouseButton
+parts 7
+# The wheel turns it, and right click puts it away.
+aim 0 900 0
+scroll 1
+wait 0.5
+carried 0 600 0
+carried 0 1200 0
+shot placing-3-turned
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+parts 3
+key RightMouseButton
+is mode Menu
+wait 0.5
+key Escape
+is mode Look
+# One that isn't there is put away again.
+hold none
+tool Selecting
+parts 3
+
+# Dismantling it in the mode for whole blueprints. A hold that began in the other mode starts again.
+aim -1200 0 100
+key F
+is mode Dismantle
+is build mode Default
+is Belt
+down LeftMouseButton
+wait 0.45
+key R
+is build mode Blueprint
+wait 0.45
+parts 3
+wait 0.5
+up LeftMouseButton
+parts 0
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+parts 3
+# R held shows both modes.
+down R
+wait 0.4
+see Hud.Modes
+scroll 1
+is build mode Default
+up R
+gone Hud.Modes
+# What the screen says of them: blueprints are counted instead of parts, and the filter goes by their name.
+read Hud.Hand=Dismantle mode: Default
+key R
+read Hud.Hand=Dismantle mode: Blueprint
+key G
+read Hud.Hand=Only belt
+down LeftControl
+wait 0.3
+read Hud.Hand=1 of 50 blueprints marked
+up LeftControl
+wait 0.3
+shot placing-4-dismantling
+tidy Hud.Hand
+# The middle click takes the placed blueprint in hand. In the other mode it takes the part.
+read Hud.Hints=Take this blueprint
+key MiddleMouseButton
+tool belt
+is mode Look
+read Hud.Hand=Build mode
+parts 3
+hold none
+tool Selecting
+key F
+is mode Dismantle
+is build mode Blueprint
+key R
+read Hud.Hand=Dismantle mode: Default
+key MiddleMouseButton
+is mode Build
+is Belt
+key Escape
+wait 0.3
+key Escape
+is mode Look
+# A part that came with no blueprint can't bring one, so nothing offers it there.
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x4_01.Build_Foundation_8x4_01_C
+stand 600 -1500 1400
+aim 1200 1200 0
+wait 0.3
+key LeftMouseButton
+parts 4
+key F
+is mode Dismantle
+is build mode Default
+key R
+is build mode Blueprint
+wait 0.5
+read Hud.Hints=Dismantle mode
+lacks Hud.Hints=Take this blueprint
+stand 0 -1700 1300
+aim -1200 0 100
+read Hud.Hints=Take this blueprint
+aim 1200 1200 100
+lacks Hud.Hints=Take this blueprint

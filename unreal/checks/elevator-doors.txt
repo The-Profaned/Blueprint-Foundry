@@ -1,0 +1,59 @@
+# The doors of an elevator open for who comes near where its cabin is, and stop the player until then. Starts on a copy of "2-3 Balancer".
+parts 11
+stand 0 1100 300
+take /Game/FactoryGame/Buildable/Factory/Elevator/Build_Elevator.Build_Elevator_C
+aim 1200 1100 0
+wait 0.3
+ghost 1200 1100 0 0
+key LeftMouseButton
+is started
+aim 1200 1100 1500
+wait 0.3
+key LeftMouseButton
+parts 14
+key Escape
+wait 0.3
+key Escape
+wait 0.3
+is mode None
+# At the bottom, where the cabin is: from closed to open and closed again.
+stand 1950 1100 200
+aim 1580 1100 150
+wait 0.5
+opened Build_ElevatorFloorStop_C 0
+shot elevator-doors-1-closed
+stand 1800 1100 200
+aim 1580 1100 150
+wait 0.5
+shot elevator-doors-2-halfway
+wait 1
+opened Build_ElevatorFloorStop_C 100
+shot elevator-doors-3-open
+stand 1950 1100 200
+wait 2.5
+opened Build_ElevatorFloorStop_C 100
+wait 2
+opened Build_ElevatorFloorStop_C 0
+# The cabin isn't at the top.
+stand 1700 1100 1700
+wait 1.5
+opened Build_ElevatorFloorStop_C 0
+# So who flies against that door stays outside.
+feet 1800 1100 1550 180 0
+wait 0.3
+down W
+wait 0.8
+up W
+wait 0.3
+near 1636 1100 15
+# On foot, into the cabin.
+key SpaceBar
+key SpaceBar
+wait 1
+feet 1900 1100 1 180 0
+wait 0.5
+down W
+wait 2.5
+up W
+shot elevator-doors-4-inside
+near 1200 1100 380

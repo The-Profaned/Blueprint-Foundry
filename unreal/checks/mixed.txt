@@ -1,0 +1,902 @@
+# A small factory, built the way a player would, with something of everything, in a new blueprint.
+message parts
+key O
+see Open.New.1
+wait 1
+click Open.New.1
+gone Open.New.1
+parts 0
+stand 0 0 1900
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x1_01.Build_Foundation_8x1_01_C
+aim -1200 -1200 0
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+parts 1
+key R
+is Zoop
+aim -1200 -400 0
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+aim 1200 -400 0
+wait 0.3
+is 4 holograms
+is mode
+key LeftMouseButton
+wait 0.2
+parts 5
+aim -1200 400 0
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+aim 1200 400 0
+wait 0.3
+is 4 holograms
+is mode
+key LeftMouseButton
+wait 0.2
+parts 9
+aim -1200 1200 0
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+aim 1200 1200 0
+wait 0.3
+is 4 holograms
+is mode
+key LeftMouseButton
+wait 0.2
+parts 13
+aim -400 -1200 0
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+aim 1200 -1200 0
+wait 0.3
+is 3 holograms
+is mode
+key LeftMouseButton
+wait 0.2
+parts 16
+shot mixed-01-floor
+# Machines in a line.
+stand -100 -300 900
+take /Game/FactoryGame/Buildable/Factory/StorageContainerMk1/Build_StorageContainerMk1.Build_StorageContainerMk1_C
+aim -800 -1000 100
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+parts 17
+take /Game/FactoryGame/Buildable/Factory/SmelterMk1/Build_SmelterMk1.Build_SmelterMk1_C
+aim -800 100 100
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+parts 18
+take /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+aim -800 1100 100
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+parts 19
+shot mixed-02-machines
+# Belts between them.
+take /Game/FactoryGame/Buildable/Factory/ConveyorBeltMk1/Build_ConveyorBeltMk1.Build_ConveyorBeltMk1_C
+aim -740 -590 200
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+aim -740 -200 200
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+stand -100 600 700
+aim -740 350 200
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+aim -740 740 200
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+parts 21
+shot mixed-03-belts
+# Power for both machines, from one pole.
+stand 200 300 900
+take /Game/FactoryGame/Buildable/Factory/PowerPoleMk1/Build_PowerPoleMk1.Build_PowerPoleMk1_C
+aim -300 300 100
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+is mode
+take /Game/FactoryGame/Buildable/Factory/PowerLine/Build_PowerLine.Build_PowerLine_C
+aim -300 300 700
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+aim -600 -100 400
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+aim -300 300 700
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+aim -600 900 400
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+parts 24
+shot mixed-04-power
+# A pipe over supports, with a pump in it.
+stand 0 -200 900
+take /Game/FactoryGame/Buildable/Factory/Pipeline/Build_Pipeline.Build_Pipeline_C
+aim 900 -1300 100
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+aim 900 -1300 200
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+aim 900 -100 100
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+aim 900 -100 200
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+key RightMouseButton
+wait 0.2
+is loose
+parts 27
+take /Game/FactoryGame/Buildable/Factory/PipePump/Build_PipelinePump.Build_PipelinePump_C
+aim 900 -700 215
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+key LeftMouseButton
+wait 0.2
+parts 29
+shot mixed-05-pump
+# An elevator with a stop in between.
+stand -100 900 700
+take /Game/FactoryGame/Buildable/Factory/Elevator/Build_Elevator.Build_Elevator_C
+aim 1000 900 100
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+aim 1000 900 1500
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is mode
+is loose
+parts 32
+take /Game/FactoryGame/Buildable/Factory/Elevator/Build_ElevatorFloorStop.Build_ElevatorFloorStop_C
+aim 700 900 750
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+parts 33
+shot mixed-06-elevator
+# A wall with a ladder and a sign on it, and a sign on a pole.
+stand 100 -900 800
+take /Game/FactoryGame/Buildable/Building/Wall/Build_Wall_8x4_01.Build_Wall_8x4_01_C
+aim 400 -1580 100
+wait 0.3
+# It shares the build mode that the foundations were left in.
+is Zoop
+key R
+is build mode Default
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+parts 34
+aim 400 -1580 460
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+parts 35
+take /Game/FactoryGame/Buildable/Building/Ladder/Build_Ladder.Build_Ladder_C
+aim 200 -1575 150
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+aim 200 -1575 700
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+parts 36
+take /Game/FactoryGame/Buildable/Factory/SignDigital/Build_StandaloneWidgetSign_Square.Build_StandaloneWidgetSign_Square_C
+aim 500 -1575 650
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+is mode
+parts 37
+shot mixed-07-wall
+# A sign on a pole, and a lift with a splitter in it.
+stand 0 -700 700
+aim 100 -100 100
+wait 0.3
+is valid
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+aim 100 -100 450
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+parts 39
+take /Game/FactoryGame/Buildable/Factory/ConveyorLiftMk1/Build_ConveyorLiftMk1.Build_ConveyorLiftMk1_C
+aim 400 -300 100
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is started
+aim 400 -300 900
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+is mode
+parts 40
+take /Game/FactoryGame/Buildable/Factory/CA_Splitter/Build_ConveyorAttachmentSplitter.Build_ConveyorAttachmentSplitter_C
+aim 400 -300 500
+wait 0.3
+is mode
+shot mixed-08-lift
+key LeftMouseButton
+wait 0.2
+is mode
+# Take two walls, their ladder and sign away in one go, bring them back, and redo.
+key F
+wait 0.3
+is mode Dismantle
+stand 100 -900 800
+aim 700 -1575 200
+wait 0.3
+is mode
+down LeftControl
+wait 0.3
+is 1 marked
+aim 700 -1575 820
+wait 0.3
+is 2 marked
+is mode
+aim 200 -1545 300
+wait 0.3
+is 3 marked
+is mode
+shot mixed-09-marked
+down LeftMouseButton
+wait 1.2
+up LeftMouseButton
+up LeftControl
+wait 0.3
+is 0 marked
+is mode
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+is mode
+key Escape
+wait 0.3
+is mode Look
+# Save, and undo all of it but the first floor, and redo it.
+save before
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+parts 0
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+down LeftControl
+wait 0.1
+key Y
+wait 0.1
+up LeftControl
+wait 0.3
+# The last one to come back is the dismantling, so that is undone once more.
+down LeftControl
+wait 0.1
+key Z
+wait 0.1
+up LeftControl
+wait 0.3
+save after
+wait 1
+shot mixed-10-redone
+# Paint, a recipe, a name, and another day.
+key X
+see Swatch.SwatchDesc_Slot3_C
+wait 0.5
+click Swatch.SwatchDesc_Slot3_C
+wait 0.5
+stand -100 1100 400
+aim -450 1100 300
+wait 0.3
+is mode
+key LeftMouseButton
+wait 0.2
+key Escape
+wait 0.5
+key Escape
+wait 0.5
+is mode Look
+visit Build_ConstructorMk1_C
+key E
+see Machine.Search
+wait 0.5
+click Machine.Search
+type screw
+see Machine.Recipe.Recipe_Screw_C
+wait 0.3
+click Machine.Recipe.Recipe_Screw_C
+click Machine.Done
+gone Machine.Search
+wait 0.5
+key O
+see Open.Setup
+click Open.Setup
+see Setup.World.Test World
+wait 1
+click Setup.World.Test World
+click Setup.Name
+key ctrl+A
+type Mixed factory
+shot mixed-11-save
+tidy
+click Setup.Save
+message Saved
+gone Setup.Name
+wait 6
+key O
+see Open.Quit
+wait 0.5
+click Open.Quit
+exits
+reopen
+see Open.Search
+see Open.Blueprint.Mixed factory
+wait 1
+click Open.Blueprint.Mixed factory
+gone Open.Search
+wait 6
+stand 1500 -1500 1500
+aim -400 200 0
+wait 2
+shot mixed-12-another-day
+save again
+visit Build_ConstructorMk1_C
+read Hud.Machine=Configure Constructor (Screws)

@@ -1,0 +1,45 @@
+# What the menus play. Nothing is heard in a check: it only asks which of the game's events were started.
+message parts
+key Q
+see Menu.Search
+wait 0.3
+hover Menu.Category.Foundations
+heard Play_UI_BuildMenu_Hover_Radial
+# Once, however long the cursor stays.
+wait 0.5
+heard None
+click Menu.Category.Foundations
+heard Play_UI_BuildMenu_Hover_Select
+see Part.Build_Foundation_8x4_01_C
+wait 0.3
+hover Part.Build_Foundation_8x4_01_C
+heard Play_UI_BuildMenu_Hover_Category
+click Part.Build_Foundation_8x4_01_C
+heard Play_UI_BuildMenu_Hover_Select_Finish
+gone Menu.Search
+is mode Build
+
+# The ring of the hotbar, for each slot that is pointed at.
+wait 0.3
+down Gamepad_LeftShoulder
+see Ring.Middle
+heard None
+stick right 0 1
+heard Play_UI_BuildMenu_Hover_Radial
+wait 0.3
+heard None
+stick right 1 0
+heard Play_UI_BuildMenu_Hover_Radial
+stick right 0 0
+up Gamepad_LeftShoulder
+gone Ring.Middle
+
+# Everything else sounds like the game's other menus.
+key O
+see Open.Options
+wait 0.3
+hover Open.Options
+heard Play_UI_MainMenu_MouseOver
+click Open.Options
+heard Play_UI_MainMenu_Click
+see Options.Back

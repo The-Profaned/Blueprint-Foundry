@@ -1,0 +1,16 @@
+# Saving always says so, also with the same words as the time before.
+message parts
+down LeftControl
+key S
+up LeftControl
+message Saved
+see Hud.Message
+wait 9
+gone Hud.Message
+down LeftControl
+key S
+up LeftControl
+see Hud.Message
+message Saved
+wait 0.5
+shot saved-again

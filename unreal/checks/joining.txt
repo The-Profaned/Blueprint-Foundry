@@ -1,0 +1,155 @@
+# Blueprints that go against each other, and connect their belts, pipes and tracks. In the largest designer.
+message parts
+key O
+see Open.New.3
+wait 1
+click Open.New.3
+gone Open.New.3
+parts 0
+# What is placed later: a floor, a belt, a pipe and a track, each in a file of its own.
+stand 0 -1200 900
+take /Game/FactoryGame/Buildable/Building/Foundation/Build_Foundation_8x1_01.Build_Foundation_8x1_01_C
+aim 0 0 0
+wait 0.3
+key LeftMouseButton
+parts 1
+save floor
+wait 1
+key O
+see Open.New.3
+wait 1
+click Open.New.3
+gone Open.New.3
+parts 0
+take /Game/FactoryGame/Buildable/Factory/Pipeline/Build_Pipeline.Build_Pipeline_C
+aim -300 0 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+key LeftMouseButton
+wait 0.2
+is started
+aim 300 0 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+key LeftMouseButton
+parts 3
+save pipe
+wait 1
+key O
+see Open.New.3
+wait 1
+click Open.New.3
+gone Open.New.3
+parts 0
+stand 0 -1800 1300
+take /Game/FactoryGame/Buildable/Factory/Train/Track/Build_RailroadTrack.Build_RailroadTrack_C
+aim -600 0 0
+wait 0.3
+key LeftMouseButton
+wait 0.2
+is started
+aim 600 0 0
+wait 0.3
+is valid
+key LeftMouseButton
+parts 1
+save track
+wait 1
+key O
+see Open.New.3
+wait 1
+click Open.New.3
+gone Open.New.3
+parts 0
+# Blueprint Snap: against the side of the first floor, in line with it, also when pointed at beside its middle.
+stand -1600 -2200 900
+aim -1600 -1200 0
+hold floor
+wait 0.5
+key LeftMouseButton
+parts 1
+key R
+read Hud.Hand=Build mode: Blueprint Snap
+aim -1500 -1600 50
+wait 0.5
+carried -1600 -2000 50
+shot joining-1-snap
+key LeftMouseButton
+parts 2
+# Holding R chooses with the wheel, up for the one above.
+down R
+wait 0.4
+see Hud.Modes
+read Hud.Modes=Blueprint Snap & Auto Connect
+shot joining-1b-list
+tidy Hud.Modes
+scroll -1
+read Hud.Hand=Build mode: Auto Connect
+scroll -1
+read Hud.Hand=Build mode: Blueprint Snap & Auto Connect
+scroll 1
+scroll 1
+read Hud.Hand=Build mode: Blueprint Snap
+up R
+gone Hud.Modes
+wait 0.3
+read Hud.Hand=Build mode: Blueprint Snap
+# Pipes, over a gap.
+stand -500 -1700 1300
+aim -1500 0 0
+hold pipe
+wait 0.5
+key LeftMouseButton
+parts 5
+aim -300 0 0
+key R
+key R
+read Hud.Hand=Build mode: Auto Connect
+read Hud.Hand=1 connection to fix
+shot joining-2-pipes
+key LeftMouseButton
+read Hud.Hand=1 connection fixed
+key LeftMouseButton
+parts 9
+wait 1
+shot joining-3-piped
+# Tracks, with 12 m between them.
+stand -200 -300 1500
+aim -1700 1400 0
+hold track
+wait 0.5
+key LeftMouseButton
+parts 10
+aim 700 1400 0
+key R
+key R
+read Hud.Hand=Build mode: Auto Connect
+read Hud.Hand=1 connection to fix
+shot joining-4-tracks
+key LeftMouseButton
+read Hud.Hand=1 connection fixed
+key LeftMouseButton
+parts 12
+# With both modes, one goes against the end that is pointed at, and joins it as it is.
+hold track
+aim -1000 600 0
+wait 0.5
+key LeftMouseButton
+parts 13
+stand 400 600 500
+aim -400 600 15
+key R
+key R
+key R
+read Hud.Hand=Build mode: Blueprint Snap & Auto Connect
+read Hud.Hand=1 connection to fix
+carried -400 600 0
+shot joining-5-both
+key LeftMouseButton
+read Hud.Hand=1 connection fixed
+key LeftMouseButton
+parts 14
+wait 1
+shot joining-6-built
