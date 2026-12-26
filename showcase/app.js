@@ -37,6 +37,9 @@ $('versions').innerHTML = `<thead><tr><th></th><th>Unreal version</th><th>Web ed
 const KEYS = [['O', 'Your blueprints, and the open area'], ['Q', 'Build menu'], ['N', 'Quick search'], ['R', 'Next build mode, hold for the list'], ['E', 'Set up what you look at'], ['F', 'Dismantle'], ['H', 'Lock the hologram, then nudge it'], ['V, Tab', 'Select parts, whole-design tools, link check'], ['K', 'Railroad kit from the open blueprint'], ['T', 'Show or hide the help']];
 $('keys').innerHTML = KEYS.map(([key, what]) => `<div><dt><kbd>${key}</kbd></dt><dd>${what}</dd></div>`).join('');
 
+// The page alone, saved on a computer, has no video beside it.
+if (location.protocol === 'file:') for (const name of ['src', 'poster']) $('demo')[name] = `https://the-profaned.github.io/Blueprint-Foundry/${$('demo').getAttribute(name)}`;
+
 /* ---------- files ---------- */
 
 const files = { a: kitA, b: kitB, tools: smelters };

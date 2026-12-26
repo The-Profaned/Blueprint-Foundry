@@ -10,6 +10,12 @@
 
 **[Open the showcase](https://the-profaned.github.io/Blueprint-Foundry/)** in your browser to try what the designer can do. There is nothing to install.
 
+<!-- A video in the README: open this file for editing on github.com and drag a video of up to 10 MB onto the empty line below. The picture under it can then go. -->
+
+[![The rail kits demo: a picture from the video with a play sign](showcase/video.jpg)](https://the-profaned.github.io/Blueprint-Foundry/#video)
+
+**[Watch the one-minute video](https://the-profaned.github.io/Blueprint-Foundry/#video)** of the program making a railroad kit from one straight.
+
 ## What it does
 
 - **Opens and saves the game's own files.** Start a new blueprint or open one of yours, change it and save it into the game's folder. A blueprint that wasn't changed is saved the same to the byte, and files that get replaced are backed up first.
@@ -40,13 +46,13 @@ What is missing, different or built on a guess is listed openly in [what still d
 
 [![Laying a line in the showcase, with the pieces to choose from](showcase/picture-kit.jpg)](https://the-profaned.github.io/Blueprint-Foundry/)
 
-To keep it on your computer, open [docs/index.html](docs/index.html), press GitHub's download button and double-click the file. All of the page is in that one file, so it works without the internet, only with a plainer font.
+To keep it on your computer, open [docs/index.html](docs/index.html), press GitHub's download button and double-click the file. All of the page is in that one file, so it works without the internet, only with a plainer font and without the video.
 
-Its shapes are our own simple drawings, and the pieces and answers come from the program itself. To change the page, edit it in [showcase](showcase), where `npm run showcase` opens it. Then `npm run build:showcase` writes the one file again. After a change to the kit, the tools or the rules, run `npm run build:showcase-data` first.
+Apart from the video, its shapes are our own simple drawings, and the pieces and answers come from the program itself. To change the page, edit it in [showcase](showcase), where `npm run showcase` opens it. Then `npm run build:showcase` writes the one file again. After a change to the kit, the tools or the rules, run `npm run build:showcase-data` first.
 
 ## The game's art comes from your own copy
 
-This repository holds no models, textures, icons or sounds from Satisfactory, and neither do the programs built from it. The Unreal version draws parts with the game's real art only from files that you export from your own installed copy, and they stay on your computer. Without them, parts are plain shapes. The descriptions of parts are read from your installed game too. The export only reads the game's folder and changes nothing in it.
+This repository holds no model, texture, icon or sound files from Satisfactory, and neither do the programs built from it. Its demo video, and the pictures taken from it, show the program with the game's art on the screen, which stays the work of Coffee Stain Studios. The Unreal version draws parts with the game's real art only from files that you export from your own installed copy, and they stay on your computer. Without them, parts are plain shapes. The descriptions of parts are read from your installed game too. The export only reads the game's folder and changes nothing in it.
 
 What the repository does hold is facts about the game, needed to write files that it accepts: the names, sizes, costs, recipes and connection points of its parts, read from the game's data. It also has a few small blueprints as samples for the tests: three saved in the game, and four made for this repository from single parts that the game saved. All of that is Coffee Stain Studios' work too.
 

@@ -23,11 +23,14 @@ const inOneFile: Plugin = {
 export default defineConfig({
   root: import.meta.dirname,
   base: './',
+  // The video and its picture lie beside the page that is built.
+  publicDir: '../docs',
   json: { stringify: true },
   plugins: [inOneFile],
   build: {
     outDir: '../docs',
     emptyOutDir: false,
+    copyPublicDir: false,
     target: 'es2022',
     cssTarget: 'esnext',
     modulePreload: false,
