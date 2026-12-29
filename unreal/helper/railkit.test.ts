@@ -71,6 +71,25 @@ it('makes a kit from the open straight and shows its pieces', async () => {
   expect((await ask('changed', { do: 'undo' })).isChanged).toBe(false);
 });
 
+it('previews and writes the matching single kit and switches back to the untouched dual', async () => {
+  await open();
+  const kit = await ask('kit', { do: 'kit', singleTrack: true, turns: [5] });
+  expect(kit.straight).toMatchObject({ tracks: 1, length: 4000 });
+  const ids = ['straight-long', 'bend-left-45', 'bend-right-45', 'turn-right-5-short'];
+  const shown = await ask('kitPiece', { do: 'kitPiece', id: 'straight-long' });
+  expect(shown.added).toHaveLength(25);
+  const saved = await ask('kitSaved', { do: 'saveKit', folder: world, name: 'Station', ids });
+  expect(saved.paths).toHaveLength(ids.length);
+  for (const path of saved.paths) {
+    expect(await check(path)).toEqual([]);
+    expect(freeConnectors(await session.read(path), 'rail')).toHaveLength(2);
+  }
+  const dual = await ask('kit', { do: 'kit', turns: [5] });
+  expect(dual.straight.tracks).toBe(2);
+  expect(dual.pieces.find(p => p.id === 'single-merge-right-45')?.parts).toBeGreaterThan(0);
+  expect((await ask('changed', { do: 'undo' })).isChanged).toBe(false);
+});
+
 it('makes pieces from the straight as it is now', async () => {
   const { added } = await open();
   await ask('kit', { do: 'kit', turns: [5] });

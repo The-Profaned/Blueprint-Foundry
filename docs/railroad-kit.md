@@ -12,6 +12,31 @@ them with the calls in `unreal/helper/railkit.ts`.
 | `whole.ts` | The ways of a T junction and of a crossing |
 | `kit.ts` | Which pieces there are, and what to make instead when one doesn't fit |
 
+## Taking one track to a station
+
+Open a straight with two side-by-side tracks in the Unreal designer, press **K** and search for **single**. The Splits and Mergers lists each have two extra choices.
+
+| Piece | What it connects |
+| --- | --- |
+| Single exit right 45 or 90 | A train on the right rail can go straight or take one track out to the right. |
+| Single merge right 45 or 90 | A train coming back from the right joins the right rail in the original direction. |
+
+Both main tracks run through all four pieces. Each has one switch and five open rail ends. Face along the main line in the direction of travel when placing either piece. Use the aim hint shown for that piece. The distance depends on the width and shape of the straight. Where the kit uses half foundations, the one on the branch sits under the single track.
+
+The 45° and 90° options stay in the list even when you change the ordinary turn angles. The kit tries a shorter approach or tighter curve when space is limited. If it still cannot fit the requested angle, try a larger designer. The single arm uses the corresponding side of the straight's structure. As with junctions, check any omitted equipment and add signals for your routes.
+
+## Making a matching single-track kit
+
+With the same dual straight open, press **K** and choose **Single track**. A straight named `R3-DBL Straight` suggests `R3-SGL` for the new kit. Other names without the `-DBL` suffix get “ Single” appended. Change the name before saving if needed.
+
+The designer takes the right rail and the parts on its side, keeps shared parts centered between the two tracks, and moves that assembly so the remaining rail runs down the middle. It rebuilds end pads where needed. Check the preview for wide shared structures and equipment mounted on the discarded side.
+
+- Use **Straight long** for the matching full-length piece, even when the original has a floor. **Straight short** is the short extension.
+- Use **Bend left 45** after **Single exit right 45** to run parallel to the main line. At the standard radius the new track is 14 m outside the right rail. **Bend right 45** after the same exit completes a right angle.
+- For a parallel return, place **Bend left 45** before **Single merge right 45**. Keep the dual pieces facing the original direction of travel.
+
+Turns, hills, splits, mergers and junctions are available for the single line too. Switch back to **Dual track** for the station exits and merges. Each mode remembers its name and ticked pieces while you work on this straight. Both use the same designer size, slope and angle settings. The source blueprint stays unchanged.
+
 ## How the parts follow the tracks
 
 - **Foundations on an even hill of 2 m each** are the game's 2 m ramps, in the same material and paint, and railings are its sloped ones. The end of a hill
