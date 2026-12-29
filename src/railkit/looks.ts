@@ -26,10 +26,10 @@ const COLORS: Record<Piece['group'], Color> = {
 /** The T junction has one of its own, beside the crossing. */
 const T_JUNCTION = color(0.5, 0.3, 0);
 
-export function lookOf({ id, group }: Pick<Piece, 'id' | 'group'>): Pick<BlueprintSettings, 'iconId' | 'color'> {
+export function lookOf({ id, group }: Pick<Piece, 'id' | 'group'>, road = false): Pick<BlueprintSettings, 'iconId' | 'color'> {
   const [rise] = /(?<=-)(up|down)\b/.exec(id) ?? [];
   const [side] = /(?<=-)(left|right)\b/.exec(id) ?? [];
-  const arrow = ([rise, side].filter(Boolean).join(' ') || 'train') as Icon;
+  const arrow = ([rise, side].filter(Boolean).join(' ') || (road ? 'up' : 'train')) as Icon;
   const icon = JUNCTIONS[id] ?? (group === 'Splits' ? 'splitter' : group === 'Mergers' ? 'merger' : arrow);
   return { iconId: ICONS[icon], color: { ...(id.startsWith('t-') ? T_JUNCTION : COLORS[group]) } };
 }

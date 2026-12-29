@@ -18,11 +18,11 @@ import { list } from './look';
 import { forGame, whyNotSaved } from './saving';
 import { costOf } from './screens';
 
-// A set of railway pieces made from the open blueprint, which has one straight piece of railway in it.
+// Railway or roadway pieces made from the open straight.
 
 export type KitRequest =
   /** What the kit from the open straight has. The answer to it says which pieces there are. */
-  | { do: 'kit'; mark?: DesignerMark; slope?: number; turns?: number[]; singleTrack?: boolean }
+  | { do: 'kit'; mark?: DesignerMark; slope?: number; turns?: number[]; singleTrack?: boolean; oneWay?: boolean }
   /** How one piece looks. */
   | { do: 'kitPiece'; id: string }
   /** Writes pieces into the folder of a world, all of them or those with these ids. */
@@ -69,9 +69,9 @@ export function railkit(host: Host, backups: string): Calls<KitReply> {
   };
 
   return {
-    kit: ({ mark, slope, turns, singleTrack }: Extract<KitRequest, { do: 'kit' }>) => {
+    kit: ({ mark, slope, turns, singleTrack, oneWay }: Extract<KitRequest, { do: 'kit' }>) => {
       const before = options;
-      options = { singleTrack, mark, slope, turns };
+      options = { singleTrack, oneWay, mark, slope, turns };
       made = undefined;
       try {
         maker();

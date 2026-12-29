@@ -25,6 +25,8 @@ export type Group = (typeof GROUPS)[number];
 export interface KitOptions {
   /** Generate a separate one-track kit from the right side of a dual straight. */
   singleTrack?: boolean;
+  /** Use the right-hand lanes of a road instead of the full deck. */
+  oneWay?: boolean;
   /** The designer that the pieces are for. Missing means the straight's own. */
   mark?: DesignerMark;
   /** How steep the hills are, in degrees. Missing means 2 m up for every foundation, which is as steep as trains can climb. */
@@ -96,9 +98,15 @@ const down = function* (from: number, to: number, step: number): Generator<numbe
 
 const line = (...stretches: Stretch[]): Edge[] => [{ way: new Way(stretches), offset: 0 }];
 
-/** The steepest that any track of the straight gets on a way. */
-const steepestOn = (way: Way, { tracks }: Straight): number =>
-  Math.max(...tracks.map(({ right, up }) => measureSpline(routeAlong(way, 0, way.length, right, up)).steepest));
+/** Use the outer lane centers to check the slope and clearance of a road.
+ * They are planning coordinates only. No guide rails go into the blueprint. */
+const pathsOf = (straight: Straight, edge?: Edge) => {
+  if (!straight.roadWidth) return edge ? tracksOn(straight, edge) : straight.tracks;
+  const outside = (straight.roadWidth - limits.TILE) / 2;
+  return outside < 1 ? [{ right: 0, up: 0 }] : [{ right: -outside, up: 0 }, { right: outside, up: 0 }];
+};
+const steepestOn = (way: Way, straight: Straight): number =>
+  Math.max(...pathsOf(straight).map(({ right, up }) => measureSpline(routeAlong(way, 0, way.length, right, up)).steepest));
 
 /** The steepest hills on which the inner track of the sharpest turn isn't too steep, as it climbs as high on a shorter way. */
 function steepestSlope(straight: Straight, sharpest: number, long: number, wanted: number): number {
@@ -161,7 +169,7 @@ const radii = (most: number, least: number): number[] => {
 };
 
 /** The part of the straight that the rails take up, from its middle. */
-const spread = ({ tracks }: Straight): number => Math.max(...tracks.map(({ right }) => Math.abs(right)));
+const spread = (straight: Straight): number => Math.max(...pathsOf(straight).map(({ right }) => Math.abs(right)));
 
 /**
  * How long a short turn is. Turns built by hand in the game have 4 m straight, a slanted part and 4 m straight again, with 8 m of slant
@@ -206,13 +214,13 @@ function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly 
   const sides = [['left', -1], ['right', 1]] as const;
   const plans: Plan[] = [];
 
-  if (singleTrack || anchorOf(straight) !== undefined) plans.push({ id: 'straight-long', name: 'Straight long', group: 'Straights', why: tooSmall, tries: () => [{ edges: line({ length: Math.min(length, room) }) }] });
+  if (straight.roadWidth || singleTrack || anchorOf(straight) !== undefined) plans.push({ id: 'straight-long', name: 'Straight long', group: 'Straights', why: tooSmall, tries: () => [{ edges: line({ length: Math.min(length, room) }) }] });
   const shortest = lengthsOf(straight, room).at(-1)!;
   if (shortest < length - 1) plans.push({ id: 'straight-short', name: 'Straight short', group: 'Straights', why: tooSmall, tries: () => [{ edges: line({ length: shortest }) }] });
-  // Match the exit's radius so a reverse bend returns parallel 14 m out.
-  if (singleTrack) for (const [side, way] of sides) plans.push({
+  // Match the exit's radius unless the road needs a wider inner curve.
+  if (singleTrack || straight.roadWidth) for (const [side, way] of sides) plans.push({
     id: `bend-${side}-45`, name: `Bend ${side} 45`, group: 'Turns', why: tooSmall,
-    tries: () => [{ edges: line({ length: BRANCH_RADIUS * Math.PI / 4, turn: way * Math.PI / 4 }) }],
+    tries: () => [{ edges: line({ length: Math.max(BRANCH_RADIUS, tightest) * Math.PI / 4, turn: way * Math.PI / 4 }) }],
   });
   for (const [size, times] of [['short', 1], ['long', 2]] as const)
     for (const angle of turns)
@@ -266,12 +274,13 @@ function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly 
     { id: 'right', name: 'right', arms: [0, 1] },
   ];
   const [min, max] = [straight.min.y, straight.max.y];
-  const stem = limits.RAIL_MIN_LENGTH;
+  const stem = straight.roadWidth ? limits.TILE : limits.RAIL_MIN_LENGTH;
+  const forkRadius = straight.roadWidth ? straight.roadWidth / 2 + limits.TILE : tightest;
   /** Arms that turn aside, and one straight ahead, from the same place. */
   const fork = function* (arms: readonly number[]): Generator<Try> {
     for (const angle of [90, 75, 60, 45, 30])
       for (const long of [Math.max(stem, 1600), stem])
-        for (const radius of radii(room, tightest)) {
+        for (const radius of radii(room, forkRadius)) {
           if (radius * angle * RAD < limits.RAIL_MIN_LENGTH) continue;
           const reach = long + radius * Math.sin(angle * RAD) + Math.max(-min, max) * Math.sin(angle * RAD);
           if (reach > room + 10) continue;
@@ -351,7 +360,7 @@ const drawnOf = (straight: Straight, edge: Edge): Vec3[][] => {
   const { way } = edge;
   const steps = Math.ceil(way.length / 100);
   const frames = Array.from({ length: steps + 1 }, (_, k) => way.at((way.length * k) / steps));
-  return tracksOn(straight, edge).map(({ right, up }) => frames.map((frame) => placeIn(frame, right, up)));
+  return pathsOf(straight, edge).map(({ right, up }) => frames.map((frame) => placeIn(frame, right, up)));
 };
 const sideOf = (from: Vec3, to: Vec3, point: Vec3): number => (to.x - from.x) * (point.y - from.y) - (to.y - from.y) * (point.x - from.x);
 /** Whether two lines cross each other, seen from above. */
@@ -363,7 +372,7 @@ const endsOf = (edges: readonly Edge[]): Edge[] => edges.filter((_, i) => !edges
 
 /** Whether trains that leave by one way are clear of the others there. */
 function endsApart(straight: Straight, edges: readonly Edge[]): boolean {
-  const sides = endsOf(edges).map((edge) => ({ ahead: axesOf(edge.way.end).ahead, spots: tracksOn(straight, edge).map(({ right, up }) => placeIn(edge.way.end, right, up)) }));
+  const sides = endsOf(edges).map((edge) => ({ ahead: axesOf(edge.way.end).ahead, spots: pathsOf(straight, edge).map(({ right, up }) => placeIn(edge.way.end, right, up)) }));
   return sides.every(({ spots }, i) => sides.every(({ ahead, spots: others }, k) => i === k || spots.every((spot) => others.every((other) => {
     const gap = sub(spot, other);
     return Math.hypot(gap.x, gap.y) >= 2 * HALF_TRACK || Math.abs(gap.x * ahead.x + gap.y * ahead.y) > 2 * HALF_TRACK;
@@ -554,12 +563,12 @@ export class KitMaker {
   private readonly made = new Map<string, Piece>();
   private other: Straight | undefined;
 
-  constructor(blueprint: Blueprint, private readonly templates: readonly PartTemplate[], { mark, slope, turns = TURNS, singleTrack = false }: KitOptions = {}) {
-    const source = readStraight(blueprint);
+  constructor(blueprint: Blueprint, private readonly templates: readonly PartTemplate[], { mark, slope, turns = TURNS, singleTrack = false, oneWay = false }: KitOptions = {}) {
+    const source = readStraight(blueprint, oneWay);
     const straight = (this.straight = singleTrack ? rightTrackOf(source) : source);
     const own = mark ?? designerOf(blueprint)?.mark ?? 3;
     const room = designerByMark(own).foundations * limits.TILE;
-    if (slope !== undefined && !(slope >= 1 && slope <= MOST_CLIMB + 0.05)) throw new Error('Hills can climb from 1° to 14°, which is 2 m for every foundation. Trains can\'t climb steeper ones.');
+    if (slope !== undefined && !(slope >= 1 && slope <= MOST_CLIMB + 0.05)) throw new Error('Hills can climb from 1° to 14°, which is 2 m for every foundation.');
     const angles = [...new Set(turns)].filter((angle) => angle !== 90).sort((a, b) => a - b);
     if (!angles.every((angle) => angle >= 0.5 && angle <= 45)) throw new Error('Turns can be from 0.5° to 45°, besides the one of 90°.');
     if (straight.length < limits.RAIL_MIN_LENGTH - 1) throw new Error('The straight is shorter than 12 m, which is as short as a track can be.');
@@ -569,7 +578,10 @@ export class KitMaker {
     this.plans = plansFor(straight, hill, room, angles, singleTrack);
     const climbs = hill.climb / RAD;
     const notes: string[] = [];
-    if (steepest < (slope ?? MOST_CLIMB) - 0.05)
+    if (straight.roadWidth) {
+      notes.push(oneWay ? 'One-way uses the right side and keeps both outer edges. Set vehicle routes in the game.' : 'Two-way uses the full deck. Choose One-way to keep the right side. Set vehicle routes in the game.');
+      if (climbs < (slope ?? MOST_CLIMB) - 0.05) notes.push(`Hills use ${degrees(climbs)} to fit the sloped turns.`);
+    } else if (steepest < (slope ?? MOST_CLIMB) - 0.05)
       notes.push(`The hills climb ${degrees(climbs)}. That is as steep as this straight can go: in a sloped turn, the inner track is steeper than the middle, and the game's limit is ${limits.RAIL_MAX_INCLINE}°.`);
     else if (climbs < steepest - 0.05) notes.push(`The hills climb ${degrees(climbs)}, so that each piece ends on a half metre, where the next one can be nudged to.`);
     if (anchorOf(straight) !== undefined)
@@ -579,7 +591,7 @@ export class KitMaker {
       notes.push(`Where one piece goes on into the next, these would stand in the same place, which the game refuses: ${doubled.map(nameOf).join(', ')}. Take them away at one end of the straight.`);
     if (straight.left.length) notes.push(`Left out, because they can't follow a bend: ${straight.left.map(nameOf).join(', ')}.`);
     this.kit = {
-      straight: { length: Math.round(straight.length), width: Math.round(straight.max.y - straight.min.y), tracks: straight.tracks.length },
+      straight: { length: Math.round(straight.length), width: Math.round(straight.roadWidth ?? straight.max.y - straight.min.y), tracks: straight.tracks.length },
       mark: own, slope: tenth(hill.climb), notes,
     };
   }
@@ -709,7 +721,7 @@ export class KitMaker {
 
   private named(blueprint: Blueprint, piece: Pick<Piece, 'id' | 'name' | 'group' | 'message' | 'aim'>): Blueprint {
     const own = this.straight.blueprint;
-    return withSettings(blueprint, { name: `${own.name} ${piece.name}`, description: describe(piece, own.name), ...(isPlainLook(own) && lookOf(piece)) });
+    return withSettings(blueprint, { name: `${own.name} ${piece.name}`, description: describe(piece, own.name), ...(isPlainLook(own) && lookOf(piece, !!this.straight.roadWidth)) });
   }
 }
 

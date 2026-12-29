@@ -95,7 +95,7 @@ TSharedRef<SWidget> SOpenScreen::Left()
 			[
 				SNew(SVerticalBox).Visibility_Lambda([this] { return Screens->GetPawn().IsOpenArea() ? EVisibility::Collapsed : EVisibility::Visible; })
 				+ SVerticalBox::Slot().AutoHeight() [ Pieces::Button(INVTEXT("Settings and save"), Ui::Button(), "Open.Setup", [this] { Leave(EScreen::Setup); }) ]
-				+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0) [ Pieces::Button(INVTEXT("Railroad kit"), Ui::Button(), "Open.Kit", [this] { Leave(EScreen::Kit); }) ]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0) [ Pieces::Button(INVTEXT("Rail or road kit"), Ui::Button(), "Open.Kit", [this] { Leave(EScreen::Kit); }) ]
 			]
 		]
 		+ SVerticalBox::Slot().AutoHeight() [ Ui::Label(INVTEXT("New blueprint"), Ui::Heading, Ui::Text, true) ]

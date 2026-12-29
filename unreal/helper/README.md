@@ -463,9 +463,9 @@ An end is two numbers: which of the `ways`, and 0 or 1. A way has `points`, whic
 middle after each other, from end 0 to end 1. Its `on` has a list for each of its two ends: the ends where the player can go
 on from there, the usual one first. An empty list is the way out.
 
-## A railway kit from one straight (`railkit.ts`)
+## A railway or road kit from one straight (`railkit.ts`)
 
-The open blueprint is one straight piece of railway, with whatever stands around the tracks. A kit is turns, hills, turns on a hill,
+The open blueprint is a straight railway or a rectangular foundation road. A kit is turns, hills, turns on a hill,
 splits, mergers and junctions that look the same and go on from each other. Nothing here changes the open blueprint. After an edit of it, ask for `kit`
 again, or for `kitPiece`, which is always made from how the straight is now. What the pieces are and aren't is in `docs/railroad-kit.md`.
 
@@ -476,6 +476,7 @@ Makes all pieces, about 130. That takes about a second, and up to three when the
 | Field | What it is |
 | --- | --- |
 | `singleTrack`? | set to true to build a matching one-track kit from the right side of a two-track straight. Omit for the original layout. Applies to previews and saves until the next kit request |
+| `oneWay`? | set to true to use the right side of a road. The default is the full width. Road replies have zero tracks and report deck width in cm. See [road kits](../../docs/road-kit.md) |
 | `mark`? | the designer that the pieces have to fit in, 1 to 3. Missing for the straight's own |
 | `slope`? | how steep the hills are at most, in degrees. Missing for 2 m up for every foundation (14°), which is also the most, as trains can't climb steeper hills |
 | `turns`? | the turns to make besides the one of 90, in degrees up to 45. Missing for 1, 2, 3, 4, 5, 10 and 15 |
@@ -490,7 +491,7 @@ Answers `kit`: `straight` (`{length, width, tracks}` in cm), `mark`, `slope` (wh
 - `icon` and `color` are what the saved blueprint gets, as in `about`. An impossible one has neither.
 
 The pieces come in the order to show, with left and right, or up and down, after each other. Fails for a slope or turn that can't be, and when the open
-blueprint has no railway, or one that bends, climbs, has a switch or a station, or doesn't go from end to end. The kit from before stays then.
+blueprint has neither a suitable road nor a level straight railway without switches or stations. The kit from before stays then.
 
 ### `kitPiece`
 
