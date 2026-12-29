@@ -13,6 +13,8 @@ import { axesOf, placeIn, turnOf, type Frame, type Way } from './way';
 /** A line that the piece follows. All but the first go on from the end of another one. */
 export interface Edge {
   way: Way;
+  /** The narrowed, recentered source used only on a one-way road arm. */
+  road?: Straight;
   /** A single-track arm keeps just the lane at this lateral offset from the way. */
   single?: number;
   /** How far along the straight's own pattern it starts. */
@@ -285,23 +287,27 @@ const STORY = 800;
  * Flat tiles can't follow a hill that bends or turns without steps between them, and those are much smaller with tiles half as long.
  * Where there is something else to snap to, the ramps make way for them too. The underside of a floor stays as it is, with its ramps.
  */
-function inHalves(row: Row, rows: readonly Row[], way: Way, [from, to]: Span): Row {
+function inHalves(row: Row, rows: readonly Row[], way: Way, [from, to]: Span, road = false): Row {
   const [start, end] = [way.at(from + 1), way.at(to - 1)];
-  const isBent = Math.abs(end.climb - start.climb) > 1e-3 || (Math.abs(start.climb) > 1e-3 && Math.abs(end.heading - start.heading) > 1e-3);
+  const isBent = Math.abs(end.climb - start.climb) > 1e-3 || ((road || Math.abs(start.climb) > 1e-3) && Math.abs(end.heading - start.heading) > 1e-3);
   const [first] = row.tiles as [Fixed];
   const size = sub(first.max, first.min);
-  const material = materialOfPart(first.typePath);
-  const typePath = material && inMaterial(ANCHOR.typePath, material);
   const isWholeOne = /Build_Foundation_\w*8x1/.test(first.typePath) && isUpright(first.turn) && Math.abs(size.x - limits.TILE) < 1 && Math.abs(size.y - limits.TILE) < 1;
   const isUnderside = rows.some(({ tiles: [other] }) => {
     const up = other!.max.z - first.max.z;
     return familyOf(other!.typePath) === 'foundation' && up > limits.GRID && up < STORY && other!.min.y < first.max.y && other!.max.y > first.min.y;
   });
-  if (!isBent || !isWholeOne || isUnderside || !typePath) return row;
+  if (!isBent || !isWholeOne || isUnderside) return row;
+  const halves = row.tiles.map(tile => {
+    const material = materialOfPart(road ? tile.typePath : first.typePath);
+    if (road && material === materialOfPart(ANCHOR.typePath)) return ANCHOR.typePath;
+    return material && inMaterial(ANCHOR.typePath, material);
+  });
+  if (halves.some(type => !type)) return row;
   const pitch = row.pitch / 2;
-  const tiles = row.tiles.flatMap((tile) => [tile.min.x, tile.min.x + pitch].map((x): Fixed => {
+  const tiles = row.tiles.flatMap((tile, i) => [tile.min.x, tile.min.x + pitch].map((x): Fixed => {
     const [min, max] = [{ ...tile.min, x }, { ...tile.max, x: x + pitch }];
-    return { ...tile, isHalf: true, typePath, turn: heading(0), min, max, at: middle({ min, max }) };
+    return { ...tile, isHalf: true, typePath: halves[i]!, turn: heading(0), min, max, at: middle({ min, max }) };
   }));
   return { ...row, pitch, tiles };
 }
@@ -310,7 +316,7 @@ function inHalves(row: Row, rows: readonly Row[], way: Way, [from, to]: Span): R
  * Beside each other in a bend, two columns of tiles leave slits, as straight edges can't follow it. The farther one from the middle goes
  * this much towards the other then, where something lies over its outer edge. To the right, in cm.
  */
-function towardsNext(row: Row, rows: readonly Row[], way: Way, [from, to]: Span): number {
+function towardsNext(row: Row, rows: readonly Row[], way: Way, [from, to]: Span, road = false): number {
   const bend = Math.abs(way.at(to).heading - way.at(from).heading);
   const [tile] = row.tiles as [Fixed];
   if (bend < 1e-4 || familyOf(tile.typePath) !== 'foundation') return 0;
@@ -325,14 +331,14 @@ function towardsNext(row: Row, rows: readonly Row[], way: Way, [from, to]: Span)
   const outer = edgeOf(tile, side);
   const isHidden = rows.some(({ tiles: [other] }) =>
     familyOf(other!.typePath) === 'pillar' && other!.min.z < tile.max.z && other!.max.z >= tile.max.z && side * edgeOf(other!, -side) < side * outer - slit && side * edgeOf(other!, side) > side * outer - NEAR);
-  return isHidden ? -side * slit : 0;
+  return isHidden || road ? -side * slit : 0;
 }
 
 /**
  * Lays a row again along its own curve. The first and last tile of a floor stand square to the ends, so that they meet the
  * next piece without a gap. The others turn evenly, and on the outside of a bend there are more of them, a little into each other.
  */
-function layRow(row: Row, { way, offset }: Edge, edge: number, period: number, [from, to]: Span, aside = 0): Tile[] {
+function layRow(row: Row, { way, offset }: Edge, edge: number, period: number, [from, to]: Span, aside = 0, road = false): Tile[] {
   const { tiles } = row;
   const long = to - from;
   const { climb } = way.at((from + to) / 2);
@@ -342,16 +348,51 @@ function layRow(row: Row, { way, offset }: Edge, edge: number, period: number, [
     const at = (((along + offset) % period) + period) % period;
     return tiles.reduce((best, tile) => (Math.abs(middle(tile).x - at) < Math.abs(middle(best).x - at) ? tile : best));
   };
+  if (road && familyOf(tiles[0]!.typePath) === 'wall' && way.bend(from, to) > 1e-4) {
+    // Follow the curb itself. A tangent at the centerline can leave the end
+    // of an 8 m railing more than a metre inside the lane on a tight corner.
+    const y = middle(tiles[0]!).y;
+    const z = tiles[0]!.min.z;
+    const point = (s: number) => placeIn(way.at(s), y, z);
+    const run = way.beside(from, to, y, z);
+    const count = Math.max(2, Math.ceil(run / row.pitch));
+    if (distance(point(from), point(to)) < row.pitch - 1) return [];
+    const chord = (start: number, end: number) => {
+      let near = start, far = end;
+      const a = point(start);
+      for (let i = 0; i < 16; i++) {
+        const mid = (near + far) / 2;
+        if (distance(a, point(mid)) < row.pitch) near = mid;
+        else far = mid;
+      }
+      return far;
+    };
+    const first = chord(from, to), last = chord(to, from);
+    return Array.from({ length: count }, (_, i) => {
+      const t = i / (count - 1);
+      const a = from + (last - from) * t;
+      const b = i === 0 ? first : i === count - 1 ? to : chord(a, to);
+      const [start, end] = [point(a), point(b)];
+      const frame = { ...directionOf(start, end), at: vec(0, 0, 0) };
+      const at = sub(scale(add(start, end), 0.5), placeIn(frame, y, z));
+      return tileAt(like((a + b) / 2), edge, { ...frame, at }, 0);
+    });
+  }
   if (long < pitch + 1) {
     const at = from < 1 ? pitch / 2 : to > way.length - 1 ? way.length - pitch / 2 : (from + to) / 2;
     return [tileAt(like((from + to) / 2), edge, way.at(at), 0)];
   }
   // A floor far under the tracks goes a shorter way over a hilltop than they do, and a longer one through a dip.
-  const own = way.beside(from, to, 0, tiles[0]!.max.z);
+  // Each road row has its own arc length. Using the centerline count on
+  // the inner lane stacks slabs and makes painted markings bunch up.
+  const own = way.beside(from, to, road ? middle(tiles[0]!).y : 0, tiles[0]!.max.z);
   const few = Math.max(2, Math.ceil(own / pitch - 0.02));
   const first = ((pitch / 2) * long) / own;
   const spot = (i: number, count: number) => from + first + ((long - 2 * first) * i) / (count - 1);
   const isFloor = familyOf(tiles[0]!.typePath) !== 'wall';
+  // A tilted fence can protrude a metre behind the start of a bend. Its
+  // outside face also sets the box that the game snaps, just like the deck.
+  const squareEnds = isFloor || road;
   const tileOn = (at: number, along: number, side: -1 | 0 | 1, by = 0): Tile => {
     const { min, max, at: spot, ...rest } = like(at);
     const source = { ...rest, min: { ...min, y: min.y + by }, max: { ...max, y: max.y + by }, at: { ...spot, y: spot.y + by } };
@@ -359,13 +400,13 @@ function layRow(row: Row, { way, offset }: Edge, edge: number, period: number, [
   };
   const lay = (count: number): Tile[] => Array.from({ length: count }, (_, i) => {
     const at = spot(i, count);
-    if (isFloor && i === 0) return tileOn(at, from, 1);
-    if (isFloor && i === count - 1) return tileOn(at, to, -1);
+    if (squareEnds && i === 0) return tileOn(at, from, 1);
+    if (squareEnds && i === count - 1) return tileOn(at, to, -1);
     return tileOn(at, at, 0, aside);
   });
   for (let count = few; ; count++) {
     const all = isFloor ? withoutSteps(lay(count), way, (at) => spot(at, count)) : lay(count);
-    if (count >= few * 4 || all.every((tile, i) => i === 0 || gapBetween(all[i - 1]!.box, tile.box) <= GAP)) return all;
+    if (count >= few * 4 || all.every((tile, i) => i === 0 || gapBetween(all[i - 1]!.box, tile.box) <= (road ? 0.5 : GAP))) return all;
   }
 }
 
@@ -594,7 +635,9 @@ export function boxAlong([from, to]: Span, upFrom: number = UP_FROM[1]): Span {
 }
 
 /** How far the parts at the start of a piece reach out behind it by the box around it, because they lean with the slope there. */
-export function leanAt({ min, max }: Straight, climb: number): number {
+export function leanAt({ min, max, roadWidth }: Straight, climb: number): number {
+  // Light poles and piers are upright, not part of the road's inclined face.
+  if (roadWidth) return 0;
   return inMeters(Math.max(0, climb < 0 ? -min.z : max.z) * Math.sin(Math.abs(climb)));
 }
 
@@ -616,7 +659,10 @@ function anchorsAt(straight: Straight, edges: readonly Edge[], isJunction: boole
     const aside = inwards < 0 ? -ANCHOR.long / 2 - leanAt(straight, climb) : ANCHOR.long / 2;
     const lean = -low / Math.cos(climb) + low + ANCHOR.long * Math.abs(Math.tan(climb));
     const under = low - Math.ceil(lean / limits.GRID - 1e-3) * limits.GRID;
-    return placed(add(at, vec(Math.cos(way) * aside, Math.sin(way) * aside, under + ANCHOR.high / 2)), heading(way));
+    // Every road pad points out of the piece, including the far side of a
+    // merge and the perpendicular approaches of a crossing.
+    const facing = straight.roadWidth && inwards > 0 ? way + Math.PI : way;
+    return placed(add(at, vec(Math.cos(way) * aside, Math.sin(way) * aside, under + ANCHOR.high / 2)), heading(facing));
   });
 }
 
@@ -653,12 +699,12 @@ function onFloor(sign: Tile, floors: readonly Tile[]): Tile {
 }
 
 export function layAlong(straight: Straight, given: readonly Edge[], isJunction = false): Laid {
-  const { length: period, rows, rods, loose } = straight;
-  const signals = loose.filter(isSignal);
-  const clusters = clustersIn(straight);
+  const { length: period } = straight;
+  const signals = straight.loose.filter(isSignal);
+  const mainClusters = clustersIn(straight);
   const hasAnchors = anchorOf(straight) !== undefined;
-  const isAlone = given.length === 1 && !isJunction && given[0]!.offset === 0 && signals.length === 0 && clusters.length > 0;
-  const edges = isAlone ? [{ ...given[0]!, offset: offsetFor(clusters, given[0]!.way.length, period) }]
+  const isAlone = given.length === 1 && !isJunction && given[0]!.offset === 0 && signals.length === 0 && mainClusters.length > 0;
+  const edges = isAlone ? [{ ...given[0]!, offset: offsetFor(mainClusters, given[0]!.way.length, period) }]
     : given.map((edge) => ({ ...edge, offset: edge.offset < 0 ? edge.offset + Math.ceil(-edge.offset / period) * period : edge.offset }));
   const laid: Laid = { tiles: [], rods: [], lines: [], groups: [], anchors: [], signals: [], lostSignals: 0, endSignals: 0 };
   const tiles: Tile[] = [];
@@ -673,19 +719,22 @@ export function layAlong(straight: Straight, given: readonly Edge[], isJunction 
   };
 
   edges.forEach((edge, e) => {
+    const profile = edge.road ?? straight;
+    const { rows, rods, loose } = profile;
+    const clusters = edge.road ? clustersIn(profile) : mainClusters;
     const { way, isMiddle, single } = edge;
     const tracks = tracksOn(straight, edge);
     // Keep the side carrying this rail, including shared center supports.
     const omitted = (part: Fixed) => isLeftOut(part, edge.outside) ||
       (single !== undefined && middle(part).y * Math.sign(single) < -NEAR);
     const lanes = others(e).map((other) => ({
-      frames: framesOf(other), route: other.single === undefined ? straight : { ...straight, tracks: tracksOn(straight, other) },
+      frames: framesOf(other), route: other.road ?? (other.single === undefined ? straight : { ...straight, tracks: tracksOn(straight, other) }),
       wide: edge.outside === undefined && other.single === undefined,
     }));
     const [isFirst, isLast] = [joints[e]!.before.length === 0, joints[e]!.next.length === 0];
     /** Beyond its own tracks, on the outside, where no other way goes. Next to a switch it is as near to those as to its own. */
     const isBeyond = (source: Fixed) => Boolean(edge.outside) && tracks.length > 0 && tracks.every(({ right }) => middle(source).y * edge.outside! > right * edge.outside!);
-    const isInTheWay = (source: Fixed, box: OrientedBox) => source.max.z > LOW && !isBeyond(source) &&
+    const isInTheWay = (source: Fixed, box: OrientedBox) => (source.max.z > LOW || (profile.roadWidth !== undefined && isSign(source))) && !isBeyond(source) &&
       lanes.some(({ frames, route, wide }) => isOn(frames, route, box, wide));
     /** The stretches of a beam that no other track crosses. */
     const freeOn = (rod: Rod, [from, to]: Span): Span[] => {
@@ -746,8 +795,8 @@ export function layAlong(straight: Straight, given: readonly Edge[], isJunction 
     const laidRows = rows.filter(({ tiles: [tile] }) => !omitted(tile!)).flatMap((row) => spansOn(edge, period, row).flatMap((span) => {
       const [first] = row.tiles as [Fixed];
       if (familyOf(first.typePath) !== 'pillar') {
-        const own = hasAnchors ? inHalves(row, rows, way, span) : row;
-        return [layRow(own, edge, e, period, span, towardsNext(own, rows, way, span))];
+        const own = hasAnchors ? inHalves(row, rows, way, span, !!profile.roadWidth) : row;
+        return [layRow(own, edge, e, period, span, towardsNext(own, rows, way, span, !!profile.roadWidth), !!profile.roadWidth)];
       }
       if (row.tiles.length > 1) return [laySleepers(row, edge, e, period, span)];
       // One by itself, such as a block of a rib. Cut off by the end of the piece, it is left out.

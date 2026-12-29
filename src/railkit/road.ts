@@ -18,7 +18,7 @@ export function roadDeck(blueprint: Blueprint, parts: PlacedPart[], oneWay: bool
     const { rotation, translation } = transform;
     if (rotate(rotation, vec(0, 0, 1)).z < 0.99999) return [];
     const forward = rotate(rotation, vec(1, 0, 0));
-    return [{ at: translation, top: translation.z + box.max.z, angle: Math.atan2(forward.y, forward.x) }];
+    return [{ at: translation, top: translation.z + box.max.z, depth: box.max.z - box.min.z, angle: Math.atan2(forward.y, forward.x) }];
   });
   if (tiles.length < 2 || parts.some(p => p.spline || ['signal', 'platform', 'bufferStop'].includes(familyOf(p.typePath) ?? '')))
     throw new Error('There is no railway or straight road here. Build a level road at least two full foundations long.');
@@ -46,23 +46,40 @@ export function roadDeck(blueprint: Blueprint, parts: PlacedPart[], oneWay: bool
     throw new Error('There is no railway or continuous road here. Use a level rectangle of 8 m foundations, at least two long, without gaps.');
 
   const middle = left + width / 2;
+  // Use the same datum for both widths even with mixed materials. Strip
+  // only the two centered snap pads of a previously generated straight.
+  const pad = -Math.ceil((Math.max(...deck.map(t => t.depth)) - 2) / limits.GRID) * limits.GRID - limits.GRID;
+  const ends = [first + 200, first + length - 200].map(x => parts.find(p => {
+    if (!p.typePath.includes('Build_QuarterPipeMiddle_')) return false;
+    const at = rotate(back, p.transform.translation);
+    return near(at.x, x) && near(at.y, middle) && near(at.z, top + pad + 50);
+  }));
+  if (ends[0] && ends[1]) {
+    const ids = new Set([ends[0].id, ends[1].id]);
+    blueprint = removeParts(blueprint, ids);
+    parts = parts.filter(p => !ids.has(p.id));
+  }
   const laneWidth = oneWay ? Math.max(1, Math.floor(across / 2)) * TILE : width;
   const cut = width - laneWidth;
   if (cut > 2) {
     // Keep the right-hand lanes and bring the far curb, lights and railings
     // across to the new left edge. A median doesn't belong on a one-way road.
-    const drop = new Set<string>(), curb = new Set<string>();
+    const drop = new Set<string>(), curb = new Set<string>(), supports = new Set<string>();
     for (const part of parts) {
       if (part.wire) continue;
       const y = rotate(back, part.transform.translation).y - left;
-      if (y < TILE / 4 && familyOf(part.typePath) !== 'foundation') curb.add(part.id);
+      const family = familyOf(part.typePath);
+      if (near(y, width / 2) && (family === 'pillar' || family === 'beam') && part.transform.translation.z < top)
+        supports.add(part.id);
+      else if (y < TILE / 4 && family !== 'foundation') curb.add(part.id);
       else if (y <= cut + 2) drop.add(part.id);
     }
     const shift = (by: number) => translationOnly(rotate(yawQuat(heading * 180 / Math.PI), vec(0, by, 0)));
     let kept = removeParts(blueprint, drop);
     if (curb.size) kept = moveParts(kept, curb, shift(cut)).blueprint;
+    if (supports.size) kept = moveParts(kept, supports, shift(cut / 2)).blueprint;
     const ids = new Set(kept.objects.filter(isPart).map(p => p.instanceName));
     blueprint = moveParts(kept, ids, shift(-cut / 2)).blueprint;
   }
-  return { blueprint, heading, first, middle, length, top, width: laneWidth };
+  return { blueprint, heading, first, middle, length, top, width: laneWidth, pad };
 }
