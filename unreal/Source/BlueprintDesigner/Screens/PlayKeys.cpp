@@ -151,7 +151,7 @@ TConstArrayView<FKeyAction> FPlayKeys::Actions()
 		{EKeys::Delete, Selecting, TEXT("Remove the selected parts")},
 
 		{EKeys::O, Program, TEXT("Blueprints")},
-		{EKeys::K, Program, TEXT("Railroad kit from the open blueprint")},
+		{EKeys::K, Program, TEXT("Rail or road kit from the open blueprint")},
 		{Shortcuts::Save, Program, TEXT("Save")},
 		{Shortcuts::Undo, Program, TEXT("Undo. With Shift: redo")},
 		{Shortcuts::Redo, Program, TEXT("Redo")},

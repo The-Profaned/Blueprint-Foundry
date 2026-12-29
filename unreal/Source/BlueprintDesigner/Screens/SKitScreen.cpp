@@ -143,18 +143,19 @@ TSharedRef<SWidget> SKitScreen::Panel()
 		+ SVerticalBox::Slot().AutoHeight()
 		[
 			SNew(SHorizontalBox)
-			+ SHorizontalBox::Slot().FillWidth(1) [ Ui::Label(INVTEXT("Railroad kit"), Ui::Title, Ui::Text, true) ]
+			+ SHorizontalBox::Slot().FillWidth(1) [ Ui::Label(TAttribute<FText>::CreateLambda([this]
+				{ return IsRoad() ? INVTEXT("Road kit") : INVTEXT("Railroad kit"); }), Ui::Title, Ui::Text, true) ]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 			[
 				SNew(SHorizontalBox).Visibility_Lambda([this]
 				{
-					return !IsMaking() && (Kit.Straight.Tracks == 2 || Made.bSingle) ? EVisibility::Visible : EVisibility::Collapsed;
+					return !IsMaking() && (IsRoad() || Kit.Straight.Tracks == 2 || Made.bSingle) ? EVisibility::Visible : EVisibility::Collapsed;
 				})
 				+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 8, 0)
-				[ Pieces::Choice(INVTEXT("Dual track"), "Kit.Dual", [this] { return !Wanted.bSingle; },
+				[ Pieces::Choice(TAttribute<FText>::CreateLambda([this] { return IsRoad() ? INVTEXT("Two-way") : INVTEXT("Dual track"); }), "Kit.Dual", [this] { return !Wanted.bSingle; },
 					[this] { if (Wanted.bSingle) Wish([](FWishes& To) { To.bSingle = false; }); }) ]
 				+ SHorizontalBox::Slot().AutoWidth()
-				[ Pieces::Choice(INVTEXT("Single track"), "Kit.Single", [this] { return Wanted.bSingle; },
+				[ Pieces::Choice(TAttribute<FText>::CreateLambda([this] { return IsRoad() ? INVTEXT("One-way") : INVTEXT("Single track"); }), "Kit.Single", [this] { return Wanted.bSingle; },
 					[this] { if (!Wanted.bSingle) Wish([](FWishes& To) { To.bSingle = true; }); }) ]
 			]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
@@ -169,7 +170,9 @@ TSharedRef<SWidget> SKitScreen::Panel()
 			[
 				Note(TAttribute<FText>::CreateLambda([this]
 				{
-					if (Kit.Pieces.IsEmpty()) return INVTEXT("Every piece is made from the open blueprint, which has to be a straight piece of railroad. It stays as it is.");
+					if (Kit.Pieces.IsEmpty()) return INVTEXT("Open a straight railway or a rectangular road made of level foundations. The original stays as it is.");
+					if (IsRoad()) return FText::FromString(FString::Printf(TEXT("%s road, %s m long and %s m wide. The original stays as it is."),
+						Made.bSingle ? TEXT("One-way") : TEXT("Two-way"), *FString::SanitizeFloat(Kit.Straight.Length / 100, 0), *FString::SanitizeFloat(Kit.Straight.Width / 100, 0)));
 					if (Made.bSingle) return INVTEXT("1 track from the right side of the open straight. The original stays as it is.");
 					return FText::FromString(FString::Printf(TEXT("Every piece is made from \"%s\": %s m long, %s m wide, with %s. It stays as it is."), *Screens->About.Name, *FString::SanitizeFloat(FMath::RoundToDouble(Kit.Straight.Length) / 100, 0),
 						*FString::SanitizeFloat(FMath::RoundToDouble(Kit.Straight.Width) / 100, 0), *Count(Kit.Straight.Tracks, TEXT("track"), TEXT("tracks")).ToString()));
@@ -211,7 +214,7 @@ TSharedRef<SWidget> SKitScreen::Wishes()
 				]
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8, 0, 16, 0) [ Ui::Label(INVTEXT("degrees"), Ui::Body, Ui::Muted) ]
 				+ SHorizontalBox::Slot().AutoWidth()
-				[ Pieces::Choice(INVTEXT("As steep as trains can climb"), "Kit.Steepest", [this] { return !Wanted.Slope.IsSet(); }, [this] { Wish([](FWishes& Its) { Its.Slope.Reset(); }); }) ])
+				[ Pieces::Choice(INVTEXT("Default slope (14°)"), "Kit.Steepest", [this] { return !Wanted.Slope.IsSet(); }, [this] { Wish([](FWishes& Its) { Its.Slope.Reset(); }); }) ])
 		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
 		[
@@ -376,7 +379,7 @@ void SKitScreen::Tick(const FGeometry& Geometry, double Now, float DeltaSeconds)
 		{
 			if (Wanted.Slope) Request.SetNumberField(TEXT("slope"), *Wanted.Slope);
 			if (Wanted.Mark) Request.SetNumberField(TEXT("mark"), *Wanted.Mark);
-			if (Wanted.bSingle) Request.SetBoolField(TEXT("singleTrack"), true);
+			if (Wanted.bSingle) Request.SetBoolField(IsRoad() ? TEXT("oneWay") : TEXT("singleTrack"), true);
 			if (Wanted.Turns.IsEmpty()) return;
 			TArray<TSharedPtr<FJsonValue>> Turns;
 			for (const double Each : Wanted.Turns) Turns.Add(MakeShared<FJsonValueNumber>(Each));
@@ -437,6 +440,7 @@ void SKitScreen::Hear(const FJsonObject& Reply)
 			Swap(Chosen, OtherChosen);
 			FString Next = FileName();
 			if (OtherName.IsSet()) Next = OtherName.GetValue();
+			else if (IsRoad()) Next += TEXT(" One-way");
 			else if (Next.RemoveFromEnd(TEXT("-DBL"))) Next += TEXT("-SGL");
 			else Next += TEXT(" Single");
 			OtherName = Name;

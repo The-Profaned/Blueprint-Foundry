@@ -511,6 +511,7 @@ function isLeftOut({ min, max, typePath }: Fixed, outside: Edge['outside']): boo
 
 /** Where it stays open between the tracks, they lie on beams across, from the deck on the outside to the next one or the end of the track. */
 function crossbeams({ rods, tracks }: Straight, edges: readonly Edge[], tiles: readonly Tile[]): Laid['rods'] {
+  if (!tracks.length) return [];
   const [like] = rods.filter(({ max }) => max.z > -BELOW).sort((a, b) => Math.abs(b.right) - Math.abs(a.right));
   if (!like) return [];
   const decks = tiles.filter(({ source }) => familyOf(source.typePath) === 'foundation' && source.max.z > -BELOW);
@@ -534,7 +535,7 @@ function crossbeams({ rods, tracks }: Straight, edges: readonly Edge[], tiles: r
 }
 
 /** Whether a place is where the trains of an edge go, or with `isWide` between its two sides. */
-function isOn(frames: readonly Frame[], { min, max, tracks }: Straight, box: OrientedBox, isWide: boolean): boolean {
+function isOn(frames: readonly Frame[], { min, max, tracks, roadWidth }: Straight, box: OrientedBox, isWide: boolean): boolean {
   const points = [[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]].map(([x, y]) => corner(box, x!, y!, 0));
   return points.some((point, i) => {
     const near = frames.reduce((best, frame) => (distance(frame.at, point) < distance(best.at, point) ? frame : best));
@@ -542,6 +543,7 @@ function isOn(frames: readonly Frame[], { min, max, tracks }: Straight, box: Ori
     const { ahead, right } = axesOf(near);
     if (Math.abs(dot(gap, ahead)) > 60) return false;
     const aside = dot(gap, right);
+    if (roadWidth) return Math.abs(aside) < roadWidth / 2 - LOW;
     return (isWide && i === 0 && aside > min.y + LOW && aside < max.y - LOW) || tracks.some((track) => Math.abs(aside - track.right) < HALF_TRACK);
   });
 }
@@ -682,7 +684,7 @@ export function layAlong(straight: Straight, given: readonly Edge[], isJunction 
     }));
     const [isFirst, isLast] = [joints[e]!.before.length === 0, joints[e]!.next.length === 0];
     /** Beyond its own tracks, on the outside, where no other way goes. Next to a switch it is as near to those as to its own. */
-    const isBeyond = (source: Fixed) => Boolean(edge.outside) && tracks.every(({ right }) => middle(source).y * edge.outside! > right * edge.outside!);
+    const isBeyond = (source: Fixed) => Boolean(edge.outside) && tracks.length > 0 && tracks.every(({ right }) => middle(source).y * edge.outside! > right * edge.outside!);
     const isInTheWay = (source: Fixed, box: OrientedBox) => source.max.z > LOW && !isBeyond(source) &&
       lanes.some(({ frames, route, wide }) => isOn(frames, route, box, wide));
     /** The stretches of a beam that no other track crosses. */

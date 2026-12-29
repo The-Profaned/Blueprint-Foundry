@@ -1,5 +1,6 @@
 import type { Blueprint, Quat, SaveEntity, Vec3 } from '../blueprint/types';
 import { PLATFORM_TRACK } from '../blueprint/parts';
+import { roadDeck } from './road';
 import { catalog } from '../catalog';
 import { translationOnly } from '../editor/math';
 import { isPart, moveParts, removeParts } from '../editor/operations';
@@ -58,6 +59,8 @@ export interface Rod extends Fixed {
 
 export interface Straight {
   blueprint: Blueprint;
+  /** Width of a road deck in cm. Railway designs use tracks instead. */
+  roadWidth?: number;
   length: number;
   /** From the start of the straight to blueprint space. */
   origin: Vec3;
@@ -141,12 +144,17 @@ function findRows(tiles: Fixed[]): Row[] {
 }
 
 /** Reads the straight, or throws an error that tells the player what stops it. */
-export function readStraight(blueprint: Blueprint): Straight {
-  const parts = toPlacedParts(blueprint);
+export function readStraight(blueprint: Blueprint, oneWay = false): Straight {
+  let parts = toPlacedParts(blueprint);
   if (parts.some(({ typePath }) => typePath === PLATFORM_TRACK)) throw new Error("A train station can't bend, so take it out of the straight first.");
   if (parts.some(({ typePath }) => isSwitchControl(typePath))) throw new Error('The straight has a switch in it. Take the branch away first: the kit makes its own.');
   const rails = parts.filter(({ typePath }) => isTrack(typePath));
-  if (rails.length === 0) throw new Error('There is no railway in this blueprint. Build one straight first, with its foundations and all.');
+  if (oneWay && rails.length) throw new Error('One-way roads need a straight road without railway tracks.');
+  const road = rails.length ? undefined : roadDeck(blueprint, parts, oneWay);
+  if (road && road.blueprint !== blueprint) {
+    blueprint = road.blueprint;
+    parts = toPlacedParts(blueprint);
+  }
 
   const endsOf = ({ transform, spline = [] }: PlacedPart): [Vec3, Vec3] =>
     [spline[0]!, spline.at(-1)!].map(({ location }) => add(transform.translation, rotate(transform.rotation, location))) as [Vec3, Vec3];
@@ -162,14 +170,17 @@ export function readStraight(blueprint: Blueprint): Straight {
   };
   const bent = rails.find((rail) => !isStraight(rail));
   if (bent) throw new Error('The railway in this blueprint already bends. Start from a straight one.');
-  const [a, b] = endsOf(rails[0]!);
-  if (Math.abs(b.z - a.z) > NEAR) throw new Error('The railway in this blueprint climbs. Start from a level one.');
-  // It runs the way that is nearest to +X or +Y, whichever way the first track was drawn.
-  const drawn = Math.atan2(b.y - a.y, b.x - a.x);
-  const heading = Math.cos(drawn) + Math.sin(drawn) > 1e-6 ? drawn : drawn + Math.PI;
+  const railHeading = () => {
+    const [a, b] = endsOf(rails[0]!);
+    if (Math.abs(b.z - a.z) > NEAR) throw new Error('The railway in this blueprint climbs. Start from a level one.');
+    const drawn = Math.atan2(b.y - a.y, b.x - a.x);
+    return Math.cos(drawn) + Math.sin(drawn) > 1e-6 ? drawn : drawn + Math.PI;
+  };
+  const heading = road?.heading ?? railHeading();
   const back = yawQuat((-heading * 180) / Math.PI);
   const turned = rails.flatMap(endsOf).map((end) => rotate(back, end));
-  const [first, rail] = [Math.min(...turned.map(({ x }) => x)), Math.min(...turned.map(({ z }) => z))];
+  const first = road?.first ?? Math.min(...turned.map(({ x }) => x));
+  const rail = road?.top ?? Math.min(...turned.map(({ z }) => z));
 
   const lay = (middle: number) => {
     const corner = vec(first, middle, rail);
@@ -201,10 +212,10 @@ export function readStraight(blueprint: Blueprint): Straight {
     return { lanes: joinLanes(lanes), tiles, rods, loose };
   };
   const sides = lay(0).lanes.filter(({ kind }) => kind === 'rail').map(({ right }) => right);
-  const middle = (Math.min(...sides) + Math.max(...sides)) / 2;
+  const middle = road?.middle ?? (Math.min(...sides) + Math.max(...sides)) / 2;
   const { lanes, tiles, rods, loose } = lay(middle);
   const tracks = lanes.filter(({ kind }) => kind === 'rail');
-  const length = Math.max(...tracks.map(({ to }) => to));
+  const length = road?.length ?? Math.max(...tracks.map(({ to }) => to));
   if (tracks.some(({ from, to }) => !isNear(from, 0) || !isNear(to, length)))
     throw new Error('Every track has to go from one end of the straight to the other, so that the next piece can join it.');
 
@@ -216,7 +227,7 @@ export function readStraight(blueprint: Blueprint): Straight {
     choose(...boxes.map((box) => box[side].y), ...tracks.map(({ right }) => right + extra)),
     choose(...boxes.map((box) => box[side].z), ...tracks.map(({ up }) => up)));
   return {
-    blueprint, length, heading,
+    blueprint, length, heading, ...(road && { roadWidth: road.width }),
     origin: rotate(yawQuat((heading * 180) / Math.PI), vec(first, middle, rail)),
     tracks, lines: lanes.filter(({ kind }) => kind !== 'rail'), rows: findRows(tiles), rods, loose: loose.filter(canKeep),
     min: edge(Math.min, 'min', -HALF_TRACK), max: edge(Math.max, 'max', HALF_TRACK),

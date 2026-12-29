@@ -24,6 +24,7 @@
 - **Changes a whole design at once.** Swap belts, pipes and poles for another Mk., change every recipe of a kind of machine, mirror a design, or repeat it in a row with its belts, pipes and power lines joined.
 - **Tests how blueprints link up.** Check whether a second blueprint would connect to the open one, or place finished ones side by side in an open area and see which ends join.
 - **Makes a railroad kit from one straight.** Draw one straight piece of railway in your own style and get turns, hills, turns on hills, splits, mergers, T junctions and four-way crossings to match. From a dual straight you can also make right-hand exits, merges and a matching single-track kit. [How the kit works](docs/railroad-kit.md).
+- **Builds one-way and two-way road kits.** Open a straight road made of foundations in the Unreal designer and press K. [How to make a road kit](docs/road-kit.md).
 
 There are two versions, which share the same code for files, rules and editing. The programs themselves still go by the name Blueprint Designer.
 
@@ -82,7 +83,7 @@ The keys are the game's own where it has one, and can be changed under Settings.
 | X | Customizer |
 | H, then arrows, Page Up, Page Down | Lock the hologram and nudge it |
 | V, then Tab | Select parts, and use the panel for whole designs and the link check |
-| K | Railroad kit from the open blueprint |
+| K | Rail or road kit from the open blueprint |
 | Ctrl+S | Save |
 | T | Show or hide the help |
 

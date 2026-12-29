@@ -60,6 +60,7 @@ private:
 	FString NameProblem() const;
 	bool CanSave() const;
 	bool IsMaking() const { return bAskKit || Asked == EAsk::Kit; }
+	bool IsRoad() const { return !Kit.Pieces.IsEmpty() && Kit.Straight.Tracks == 0; }
 
 	TUniquePtr<FKitView> View;
 	FScreenKit Kit;

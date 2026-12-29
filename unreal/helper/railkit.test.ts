@@ -8,6 +8,7 @@ import { checkFiles } from '../../src/filecheck/check';
 import { KitMaker, describe } from '../../src/railkit/kit';
 import type { Blueprint, Vec3 } from '../../src/blueprint/types';
 import { freeConnectors } from '../../src/editor/connectors';
+import { removeParts } from '../../src/editor/operations';
 import { ZERO, add, inverse, rotate, subtract, toWorld, yawOf } from '../../src/editor/math';
 import { endsTo, madeStraight, templates } from '../../src/railkit/straights';
 import { toPlacedParts } from '../../src/rules';
@@ -87,6 +88,30 @@ it('previews and writes the matching single kit and switches back to the untouch
   const dual = await ask('kit', { do: 'kit', turns: [5] });
   expect(dual.straight.tracks).toBe(2);
   expect(dual.pieces.find(p => p.id === 'single-merge-right-45')?.parts).toBeGreaterThan(0);
+  expect((await ask('changed', { do: 'undo' })).isChanged).toBe(false);
+});
+
+it('previews and saves a one-way road and restores the full deck on switching back', async () => {
+  const base = madeStraight({ tracks: 2, mark: 2, isPlain: true });
+  const ids = new Set(toPlacedParts(base).filter(p => isTrack(p.typePath)).map(p => p.id));
+  const files = blueprintIO.write(removeParts(base, ids));
+  const path = join(world, 'Highway.sbp');
+  await writeFile(path, files.sbp);
+  await writeFile(path + 'cfg', files.sbpcfg);
+  await ask('opened', { do: 'open', path });
+  const full = await ask('kit', { do: 'kit', turns: [5] });
+  expect(full.straight).toEqual({ tracks: 0, length: 4000, width: 1600 });
+  const narrow = await ask('kit', { do: 'kit', turns: [5], oneWay: true });
+  expect(narrow.straight.width).toBe(800);
+  expect((await ask('kitPiece', { do: 'kitPiece', id: 'straight-long' })).added).toHaveLength(5);
+  const out = await ask('kitSaved', { do: 'saveKit', folder: world, name: 'One-way', ids: ['straight-long', 'hill-up', 'split-left'] });
+  expect(out.paths).toHaveLength(3);
+  for (const saved of out.paths) {
+    expect(await check(saved)).toEqual([]);
+    expect(toPlacedParts(await session.read(saved)).some(p => isTrack(p.typePath))).toBe(false);
+  }
+  await ask('kit', { do: 'kit', turns: [5] });
+  expect((await ask('kitPiece', { do: 'kitPiece', id: 'straight-long' })).added).toHaveLength(10);
   expect((await ask('changed', { do: 'undo' })).isChanged).toBe(false);
 });
 
