@@ -13,6 +13,8 @@ import { axesOf, placeIn, turnOf, type Frame, type Way } from './way';
 /** A line that the piece follows. All but the first go on from the end of another one. */
 export interface Edge {
   way: Way;
+  /** A single-track arm keeps just the lane at this lateral offset from the way. */
+  single?: number;
   /** How far along the straight's own pattern it starts. */
   offset: number;
   /** The edge that it goes on from, by its place in the list. */
@@ -24,6 +26,8 @@ export interface Edge {
   /** Where ways part, the side of this one that is the outside of the whole, to the right (1) or left (-1). 0 is neither, with other tracks on both. */
   outside?: Side | 0;
 }
+export const tracksOn = ({ tracks }: Straight, { single }: Edge): Lane[] =>
+  single === undefined ? tracks : tracks.filter((lane) => lane.right === single);
 type Side = -1 | 1;
 
 /** The edges that go on from both ends of one, by their places in the list. */
@@ -600,9 +604,11 @@ export function leanAt({ min, max }: Straight, climb: number): number {
 function anchorsAt(straight: Straight, edges: readonly Edge[], isJunction: boolean): Transform[] {
   const low = anchorOf(straight);
   if (low === undefined) return [];
-  const ends = edges.flatMap(({ way, after, isMiddle, isOut }, e) => [
+  const ends = edges.flatMap(({ way, after, isMiddle, isOut, single }, e) => [
     ...(after === undefined && !isMiddle && !isOut ? [{ frame: way.at(0), inwards: 1 }] : []),
-    ...(isOut || (!isJunction && !edges.some((other) => other.after === e)) ? [{ frame: way.end, inwards: -1 }] : []),
+    ...(isOut || (!isJunction && !edges.some((other) => other.after === e)) ? [{
+      frame: single === undefined ? way.end : { ...way.end, at: placeIn(way.end, single, 0) }, inwards: -1,
+    }] : []),
   ]);
   return ends.map(({ frame: { at, heading: way, climb }, inwards }) => {
     const aside = inwards < 0 ? -ANCHOR.long / 2 - leanAt(straight, climb) : ANCHOR.long / 2;
@@ -645,7 +651,7 @@ function onFloor(sign: Tile, floors: readonly Tile[]): Tile {
 }
 
 export function layAlong(straight: Straight, given: readonly Edge[], isJunction = false): Laid {
-  const { length: period, tracks, lines, rows, rods, loose } = straight;
+  const { length: period, rows, rods, loose } = straight;
   const signals = loose.filter(isSignal);
   const clusters = clustersIn(straight);
   const hasAnchors = anchorOf(straight) !== undefined;
@@ -665,12 +671,20 @@ export function layAlong(straight: Straight, given: readonly Edge[], isJunction 
   };
 
   edges.forEach((edge, e) => {
-    const { way, isMiddle } = edge;
-    const lanes = others(e).map(framesOf);
+    const { way, isMiddle, single } = edge;
+    const tracks = tracksOn(straight, edge);
+    // Keep the side carrying this rail, including shared center supports.
+    const omitted = (part: Fixed) => isLeftOut(part, edge.outside) ||
+      (single !== undefined && middle(part).y * Math.sign(single) < -NEAR);
+    const lanes = others(e).map((other) => ({
+      frames: framesOf(other), route: other.single === undefined ? straight : { ...straight, tracks: tracksOn(straight, other) },
+      wide: edge.outside === undefined && other.single === undefined,
+    }));
     const [isFirst, isLast] = [joints[e]!.before.length === 0, joints[e]!.next.length === 0];
     /** Beyond its own tracks, on the outside, where no other way goes. Next to a switch it is as near to those as to its own. */
     const isBeyond = (source: Fixed) => Boolean(edge.outside) && tracks.every(({ right }) => middle(source).y * edge.outside! > right * edge.outside!);
-    const isInTheWay = (source: Fixed, box: OrientedBox) => source.max.z > LOW && !isBeyond(source) && lanes.some((frames) => isOn(frames, straight, box, edge.outside === undefined));
+    const isInTheWay = (source: Fixed, box: OrientedBox) => source.max.z > LOW && !isBeyond(source) &&
+      lanes.some(({ frames, route, wide }) => isOn(frames, route, box, wide));
     /** The stretches of a beam that no other track crosses. */
     const freeOn = (rod: Rod, [from, to]: Span): Span[] => {
       if (rod.max.z <= LOW || lanes.length === 0) return [[from, to]];
@@ -720,14 +734,14 @@ export function layAlong(straight: Straight, given: readonly Edge[], isJunction 
       const cuts = cutsOf(lane, way, [0, way.length], places, moved[track]);
       cuts.slice(1).forEach((to, i) => laid.lines.push({ lane, track, edge: e, route: directed(lane, routeAlong(way, cuts[i]!, to, lane.right, lane.up)) }));
     });
-    for (const lane of lines)
+    for (const lane of single === undefined ? straight.lines : [])
       for (const span of spansOn(edge, period, lane)) {
         const cuts = cutsOf(lane, way, span, []);
         cuts.slice(1).forEach((to, i) => laid.lines.push({ lane, edge: e, route: directed(lane, routeAlong(way, cuts[i]!, to, lane.right, lane.up)) }));
       }
 
     const { outside } = edge;
-    const laidRows = rows.filter(({ tiles: [tile] }) => !isLeftOut(tile!, outside)).flatMap((row) => spansOn(edge, period, row).flatMap((span) => {
+    const laidRows = rows.filter(({ tiles: [tile] }) => !omitted(tile!)).flatMap((row) => spansOn(edge, period, row).flatMap((span) => {
       const [first] = row.tiles as [Fixed];
       if (familyOf(first.typePath) !== 'pillar') {
         const own = hasAnchors ? inHalves(row, rows, way, span) : row;
@@ -766,7 +780,7 @@ export function layAlong(straight: Straight, given: readonly Edge[], isJunction 
       laid.tiles.push({ like: tile.source.id, ...(as && { as }), at: spotOf(tile, depth * STEP) });
     }
     for (const rod of rods) {
-      if (isLeftOut(rod, outside)) continue;
+      if (omitted(rod)) continue;
       for (const span of spansOn(edge, period, { from: rod.min.x, to: rod.max.x }).flatMap((one) => freeOn(rod, one)))
         for (const { at, length } of layRod(rod, way, span)) laid.rods.push({ like: rod.id, at, length });
     }
@@ -782,7 +796,7 @@ export function layAlong(straight: Straight, given: readonly Edge[], isJunction 
       }
       const frame = frameOf(part, along);
       const box = boxOn(frame, part);
-      if (isLeftOut(part, outside) || isInTheWay(part, box) || !isWhole(part, along)) continue;
+      if (omitted(part) || isInTheWay(part, box) || !isWhole(part, along)) continue;
       if (track >= 0 && ((along < 1 && isFirst) || (along > way.length - 1 && isLast))) laid.endSignals++;
       const group = groups.get(round) ?? new Map<string, Transform>();
       groups.set(round, group.set(part.id, placeOf(part, frame, track >= 0, clusters.some(({ parts }) => parts.includes(part)))));

@@ -23,7 +23,7 @@
 - **Sets up what you build.** Recipes and paint, and in the Unreal version also clock speeds, signs, smart splitters, switches, lights and stations.
 - **Changes a whole design at once.** Swap belts, pipes and poles for another Mk., change every recipe of a kind of machine, mirror a design, or repeat it in a row with its belts, pipes and power lines joined.
 - **Tests how blueprints link up.** Check whether a second blueprint would connect to the open one, or place finished ones side by side in an open area and see which ends join.
-- **Makes a railroad kit from one straight.** Draw one straight piece of railway in your own style and get turns, hills, turns on hills, splits, mergers, T junctions and four-way crossings to match. [How the kit works](docs/railroad-kit.md).
+- **Makes a railroad kit from one straight.** Draw one straight piece of railway in your own style and get turns, hills, turns on hills, splits, mergers, T junctions and four-way crossings to match. From a dual straight you can also make right-hand exits, merges and a matching single-track kit. [How the kit works](docs/railroad-kit.md).
 
 There are two versions, which share the same code for files, rules and editing. The programs themselves still go by the name Blueprint Designer.
 

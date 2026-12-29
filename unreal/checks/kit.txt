@@ -34,7 +34,7 @@ read Kit.Straight=2 tracks
 read Kit.Notes=half a foundation under its ends
 # The first piece is on screen, and the other groups are folded. What is the same the other way round isn't ticked.
 read Kit.Caption=Straight long
-read Kit.Save=Save 81 blueprints
+read Kit.Save=Save 85 blueprints
 see Kit.Group.Junctions
 gone Kit.Piece.turn-left-1-short
 lacks Kit.Caption=Drawing
@@ -59,11 +59,11 @@ shot kit-5-turned
 key Right
 read Kit.Caption=Turn right 15 short
 key SpaceBar
-read Kit.Save=Save 80 blueprints
+read Kit.Save=Save 84 blueprints
 key SpaceBar
-read Kit.Save=Save 81 blueprints
+read Kit.Save=Save 85 blueprints
 click Kit.Tick.turn-left-15-short
-read Kit.Save=Save 80 blueprints
+read Kit.Save=Save 84 blueprints
 wheel Kit.List -10
 wait 0.5
 click Kit.Piece.turn-right-90
@@ -91,9 +91,9 @@ gone Kit.Piece.hill-up-left-15
 gone Kit.Piece.hill-up-start
 gone Kit.Group.Turns
 click Kit.All
-read Kit.Save=Save 77 blueprints
+read Kit.Save=Save 81 blueprints
 click Kit.All
-read Kit.Save=Save 80 blueprints
+read Kit.Save=Save 84 blueprints
 click Kit.Piece.hill-up-left-5
 read Kit.Caption=Hill up left 5
 key Down
@@ -109,6 +109,25 @@ read Kit.List=No piece is called that
 # After the search, what is on screen is in sight.
 key Escape
 see Kit.Piece.hill-up-start-left-5
+
+# The four single-track branches can be found together, previewed and saved.
+click Kit.Search
+type single
+see Kit.Piece.single-exit-right-45
+see Kit.Piece.single-exit-right-90
+see Kit.Piece.single-merge-right-45
+see Kit.Piece.single-merge-right-90
+click Kit.Piece.single-exit-right-45
+read Kit.Caption=Single exit right 45
+read Kit.Caption=3 m to the right
+wait 1
+shot kit-single-exit
+click Kit.Piece.single-merge-right-90
+read Kit.Caption=Single merge right 90
+read Kit.Caption=8 m to the right
+wait 1
+shot kit-single-merge
+key Escape
 
 # A crossing is one blueprint, larger than any designer, and all of it is in sight.
 click Kit.Search
@@ -149,7 +168,7 @@ parts 378
 
 # The smallest designer has no room for a split, so there is nothing to see of it, and nothing to tick. A crossing is as it was.
 click Kit.Mark.1
-read Kit.Save=Save 78 blueprints
+read Kit.Save=Save 80 blueprints
 parts 378
 click Kit.Search
 # The cursor may still be in it, and then a click selects nothing.
@@ -163,13 +182,13 @@ parts 46
 key SpaceBar
 click Kit.Tick.split-left
 click Kit.All
-read Kit.Save=Save 78 blueprints
+read Kit.Save=Save 80 blueprints
 wait 1
 shot kit-10-impossible
 tidy
 click Kit.Mark.3
 # The choices stay.
-read Kit.Save=Save 80 blueprints
+read Kit.Save=Save 84 blueprints
 parts 192
 key Escape
 
@@ -179,7 +198,7 @@ type 10
 key Enter
 read Kit.Slope=10
 read Kit.Notes=The hills climb 9.9
-read Kit.Save=Save 80 blueprints
+read Kit.Save=Save 84 blueprints
 read Kit.Caption=Split left
 # This is typed while the kit for the other designer is still being made.
 click Kit.Mark.2
@@ -197,7 +216,7 @@ click Kit.Turns
 type 7 2.5, 7
 key Enter
 read Kit.Turns=2.5, 7
-read Kit.Save=Save 31 blueprints
+read Kit.Save=Save 35 blueprints
 wait 1
 shot kit-11-wishes
 tidy
@@ -209,11 +228,11 @@ up LeftControl
 key Delete
 key Enter
 read Kit.Turns=1, 2, 3, 4, 5, 10, 15
-read Kit.Save=Save 80 blueprints
+read Kit.Save=Save 84 blueprints
 
 # Three of them, saved in the test's own folder.
 click Kit.All
-read Kit.Save=Save 128 blueprints
+read Kit.Save=Save 132 blueprints
 click Kit.All
 read Kit.Save=Save 0 blueprints
 click Kit.Save
@@ -292,7 +311,7 @@ click Open.Blueprint.Double rail
 gone Open.Kit
 key K
 read Kit.Name=Double rail
-read Kit.Save=Save 81 blueprints
+read Kit.Save=Save 85 blueprints
 click Kit.Name
 type My rails
 click Kit.Save
@@ -309,7 +328,7 @@ see Kit.Name
 click Kit.Save
 see Kit.Replace
 click Kit.Replace
-read Kit.Said=Saved 81 blueprints in "Test World"
+read Kit.Said=Saved 85 blueprints in "Test World"
 gone Kit.Replace
 # From there to where finished blueprints are tried out, which has no kit.
 click Kit.Area

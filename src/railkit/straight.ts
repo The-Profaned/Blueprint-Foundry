@@ -1,7 +1,8 @@
 import type { Blueprint, Quat, SaveEntity, Vec3 } from '../blueprint/types';
 import { PLATFORM_TRACK } from '../blueprint/parts';
 import { catalog } from '../catalog';
-import { isPart } from '../editor/operations';
+import { translationOnly } from '../editor/math';
+import { isPart, moveParts, removeParts } from '../editor/operations';
 import { limits, solidOf, toPlacedParts, type PlacedPart } from '../rules';
 import { familyOf, isBeam, isBelt, isHypertube, isPipe, isSwitchControl, isTrack } from '../rules/families';
 import { add, conjugate, distance, dot, multiply, rotate, scale, sub, vec, yawQuat } from '../rules/geometry';
@@ -221,6 +222,37 @@ export function readStraight(blueprint: Blueprint): Straight {
     min: edge(Math.min, 'min', -HALF_TRACK), max: edge(Math.max, 'max', HALF_TRACK),
     left: [...new Set(loose.filter((part) => !canKeep(part)).map(({ typePath }) => typePath))],
   };
+}
+
+/** Use the same half as a single-track exit, even for a turned or off-center
+ * straight. Work on a copy so component ownership, wires and paint are kept. */
+export function rightTrackOf({ blueprint, tracks, heading, origin, length }: Straight): Straight {
+  const right = Math.max(...tracks.map(lane => lane.right));
+  if (tracks.length !== 2 || right < NEAR) throw new Error('Single track needs two tracks side by side.');
+  const forward = yawQuat((heading * 180) / Math.PI);
+  const back = conjugate(forward);
+  const drop = new Set<string>();
+  for (const part of toPlacedParts(blueprint)) {
+    if (part.wire) continue;
+    const { translation, rotation } = part.transform;
+    const at = rotate(back, sub(translation, origin));
+    const turn = multiply(back, rotation);
+    if (part.spline?.length) {
+      // Test every segment of a lane, including tracks drawn backwards.
+      if (at.y + rotate(turn, part.spline[0]!.location).y < -NEAR) drop.add(part.id);
+      continue;
+    }
+    const { min, max } = around(boxOf(part), turn, at);
+    const center = scale(add(min, max), 0.5);
+    // A previously generated straight may already carry snap pads between
+    // its tracks. Let the new kit put its own pads under the remaining rail.
+    const pad = part.typePath.includes('Build_QuarterPipeMiddle_') && isNear(center.y, 0) &&
+      (isNear(min.x, 0) || isNear(max.x, length)) && isNear(max.x - min.x, 400);
+    if (center.y < -5 || pad) drop.add(part.id);
+  }
+  const kept = removeParts(blueprint, drop);
+  const ids = new Set(kept.objects.filter(isPart).map(p => p.instanceName));
+  return readStraight(moveParts(kept, ids, translationOnly(rotate(forward, vec(0, -right, 0)))).blueprint);
 }
 
 /** How much lower than a floor the parts under it may reach, for an anchor to go there too. */

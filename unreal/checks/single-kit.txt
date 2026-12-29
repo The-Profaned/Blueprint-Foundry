@@ -1,0 +1,45 @@
+# Switch between two kits of the same straight, without changing the open blueprint.
+parts 11
+key O
+see Open.Kit
+wait 0.5
+click Open.Blueprint.Double rail
+gone Open.Kit
+parts 46
+key K
+read Kit.Straight=2 tracks
+read Kit.Save=Save 85 blueprints
+click Kit.Single
+read Kit.Straight=1 track
+read Kit.Name=Double rail Single
+read Kit.Caption=Straight long
+parts 71
+wait 1
+shot single-straight
+tidy
+click Kit.Search
+type bend
+click Kit.Piece.bend-left-45
+read Kit.Caption=Bend left 45
+parts 74
+wait 1
+shot single-bend
+tidy
+key Escape
+click Kit.All
+read Kit.Save=Save 130 blueprints
+click Kit.Name
+type Station
+click Kit.Save
+read Kit.Said=Saved 130 blueprints in "Test World"
+click Kit.Dual
+read Kit.Straight=2 tracks
+read Kit.Name=Double rail
+read Kit.Save=Save 85 blueprints
+click Kit.Single
+read Kit.Straight=1 track
+read Kit.Name=Station
+read Kit.Save=Save 130 blueprints
+key Escape
+gone Kit.Name
+parts 46

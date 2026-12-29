@@ -29,6 +29,7 @@ private:
 	/** What the player wants of the pieces. What isn't set is up to the helper. */
 	struct FWishes
 	{
+		bool bSingle = false;
 		TOptional<double> Slope;
 		TOptional<int32> Mark;
 		TArray<double> Turns;
@@ -69,6 +70,9 @@ private:
 	TSet<FString> Ticked;
 	/** What the player ticked or not, by id. It also counts for the next kit. */
 	TMap<FString, bool> Chosen;
+	/** Keep the two kits' selections and output names separate. */
+	TMap<FString, bool> OtherChosen;
+	TOptional<FString> OtherName;
 	/** The one on screen, or about to be. */
 	FString Shown;
 

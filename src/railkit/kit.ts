@@ -8,9 +8,9 @@ import { clearanceBoxes } from '../rules/clearance';
 import { familyOf, isBeam, isTrack, mayCrossEdge } from '../rules/families';
 import { add, dot, limits as limitsOf, measureSpline, rotate, scale, sub, toWorld, vec, yawQuat } from '../rules/geometry';
 import { build, type Spot } from './build';
-import { ANCHOR, RAMP, STEP, UP_FROM, anchorPart, boxAlong, layAlong, leanAt, routeAlong, type Edge, type Laid } from './lay';
+import { ANCHOR, RAMP, STEP, UP_FROM, anchorPart, boxAlong, layAlong, leanAt, routeAlong, tracksOn, type Edge, type Laid } from './lay';
 import { isPlainLook, lookOf } from './looks';
-import { HALF_TRACK, anchorOf, isSameBothWays, readStraight, turnedRound, type Straight } from './straight';
+import { HALF_TRACK, anchorOf, isSameBothWays, readStraight, rightTrackOf, turnedRound, type Straight } from './straight';
 import { Way, axesOf, placeIn, type Frame, type Stretch } from './way';
 import { wholeCrossing, wholeT } from './whole';
 
@@ -23,6 +23,8 @@ export const GROUPS = [
 export type Group = (typeof GROUPS)[number];
 
 export interface KitOptions {
+  /** Generate a separate one-track kit from the right side of a dual straight. */
+  singleTrack?: boolean;
   /** The designer that the pieces are for. Missing means the straight's own. */
   mark?: DesignerMark;
   /** How steep the hills are, in degrees. Missing means 2 m up for every foundation, which is as steep as trains can climb. */
@@ -70,6 +72,8 @@ interface Plan {
   isBack?: boolean;
   /** Has its trunk at the far end, so that is the start of the piece. */
   isMerger?: boolean;
+  /** Only the right-hand rail branches. Both main tracks continue. */
+  single?: boolean;
   /** Has all of a junction in it, where tracks cross and meet, and is larger than any designer. */
   isJunction?: boolean;
   tries: () => Iterable<Try>;
@@ -188,7 +192,9 @@ const forJunctions = (straight: Straight): Straight => ({
   ...straight, lines: [],
   loose: straight.loose.filter(({ typePath, min, max }) => isBeam(typePath) || Math.max(max.x - min.x, max.y - min.y) < limits.TILE / 2),
 });
-function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly number[]): Plan[] {
+const BRANCH_RADIUS = 700 / (1 - Math.cos(Math.PI / 4));
+
+function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly number[], singleTrack: boolean): Plan[] {
   const { length } = straight;
   const isEven = isSameBothWays(straight);
   const tightest = TIGHTEST + spread(straight);
@@ -200,9 +206,14 @@ function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly 
   const sides = [['left', -1], ['right', 1]] as const;
   const plans: Plan[] = [];
 
-  if (anchorOf(straight) !== undefined) plans.push({ id: 'straight-long', name: 'Straight long', group: 'Straights', why: tooSmall, tries: () => [{ edges: line({ length: Math.min(length, room) }) }] });
+  if (singleTrack || anchorOf(straight) !== undefined) plans.push({ id: 'straight-long', name: 'Straight long', group: 'Straights', why: tooSmall, tries: () => [{ edges: line({ length: Math.min(length, room) }) }] });
   const shortest = lengthsOf(straight, room).at(-1)!;
   if (shortest < length - 1) plans.push({ id: 'straight-short', name: 'Straight short', group: 'Straights', why: tooSmall, tries: () => [{ edges: line({ length: shortest }) }] });
+  // Match the exit's radius so a reverse bend returns parallel 14 m out.
+  if (singleTrack) for (const [side, way] of sides) plans.push({
+    id: `bend-${side}-45`, name: `Bend ${side} 45`, group: 'Turns', why: tooSmall,
+    tries: () => [{ edges: line({ length: BRANCH_RADIUS * Math.PI / 4, turn: way * Math.PI / 4 }) }],
+  });
   for (const [size, times] of [['short', 1], ['long', 2]] as const)
     for (const angle of turns)
       for (const [side, way] of sides)
@@ -284,6 +295,16 @@ function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly 
         ...(isMerger && isEven && { same: `split-${back}` }), tries: () => fork(isMerger ? split.arms.map((way) => -way) : split.arms),
       });
     }
+    if (straight.tracks.length === 2 && spread(straight) > 0) {
+      for (const angle of [45, 90] as const) {
+        const action = isMerger ? 'merge' : 'exit';
+        plans.push({
+          id: `single-${action}-right-${angle}`, name: `Single ${action} right ${angle}`, group,
+          single: true, isBack: isMerger, isMerger, why: tooSmall,
+          tries: () => singleFork(straight, room, angle, isMerger),
+        });
+      }
+    }
   }
 
   const isBalanced = isEvenlyWide(straight);
@@ -302,11 +323,35 @@ function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly 
   return plans;
 }
 
+/** Keep the branch angle fixed so a matching return can be built. The reference
+ * way runs between the rails, one half-spacing outside the actual curve. */
+function* singleFork(straight: Straight, room: number, angle: 45 | 90, merge: boolean): Generator<Try> {
+  const side = merge ? -1 : 1;
+  const half = Math.max(...straight.tracks.map(lane => lane.right));
+  const sweep = angle * RAD;
+  // A 45 and its counterbend give a 14 m parallel offset. A quarter turn
+  // reaches 19 m out from the right rail. Try tighter curves for small rooms.
+  const preferred = angle === 45 ? BRANCH_RADIUS : 1900;
+  const length = Math.min(room, Math.max(4000, straight.length));
+  for (const radius of [preferred, ...(angle === 90 ? [1800, TIGHTEST] : [2200, 2100])]) {
+    for (const stem of [1600, limits.RAIL_MIN_LENGTH]) {
+      const trunk = new Way([{ length: stem }]);
+      const arm = new Way([{ length: (radius + half) * sweep, turn: side * sweep }], trunk.end);
+      yield { edges: [
+        { way: trunk, offset: 0 },
+        { way: new Way([{ length: length - stem }], trunk.end), after: 0, offset: stem },
+        { way: arm, after: 0, offset: stem, single: side * half },
+      ] };
+    }
+  }
+}
+
 /** The tracks of an edge from above, as short straight lines. */
-const drawnOf = (straight: Straight, { way }: Edge): Vec3[][] => {
+const drawnOf = (straight: Straight, edge: Edge): Vec3[][] => {
+  const { way } = edge;
   const steps = Math.ceil(way.length / 100);
   const frames = Array.from({ length: steps + 1 }, (_, k) => way.at((way.length * k) / steps));
-  return straight.tracks.map(({ right, up }) => frames.map((frame) => placeIn(frame, right, up)));
+  return tracksOn(straight, edge).map(({ right, up }) => frames.map((frame) => placeIn(frame, right, up)));
 };
 const sideOf = (from: Vec3, to: Vec3, point: Vec3): number => (to.x - from.x) * (point.y - from.y) - (to.y - from.y) * (point.x - from.x);
 /** Whether two lines cross each other, seen from above. */
@@ -318,7 +363,7 @@ const endsOf = (edges: readonly Edge[]): Edge[] => edges.filter((_, i) => !edges
 
 /** Whether trains that leave by one way are clear of the others there. */
 function endsApart(straight: Straight, edges: readonly Edge[]): boolean {
-  const sides = endsOf(edges).map(({ way }) => ({ ahead: axesOf(way.end).ahead, spots: straight.tracks.map(({ right, up }) => placeIn(way.end, right, up)) }));
+  const sides = endsOf(edges).map((edge) => ({ ahead: axesOf(edge.way.end).ahead, spots: tracksOn(straight, edge).map(({ right, up }) => placeIn(edge.way.end, right, up)) }));
   return sides.every(({ spots }, i) => sides.every(({ ahead, spots: others }, k) => i === k || spots.every((spot) => others.every((other) => {
     const gap = sub(spot, other);
     return Math.hypot(gap.x, gap.y) >= 2 * HALF_TRACK || Math.abs(gap.x * ahead.x + gap.y * ahead.y) > 2 * HALF_TRACK;
@@ -327,7 +372,7 @@ function endsApart(straight: Straight, edges: readonly Edge[]): boolean {
 
 /** Whether a straight piece of 48 m after each end would cross no other track. */
 function isParted(straight: Straight, edges: readonly Edge[]): boolean {
-  const next = endsOf(edges).map((edge) => ({ edge, lines: drawnOf(straight, { way: new Way([{ length: 4800 }], edge.way.end), offset: 0 }) }));
+  const next = endsOf(edges).map((edge) => ({ edge, lines: drawnOf(straight, { ...edge, way: new Way([{ length: 4800 }], edge.way.end) }) }));
   return next.every(({ edge, lines }) => {
     const others = [...edges.filter((one) => one !== edge).flatMap((one) => drawnOf(straight, one)), ...next.filter((one) => one.edge !== edge).flatMap((one) => one.lines)];
     return lines.every((one) => !others.some((other) => isCrossing(one, other)));
@@ -509,8 +554,9 @@ export class KitMaker {
   private readonly made = new Map<string, Piece>();
   private other: Straight | undefined;
 
-  constructor(blueprint: Blueprint, private readonly templates: readonly PartTemplate[], { mark, slope, turns = TURNS }: KitOptions = {}) {
-    const straight = (this.straight = readStraight(blueprint));
+  constructor(blueprint: Blueprint, private readonly templates: readonly PartTemplate[], { mark, slope, turns = TURNS, singleTrack = false }: KitOptions = {}) {
+    const source = readStraight(blueprint);
+    const straight = (this.straight = singleTrack ? rightTrackOf(source) : source);
     const own = mark ?? designerOf(blueprint)?.mark ?? 3;
     const room = designerByMark(own).foundations * limits.TILE;
     if (slope !== undefined && !(slope >= 1 && slope <= MOST_CLIMB + 0.05)) throw new Error('Hills can climb from 1° to 14°, which is 2 m for every foundation. Trains can\'t climb steeper ones.');
@@ -520,7 +566,7 @@ export class KitMaker {
     const steepest = this.slopeFor(Math.max(0, ...angles), room, slope ?? MOST_CLIMB);
     const isRamp = slope === undefined || Math.abs(slope - MOST_CLIMB) < 0.05;
     const hill = this.hillFor(isRamp ? Math.min(MOST_CLIMB, steepest) : steepest, room);
-    this.plans = plansFor(straight, hill, room, angles);
+    this.plans = plansFor(straight, hill, room, angles, singleTrack);
     const climbs = hill.climb / RAD;
     const notes: string[] = [];
     if (steepest < (slope ?? MOST_CLIMB) - 0.05)
@@ -592,11 +638,11 @@ export class KitMaker {
     return { ...this.kit, pieces: this.ids.map((id) => this.piece(id)) };
   }
 
-  private make({ id, name, group, same, isBack = false, isMerger = false, isJunction = false, tries, why }: Plan): Piece {
+  private make({ id, name, group, same, isBack = false, isMerger = false, isJunction = false, single, tries, why }: Plan): Piece {
     const about = { id, name, group, ...(same && { same }) };
     // A merger is a split of the straight's other end, turned right round.
     const whole = isBack ? (this.other ??= turnedRound(this.straight)) : this.straight;
-    const straight = isJunction ? forJunctions(whole) : whole;
+    const straight = isJunction || single ? forJunctions(whole) : whole;
     const heading = straight.heading + (isMerger ? Math.PI : 0);
     const size = designerSize(vec(1, 1, 1));
     const { foundations } = designerByMark(this.kit.mark);
@@ -652,7 +698,7 @@ export class KitMaker {
         left.some(({ typePath }) => familyOf(typePath) === 'signal') && laid.signals.length === 0 ? 'Its signals are left out.' : undefined, laid.lostSignals ? `${laid.lostSignals === 1 ? 'A signal is' : `${laid.lostSignals} signals are`} left out, because each piece of track between them has to be 12 m or longer.` : undefined,
         laid.endSignals && !hasEndSignals ? "A signal stands at its end, so that end can't go against another one with a signal." : undefined];
       const text = messages.filter(Boolean).join(' ');
-      const aim = anchorOf(straight) === undefined || isJunction ? undefined : aimFor(parts, heading, origin);
+      const aim = anchorOf(straight) === undefined || isJunction ? undefined : aimFor(parts, single ? straight.heading : heading, origin);
       return {
         ...about, state: text ? 'changed' : 'ready', ...(text && { message: text }), ...(aim && { aim }), length: Math.round(edges[0]!.way.length),
         blueprint: this.named(made, { ...about, message: text, ...(aim && { aim }) }),

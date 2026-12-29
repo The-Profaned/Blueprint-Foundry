@@ -22,7 +22,7 @@ import { costOf } from './screens';
 
 export type KitRequest =
   /** What the kit from the open straight has. The answer to it says which pieces there are. */
-  | { do: 'kit'; mark?: DesignerMark; slope?: number; turns?: number[] }
+  | { do: 'kit'; mark?: DesignerMark; slope?: number; turns?: number[]; singleTrack?: boolean }
   /** How one piece looks. */
   | { do: 'kitPiece'; id: string }
   /** Writes pieces into the folder of a world, all of them or those with these ids. */
@@ -69,9 +69,9 @@ export function railkit(host: Host, backups: string): Calls<KitReply> {
   };
 
   return {
-    kit: ({ mark, slope, turns }: Extract<KitRequest, { do: 'kit' }>) => {
+    kit: ({ mark, slope, turns, singleTrack }: Extract<KitRequest, { do: 'kit' }>) => {
       const before = options;
-      options = { ...(mark && { mark }), ...(slope !== undefined && { slope }), ...(turns && { turns }) };
+      options = { singleTrack, mark, slope, turns };
       made = undefined;
       try {
         maker();

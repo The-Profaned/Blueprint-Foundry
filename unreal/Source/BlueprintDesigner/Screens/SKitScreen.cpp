@@ -128,7 +128,7 @@ void SKitScreen::Construct(const FArguments& InArgs, const TSharedRef<FDesignerS
 	Screens->OnAbout.AddSPLambda(this, [this]
 	{
 		// The straight can get another name later, when it is saved.
-		if (Screens->Shown() != EScreen::Kit || !Name.Equals(FirstName)) return;
+		if (Screens->Shown() != EScreen::Kit || Made.bSingle || !Name.Equals(FirstName)) return;
 		FirstName = Screens->About.Name;
 		// Or there would be a "Straight Turn left 5 short".
 		FirstName.RemoveFromEnd(TEXT(" Straight"));
@@ -146,6 +146,19 @@ TSharedRef<SWidget> SKitScreen::Panel()
 			+ SHorizontalBox::Slot().FillWidth(1) [ Ui::Label(INVTEXT("Railroad kit"), Ui::Title, Ui::Text, true) ]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 			[
+				SNew(SHorizontalBox).Visibility_Lambda([this]
+				{
+					return !IsMaking() && (Kit.Straight.Tracks == 2 || Made.bSingle) ? EVisibility::Visible : EVisibility::Collapsed;
+				})
+				+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 8, 0)
+				[ Pieces::Choice(INVTEXT("Dual track"), "Kit.Dual", [this] { return !Wanted.bSingle; },
+					[this] { if (Wanted.bSingle) Wish([](FWishes& To) { To.bSingle = false; }); }) ]
+				+ SHorizontalBox::Slot().AutoWidth()
+				[ Pieces::Choice(INVTEXT("Single track"), "Kit.Single", [this] { return Wanted.bSingle; },
+					[this] { if (!Wanted.bSingle) Wish([](FWishes& To) { To.bSingle = true; }); }) ]
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[
 				SNew(STextBlock).Tag("Kit.State").Font(Ui::Font()).ColorAndOpacity(Ui::Accent)
 				.Text_Lambda([this] { return bAskSave || Asked == EAsk::Save ? INVTEXT("Saving...") : IsMaking() ? INVTEXT("Making the pieces...") : FText(); })
 			]
@@ -157,6 +170,7 @@ TSharedRef<SWidget> SKitScreen::Panel()
 				Note(TAttribute<FText>::CreateLambda([this]
 				{
 					if (Kit.Pieces.IsEmpty()) return INVTEXT("Every piece is made from the open blueprint, which has to be a straight piece of railroad. It stays as it is.");
+					if (Made.bSingle) return INVTEXT("1 track from the right side of the open straight. The original stays as it is.");
 					return FText::FromString(FString::Printf(TEXT("Every piece is made from \"%s\": %s m long, %s m wide, with %s. It stays as it is."), *Screens->About.Name, *FString::SanitizeFloat(FMath::RoundToDouble(Kit.Straight.Length) / 100, 0),
 						*FString::SanitizeFloat(FMath::RoundToDouble(Kit.Straight.Width) / 100, 0), *Count(Kit.Straight.Tracks, TEXT("track"), TEXT("tracks")).ToString()));
 				}))
@@ -362,6 +376,7 @@ void SKitScreen::Tick(const FGeometry& Geometry, double Now, float DeltaSeconds)
 		{
 			if (Wanted.Slope) Request.SetNumberField(TEXT("slope"), *Wanted.Slope);
 			if (Wanted.Mark) Request.SetNumberField(TEXT("mark"), *Wanted.Mark);
+			if (Wanted.bSingle) Request.SetBoolField(TEXT("singleTrack"), true);
 			if (Wanted.Turns.IsEmpty()) return;
 			TArray<TSharedPtr<FJsonValue>> Turns;
 			for (const double Each : Wanted.Turns) Turns.Add(MakeShared<FJsonValueNumber>(Each));
@@ -403,6 +418,8 @@ void SKitScreen::Hear(const FJsonObject& Reply)
 		Made = Sent = Wanted = {};
 		Ticked.Empty();
 		Chosen.Empty();
+		OtherChosen.Empty();
+		OtherName.Reset();
 		Shown.Empty();
 		Unfolded.Empty();
 		SearchField->SetText(FText());
@@ -415,6 +432,18 @@ void SKitScreen::Hear(const FJsonObject& Reply)
 	{
 		Kit = {};
 		FJsonObjectConverter::JsonObjectToUStruct(MakeShared<FJsonObject>(Reply), &Kit);
+		if (Sent.bSingle != Made.bSingle)
+		{
+			Swap(Chosen, OtherChosen);
+			FString Next = FileName();
+			if (OtherName.IsSet()) Next = OtherName.GetValue();
+			else if (Next.RemoveFromEnd(TEXT("-DBL"))) Next += TEXT("-SGL");
+			else Next += TEXT(" Single");
+			OtherName = Name;
+			NameField->SetText(FText::FromString(Next));
+			SearchField->SetText(FText());
+			Shown.Empty();
+		}
 		Made = Sent;
 		Ticked.Empty();
 		for (const FScreenKitPiece& Each : Kit.Pieces)
@@ -455,6 +484,7 @@ void SKitScreen::Hear(const FJsonObject& Reply)
 			const auto Undo = [](auto& Now, const auto& Failed, const auto& Before) { if (Now == Failed) Now = Before; };
 			Undo(Wanted.Slope, Sent.Slope, Made.Slope);
 			Undo(Wanted.Mark, Sent.Mark, Made.Mark);
+			Undo(Wanted.bSingle, Sent.bSingle, Made.bSingle);
 			Undo(Wanted.Turns, Sent.Turns, Made.Turns);
 			bAskSave = false;
 		}
@@ -465,6 +495,7 @@ void SKitScreen::Hear(const FJsonObject& Reply)
 void SKitScreen::Wish(TFunctionRef<void(FWishes&)> Change)
 {
 	Change(Wanted);
+	bAskSave = false;
 	Said = FText();
 	bAskKit = true;
 }
@@ -669,7 +700,7 @@ FString SKitScreen::NameProblem() const
 
 bool SKitScreen::CanSave() const
 {
-	return !Ticked.IsEmpty() && !Folder.IsEmpty() && Asking.IsEmpty() && !bAskSave && Asked != EAsk::Save && NameProblem().IsEmpty();
+	return !IsMaking() && !Ticked.IsEmpty() && !Folder.IsEmpty() && Asking.IsEmpty() && !bAskSave && Asked != EAsk::Save && NameProblem().IsEmpty();
 }
 
 void SKitScreen::Save(bool bReplace)

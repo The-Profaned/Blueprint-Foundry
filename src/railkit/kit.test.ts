@@ -12,7 +12,7 @@ import { catalog } from '../catalog';
 import { freeConnectors, onwardLinks, trackEnds } from '../editor/connectors';
 import { changeMaterial } from '../editor/materials';
 import { multiply, toLocal, toWorld, yaw } from '../editor/math';
-import { addPart, isPart, nameSource, removeParts } from '../editor/operations';
+import { addPart, isPart, moveParts, nameSource, removeParts } from '../editor/operations';
 import { swatchOf, withSwatch } from '../editor/paint';
 import { checkFiles } from '../filecheck/check';
 import { designerSize, limits, onSlope, rules, toPlacedParts, type PlacedPart } from '../rules';
@@ -50,6 +50,51 @@ const piece = (kit: Kit, id: string): Piece & { blueprint: Blueprint } => {
 const tracksOf = (blueprint: Blueprint): PlacedPart[] => toPlacedParts(blueprint).filter(({ typePath }) => isTrack(typePath));
 const WORLD = vec(1e6, 1e6, 1e6);
 
+describe('a single-track kit from a dual straight', () => {
+  it('keeps one set of sleepers, beams and pads and lines up with the dual exit', () => {
+    const source = sample('Double rail');
+    const dual = new KitMaker(source, templates);
+    const single = new KitMaker(source, templates, { singleTrack: true });
+    const kit = single.all();
+    expect(kit.straight).toEqual({ tracks: 1, length: 4000, width: 600 });
+    expect(kit.pieces).toHaveLength(130);
+    expect(kit.pieces.filter(p => !p.blueprint || p.id.startsWith('single-'))).toEqual([]);
+    const straight = piece(kit, 'straight-long').blueprint;
+    const fromLong = new KitMaker(dual.piece('straight-long').blueprint!, templates, { singleTrack: true });
+    for (const bp of [straight, fromLong.piece('straight-long').blueprint!]) {
+      const parts = getParts(bp);
+      expect(parts).toHaveLength(25);
+      expect(parts.filter(p => /Pillar_Small_Metal/.test(p.typePath))).toHaveLength(20);
+      expect(parts.filter(p => /Beam_H/.test(p.typePath))).toHaveLength(2);
+      expect(parts.filter(p => /QuarterPipeMiddle/.test(p.typePath))).toHaveLength(2);
+      expect(tracksOf(bp)).toHaveLength(1);
+    }
+    const route = lineUp([
+      { blueprint: dual.piece('single-exit-right-45').blueprint!, out: 45 },
+      { blueprint: piece(kit, 'bend-left-45').blueprint, out: -45 },
+      { blueprint: straight },
+    ]);
+    expect(freeConnectors(route, 'rail')).toHaveLength(5);
+    expect(endsTo(route, 0).map(e => Math.round(e.position.y)).sort((a, b) => a - b)).toEqual([-600, 600, 2000]);
+    expect(endsTo(route, 0).every(e => e.position.z === 200)).toBe(true);
+    expect(getParts(source)).toHaveLength(46);
+  });
+
+  it('follows the local right side of a rotated, offset, segmented track on foundations', () => {
+    const source = madeStraight({ tracks: 2 });
+    const ids = new Set(getParts(source).map(p => p.instanceName));
+    const turned = moveParts(source, ids, { pivot: vec(0, 0, 0), rotation: yaw(90), translation: vec(700, 0, 0) }).blueprint;
+    const kit = new KitMaker(turned, templates, { singleTrack: true });
+    const bp = kit.piece('straight-long').blueprint!;
+    expect(freeConnectors(bp, 'rail')).toHaveLength(2);
+    expect(tracksOf(bp)).toHaveLength(2);
+    expect(getParts(bp).filter(p => /Foundation_8x1/.test(p.typePath))).toHaveLength(6);
+    expect(getParts(bp).filter(p => /BlockSignal/.test(p.typePath))).toHaveLength(1);
+    expect(getParts(bp).filter(p => /PowerPole|PowerLine/.test(p.typePath))).toHaveLength(0);
+    expect(() => new KitMaker(bp, templates, { singleTrack: true })).toThrow('two tracks side by side');
+  });
+});
+
 describe.each(names)('a kit from %s', (name) => {
   it('has every piece', () => {
     const { pieces, notes } = kitOf(name);
@@ -57,7 +102,9 @@ describe.each(names)('a kit from %s', (name) => {
     // Short, long, up, down, and starts and ends of hills both ways: eight of each turn to each side.
     // Designs without a floor to snap to have their straight once more.
     const isSnapping = /Double rail|the same|road/.test(name);
-    expect(pieces).toHaveLength((isSnapping ? 2 : 1) + 16 * TURNS.length + 2 + 6 + 4 + 2);
+    const singles = kitOf(name).straight.tracks === 2 ? 4 : 0;
+    expect(pieces.filter(({ id }) => id.startsWith('single-'))).toHaveLength(singles);
+    expect(pieces).toHaveLength((isSnapping ? 2 : 1) + 16 * TURNS.length + 2 + 6 + 4 + 2 + singles);
     expect(new Set(pieces.map(({ id }) => id)).size).toBe(pieces.length);
     expect(kitOf(name).notes.join(' ')).not.toContain('in the same place');
     expect(pieces.filter(({ state }) => state === 'impossible')).toEqual([]);
@@ -172,7 +219,9 @@ describe.each(names)('a kit from %s', (name) => {
       })).filter(({ own }) => own.length > 0);
       const anchors = near.filter((one) => !near.some((other) => other.transform.translation.z < one.transform.translation.z - 1 && other.own.some((end) => one.own.includes(end))));
       for (const { transform, own } of anchors) {
-        expect(own, id).toHaveLength(2);
+        const branch = id.startsWith('single-') && Math.abs(own[0]!.facing.y) > 0.5;
+        expect(own, id).toHaveLength(branch ? 1 : 2);
+        if (branch) expect(Math.abs(toLocal(transform, own[0]!.position).y)).toBeLessThan(0.1);
         expect(Math.abs(rotate(transform.rotation, vec(0, 0, 1)).z), id).toBeGreaterThan(0.99999);
         const slope = Math.round((Math.asin(Math.abs(own[0]!.facing.z)) * 180) / Math.PI);
         heights.set(slope, (heights.get(slope) ?? new Set()).add(Math.round((own[0]!.position.z - transform.translation.z) * 10) / 10));
@@ -285,6 +334,33 @@ describe.each(names)('a kit from %s', (name) => {
     }
   });
 
+  it('keeps both through routes and connects the single arm only to the right-hand track', () => {
+    const kit = kitOf(name);
+    if (kit.straight.tracks !== 2) return;
+    for (const action of ['exit', 'merge']) for (const angle of [45, 90]) {
+      const id = `single-${action}-right-${angle}`;
+      const { blueprint } = piece(kit, id);
+      const bp = blueprintIO.read(blueprintIO.write(inGameOrder(withUpdatedHeader(blueprint))));
+      expect(getParts(bp).filter(p => isSwitchControl(p.typePath)), id).toHaveLength(1);
+      const ports = freeConnectors(bp, 'rail');
+      expect(ports, id).toHaveLength(5);
+      const pair = (direction: number) => endsTo(bp, direction).sort((a, b) => a.position.y - b.position.y);
+      const [back, front] = [pair(180), pair(0)];
+      const [branch] = endsTo(bp, action === 'exit' ? angle : 180 - angle);
+      expect(branch!.position.y, id).toBeGreaterThan(back[1]!.position.y);
+      const next = onwardLinks(bp);
+      function reachable(start: string): string[] {
+        const end = start.replace(/[01]$/, n => String(1 - Number(n)));
+        return next(end).length ? next(end).flatMap(reachable) : [end];
+      }
+      expect(reachable(back[0]!.id), id).toEqual([front[0]!.id]);
+      const destinations = [front[1]!.id];
+      if (action === 'exit') destinations.push(branch!.id);
+      else expect(reachable(branch!.id), id).toEqual(destinations);
+      expect(reachable(back[1]!.id).sort(), id).toEqual(destinations.sort());
+    }
+  });
+
   it('has a merger where a track comes in from the side it is named by', () => {
     const { blueprint } = piece(kitOf(name), 'merge-left');
     // Coming from the left is going to the right.
@@ -295,7 +371,7 @@ describe.each(names)('a kit from %s', (name) => {
 
   it('leaves no gap in the floor and the same edges at both ends', () => {
     for (const { id, blueprint } of kitOf(name).pieces) {
-      if (!blueprint || /split|merge|^t-|crossing/.test(id)) continue;
+      if (!blueprint || /split|merge|single-exit|^t-|crossing/.test(id)) continue;
       const floors = getParts(blueprint).filter(({ typePath }) => /Foundation_8x1|Ramp_8x2_01/.test(typePath));
       for (const floor of floors) {
         for (const end of [-1, 1]) {
