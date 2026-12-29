@@ -97,6 +97,18 @@ it.each([1, 2, 3, 4])('keeps whole lanes on a rotated road %i foundations across
   expect(parts.filter(p => /Foundation_Asphalt/.test(p.typePath))).toHaveLength(across === 4 ? 10 : 5);
 });
 
+it.each([false, true])('keeps merge arms behind the main snap face on a 32 m source in Mk.3 (one-way %s)', oneWay => {
+  const b = road();
+  const short = removeParts(b, new Set(getParts(b).filter(p => p.transform.translation.x > 1500).map(p => p.instanceName)));
+  const maker = new KitMaker(short, templates, { mark: 3, oneWay });
+  for (const side of ['left', 'right']) {
+    const merge = maker.piece('merge-' + side).blueprint!;
+    const parts = getParts(merge);
+    const bounds = boxAround(merge, new Set(parts.map(p => p.instanceName)), catalog);
+    expect(toWorld(parts.at(-2)!.transform, vec(200, 0, 0)).x).toBeCloseTo(bounds.min.x, 1);
+  }
+});
+
 it('extends a square road to clear a wide one-way arm when the designer has room', () => {
   const b = road(4);
   const square = removeParts(b, new Set(getParts(b).filter(p => p.transform.translation.x > 1500).map(p => p.instanceName)));

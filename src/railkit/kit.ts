@@ -322,7 +322,11 @@ function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly 
           const reach = long + radius * Math.sin(angle * RAD) + Math.max(-min, max) * Math.sin(angle * RAD);
           if (reach > room + 10) continue;
           const trunk = new Way([{ length: long }]);
-          const ahead = Math.max(limits.RAIL_MIN_LENGTH, Math.floor((Math.min(length, room) - long) / 100) * 100);
+          // In reverse the main outlet is the snap face. Keep the entire
+          // side arm behind it even when the source is shorter than the turn.
+          const ahead = straight.roadWidth
+            ? Math.min(room - long, Math.max(2 * limits.TILE, length - long, Math.ceil((reach - 1) / limits.TILE) * limits.TILE - long))
+            : Math.max(limits.RAIL_MIN_LENGTH, Math.floor((Math.min(length, room) - long) / 100) * 100);
           yield {
             edges: [{ way: trunk, offset: 0 }, ...arms.map((way): Edge => ({
               after: 0, offset: long, way: new Way([way === 0 ? { length: ahead } : { length: radius * angle * RAD, turn: way * angle * RAD }], trunk.end),
