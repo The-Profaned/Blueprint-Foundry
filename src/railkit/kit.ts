@@ -12,7 +12,7 @@ import { ANCHOR, RAMP, STEP, UP_FROM, anchorPart, boxAlong, layAlong, leanAt, ro
 import { isPlainLook, lookOf } from './looks';
 import { HALF_TRACK, anchorOf, isSameBothWays, readStraight, rightTrackOf, turnedRound, type Straight } from './straight';
 import { Way, axesOf, placeIn, type Frame, type Stretch } from './way';
-import { wholeCrossing, wholeT } from './whole';
+import { roadJunction, wholeCrossing, wholeT } from './whole';
 
 // Makes a whole set of railway pieces from one straight: turns, hills, turns on a hill, splits, mergers and junctions.
 
@@ -101,6 +101,7 @@ const line = (...stretches: Stretch[]): Edge[] => [{ way: new Way(stretches), of
 /** Use the outer lane centers to check the slope and clearance of a road.
  * They are planning coordinates only. No guide rails go into the blueprint. */
 const pathsOf = (straight: Straight, edge?: Edge) => {
+  if (edge?.road) straight = edge.road;
   if (!straight.roadWidth) return edge ? tracksOn(straight, edge) : straight.tracks;
   const outside = (straight.roadWidth - limits.TILE) / 2;
   return outside < 1 ? [{ right: 0, up: 0 }] : [{ right: -outside, up: 0 }, { right: outside, up: 0 }];
@@ -120,6 +121,8 @@ function steepestSlope(straight: Straight, sharpest: number, long: number, wante
 
 /** A hill, by how far each of its pieces goes ahead and up. */
 interface Hill {
+  /** Horizontal distances for the flat lead, curve and inclined tail. */
+  transition?: [number, number, number];
   /** In radians. */
   climb: number;
   /** What the bend at its foot and top turns, which is as good as the same. */
@@ -150,14 +153,35 @@ function hillsFor(slope: number, longest: number, isExact: boolean): Hill[] {
   return hills.sort((a, b) => a.loss - b.loss).map(({ hill }) => hill);
 }
 /** As long as this or a little shorter, so that it climbs by whole half metres. */
-function evenly(long: number, [from, to]: readonly [number, number]): number {
+function evenly(long: number, [from, to]: readonly [number, number], step = NUDGE): number {
   const rise = Math.abs(from === to ? Math.sin(from) : (Math.cos(from) - Math.cos(to)) / (to - from));
-  return Math.max(limits.RAIL_MIN_LENGTH, (Math.floor((long * rise) / NUDGE + 1e-6) * NUDGE) / rise);
+  return Math.max(limits.RAIL_MIN_LENGTH, (Math.floor((long * rise) / step + 1e-6) * step) / rise);
+}
+/** Fit the change in grade between whole foundation edges. The rise of the
+ * circular section is its horizontal run times tan(grade / 2). */
+function roadHill(ahead: number, climb: number): Hill {
+  const incline = Math.tan(climb);
+  const bend = ahead / 2;
+  const rise = ahead * incline;
+  const tail = (rise / 2 - bend * Math.tan(climb / 2)) / incline;
+  return { climb, bend: climb, straight: { ahead, up: rise }, curve: { ahead, up: rise / 2 }, transition: [ahead - bend - tail, bend, tail] };
+}
+
+function gradeChange({ bend, curve, transition }: Hill, way: number, start: boolean): Edge[] {
+  const up = way * bend;
+  const turn: Stretch = {
+    length: ((transition?.[1] ?? curve.ahead) * bend) / Math.sin(bend),
+    climb: start ? [0, up] : [up, 0],
+  };
+  if (!transition) return line(turn);
+  const flat = { length: transition[0] };
+  const ramp: Stretch = { length: transition[2] / Math.cos(bend), climb: [up, up] };
+  return start ? line(flat, turn, ramp) : line(ramp, turn, flat);
 }
 const hillEdges = {
   straight: ({ climb, straight: { ahead } }: Hill, way = 1): Edge[] => line({ length: ahead / Math.cos(climb), climb: [way * climb, way * climb] }),
-  start: ({ bend, curve: { ahead } }: Hill, way = 1): Edge[] => line({ length: (ahead * bend) / Math.sin(bend), climb: [0, way * bend] }),
-  end: ({ bend, curve: { ahead } }: Hill, way = 1): Edge[] => line({ length: (ahead * bend) / Math.sin(bend), climb: [way * bend, 0] }),
+  start: (hill: Hill, way = 1): Edge[] => gradeChange(hill, way, true),
+  end: (hill: Hill, way = 1): Edge[] => gradeChange(hill, way, false),
 };
 
 /** The turn of 90 degrees on whole foundations first, best with a large radius, and then those that are nearly like one of these. */
@@ -202,14 +226,27 @@ const forJunctions = (straight: Straight): Straight => ({
 });
 const BRANCH_RADIUS = 700 / (1 - Math.cos(Math.PI / 4));
 
-function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly number[], singleTrack: boolean): Plan[] {
+function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly number[], singleTrack: boolean, oneWay: boolean): Plan[] {
   const { length } = straight;
+  const narrow = !oneWay && straight.roadWidth && straight.roadWidth >= 2 * limits.TILE - 2
+    ? readStraight(straight.blueprint, true) : undefined;
   const isEven = isSameBothWays(straight);
   const tightest = TIGHTEST + spread(straight);
   /** `times` is how much longer it is than from above, so that ramps fit on it. */
   const along = (stretch: Omit<Stretch, 'length'>, times: number) => function* (): Generator<Try> {
-    for (const long of lengthsOf(straight, room)) yield { edges: line({ length: stretch.climb ? evenly(long * times, stretch.climb) : long * times, ...stretch }) };
+    for (const long of lengthsOf(straight, room)) {
+      for (const by of straight.roadWidth ? [0, 50, 100, 150, 200] : [0]) {
+        const run = (long - by) * times;
+        yield { edges: line({ length: stretch.climb ? evenly(run, stretch.climb, straight.roadWidth ? 5 : NUDGE) : run, ...stretch }) };
+      }
+    }
   };
+  // The game rounds the two sides of the box separately. A small flat lead
+  // can make the start snap exactly while leaving the turn and radius intact.
+  function* flatTurn(stretches: Stretch[]): Generator<Try> {
+    yield { edges: line(...stretches) };
+    if (straight.roadWidth) for (const length of [60, 100, 150]) yield { edges: line({ length }, ...stretches) };
+  }
   const tooSmall = "It doesn't fit in this designer. A larger one, or a narrower straight, has room for it.";
   const sides = [['left', -1], ['right', 1]] as const;
   const plans: Plan[] = [];
@@ -220,14 +257,14 @@ function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly 
   // Match the exit's radius unless the road needs a wider inner curve.
   if (singleTrack || straight.roadWidth) for (const [side, way] of sides) plans.push({
     id: `bend-${side}-45`, name: `Bend ${side} 45`, group: 'Turns', why: tooSmall,
-    tries: () => [{ edges: line({ length: Math.max(BRANCH_RADIUS, tightest) * Math.PI / 4, turn: way * Math.PI / 4 }) }],
+    tries: () => flatTurn([{ length: Math.max(BRANCH_RADIUS, tightest) * Math.PI / 4, turn: way * Math.PI / 4 }]),
   });
   for (const [size, times] of [['short', 1], ['long', 2]] as const)
     for (const angle of turns)
       for (const [side, way] of sides)
         plans.push({
           id: `turn-${side}-${angle}-${size}`, name: `Turn ${side} ${angle} ${size}`, group: 'Turns', why: tooSmall,
-          tries: () => [{ edges: line(...Array<Stretch>(times).fill({ length: shortTurn(straight, angle * RAD), turn: way * angle * RAD })) }],
+          tries: () => flatTurn(Array<Stretch>(times).fill({ length: shortTurn(straight, angle * RAD), turn: way * angle * RAD })),
         });
   for (const [side, way] of sides)
     plans.push({
@@ -267,7 +304,7 @@ function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly 
         for (const [side, way] of sides)
           onHill('Turning hill starts and ends', `hill-${rise}-${kind}-${side}-${angle}`, `Hill ${rise} ${kind} ${side} ${angle}`, function* () {
             const climb = (kind === 'start' ? [0, up * hill.climb] : [up * hill.climb, 0]) as [number, number];
-            for (const long of lengthsOf(straight, room)) yield { edges: line({ length: evenly(long, climb), turn: way * angle * RAD, climb }) };
+            yield* along({ turn: way * angle * RAD, climb }, 1)();
           }, up < 0 ? `hill-up-${back}-${side === 'left' ? 'right' : 'left'}-${angle}` : undefined);
   const splits: { id: string; name: string; arms: readonly number[] }[] = [
     { id: 'left', name: 'left', arms: [0, -1] },
@@ -304,6 +341,17 @@ function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly 
         ...(isMerger && isEven && { same: `split-${back}` }), tries: () => fork(isMerger ? split.arms.map((way) => -way) : split.arms),
       });
     }
+    if (narrow) {
+      const arm = isMerger ? turnedRound(narrow) : narrow;
+      for (const angle of [45, 90] as const) {
+        const action = isMerger ? 'merge' : 'exit';
+        plans.push({
+          id: `one-way-${action}-right-${angle}`, name: `One-way ${action} right ${angle}`, group,
+          isBack: isMerger, isMerger, why: tooSmall,
+          tries: () => roadFork(straight, arm, room, angle, isMerger),
+        });
+      }
+    }
     if (straight.tracks.length === 2 && spread(straight) > 0) {
       for (const angle of [45, 90] as const) {
         const action = isMerger ? 'merge' : 'exit';
@@ -326,10 +374,37 @@ function plansFor(straight: Straight, hill: Hill, room: number, turns: readonly 
   ];
   for (const { id, name, message, edges } of junctions)
     plans.push({
-      id, name, group: 'Junctions', isJunction: true, tries: () => (isBalanced ? [{ edges: edges(straight, reach), message }] : []),
+      id, name, group: 'Junctions', isJunction: true, tries: () => straight.roadWidth
+        ? [{ edges: roadJunction(straight, id === 'crossing') }]
+        : (isBalanced ? [{ edges: edges(straight, reach), message }] : []),
       why: 'The tracks have to be level, and as far from the middle on both sides, to go on in every direction.',
     });
   return plans;
+}
+
+/** Start in the center of the outgoing lane. Reverse both the turn and the
+ * lateral offset for a merge, so it rejoins the same physical side. */
+function* roadFork(main: Straight, road: Straight, room: number, angle: 45 | 90, merge: boolean): Generator<Try> {
+  const side = merge ? -1 : 1;
+  const offset = side * (main.roadWidth! - road.roadWidth!) / 2;
+  const sweep = angle * RAD;
+  const radius = angle === 45 ? BRANCH_RADIUS : 2 * limits.TILE;
+  // On a wide exit extend the tangent until its entire end clears the main road.
+  const extra = (road.roadWidth! / 2 * (1 + Math.cos(sweep)) - radius * (1 - Math.cos(sweep))) / Math.sin(sweep);
+  for (const stem of [1600, 800]) {
+    const trunk = new Way([{ length: stem }]);
+    const start = { ...trunk.end, at: placeIn(trunk.end, offset, 0) };
+    const turn = { length: radius * sweep, turn: side * sweep };
+    const arm = new Way(extra > 0 ? [turn, { length: Math.max(800, Math.ceil(extra / 100) * 100) }] : [turn], start);
+    const reach = arm.end.at.x + Math.sin(sweep) * road.roadWidth! / 2;
+    const length = Math.min(room, Math.max(4 * limits.TILE, main.length, Math.ceil((reach - 1) / limits.TILE) * limits.TILE));
+    if (reach > length + 1) continue;
+    yield { edges: [
+      { way: trunk, offset: 0 },
+      { way: new Way([{ length: length - stem }], trunk.end), after: 0, offset: stem },
+      { way: arm, after: 0, offset: stem, road },
+    ] };
+  }
 }
 
 /** Keep the branch angle fixed so a matching return can be built. The reference
@@ -565,7 +640,8 @@ export class KitMaker {
 
   constructor(blueprint: Blueprint, private readonly templates: readonly PartTemplate[], { mark, slope, turns = TURNS, singleTrack = false, oneWay = false }: KitOptions = {}) {
     const source = readStraight(blueprint, oneWay);
-    const straight = (this.straight = singleTrack ? rightTrackOf(source) : source);
+    const straight = (this.straight = singleTrack ? rightTrackOf(source) : source.roadWidth
+      ? { ...source, heading: 0, origin: vec(-source.length / 2, 0, source.origin.z) } : source);
     const own = mark ?? designerOf(blueprint)?.mark ?? 3;
     const room = designerByMark(own).foundations * limits.TILE;
     if (slope !== undefined && !(slope >= 1 && slope <= MOST_CLIMB + 0.05)) throw new Error('Hills can climb from 1° to 14°, which is 2 m for every foundation.');
@@ -575,7 +651,7 @@ export class KitMaker {
     const steepest = this.slopeFor(Math.max(0, ...angles), room, slope ?? MOST_CLIMB);
     const isRamp = slope === undefined || Math.abs(slope - MOST_CLIMB) < 0.05;
     const hill = this.hillFor(isRamp ? Math.min(MOST_CLIMB, steepest) : steepest, room);
-    this.plans = plansFor(straight, hill, room, angles, singleTrack);
+    this.plans = plansFor(straight, hill, room, angles, singleTrack, oneWay);
     const climbs = hill.climb / RAD;
     const notes: string[] = [];
     if (straight.roadWidth) {
@@ -584,9 +660,11 @@ export class KitMaker {
     } else if (steepest < (slope ?? MOST_CLIMB) - 0.05)
       notes.push(`The hills climb ${degrees(climbs)}. That is as steep as this straight can go: in a sloped turn, the inner track is steeper than the middle, and the game's limit is ${limits.RAIL_MAX_INCLINE}°.`);
     else if (climbs < steepest - 0.05) notes.push(`The hills climb ${degrees(climbs)}, so that each piece ends on a half metre, where the next one can be nudged to.`);
-    if (anchorOf(straight) !== undefined)
+    if (straight.roadWidth)
+      notes.push('Use Auto Connect on the lower half foundation at each end. Start with Straight long. Follow the aim hints after turns.');
+    else if (anchorOf(straight) !== undefined)
       notes.push('Every piece has half a foundation under its ends for the next one to snap to. Use the build mode Auto Connect and point at it, also after a turn, where Blueprint Snap can\'t follow. Pieces that go down lie partly under the floor of the designer, so that they land by themselves too. The straight has the half foundations too, as "Straight long".');
-    const doubled = doubledIn(straight);
+    const doubled = doubledIn(straight.roadWidth ? source : straight);
     if (doubled.length)
       notes.push(`Where one piece goes on into the next, these would stand in the same place, which the game refuses: ${doubled.map(nameOf).join(', ')}. Take them away at one end of the straight.`);
     if (straight.left.length) notes.push(`Left out, because they can't follow a bend: ${straight.left.map(nameOf).join(', ')}.`);
@@ -624,6 +702,16 @@ export class KitMaker {
       return fits(laid, lean) ?? fits(reachingOn(straight, laid, edges[0]!.way.end, lean), lean);
     }));
     const longest = Math.min(straight.length, room);
+    if (straight.roadWidth) {
+      for (const ahead of lengthsOf(straight, room)) {
+        const rise = Math.floor(ahead * Math.tan(steepest * RAD) / limits.GRID + 1e-4) * limits.GRID;
+        // Keep the selected slope for shallow custom grades when a whole
+        // metre would force the road to flatten out.
+        if (rise <= 0 || rise < 0.9 * ahead * Math.tan(steepest * RAD)) continue;
+        const hill = roadHill(ahead, Math.atan(rise / ahead));
+        if (doesFit(false)(hill)) return hill;
+      }
+    }
     const hills = [longest, room].flatMap((most) => hillsFor(steepest, most, steepest === RAMP / RAD).slice(0, 40));
     const found = (anchorOf(straight) === undefined ? undefined : hills.find(doesFit(true))) ?? hills.find(doesFit(false));
     if (found) return found;
@@ -654,7 +742,7 @@ export class KitMaker {
     const about = { id, name, group, ...(same && { same }) };
     // A merger is a split of the straight's other end, turned right round.
     const whole = isBack ? (this.other ??= turnedRound(this.straight)) : this.straight;
-    const straight = isJunction || single ? forJunctions(whole) : whole;
+    const straight = !whole.roadWidth && (isJunction || single) ? forJunctions(whole) : whole;
     const heading = straight.heading + (isMerger ? Math.PI : 0);
     const size = designerSize(vec(1, 1, 1));
     const { foundations } = designerByMark(this.kit.mark);
@@ -673,7 +761,8 @@ export class KitMaker {
         // Another size may land by itself where the best ones have to be nudged. What only stands in for it comes after them.
         if (nudged[0] && message !== nudged[0].message) yield* nudged.splice(0);
         const outer = isJunction ? edges.filter(({ isMiddle }) => !isMiddle).map(({ way, isOut }) => (isOut ? way.end : { ...way.at(0), heading: way.at(0).heading + Math.PI })) : [];
-        const laid = reachingOut(straight, layAlong(straight, edges, isJunction), outer);
+        const layout = layAlong(straight, edges, isJunction);
+        const laid = straight.roadWidth ? layout : reachingOut(straight, layout, outer);
         const placed = partsOf(straight, laid);
         const lean = isJunction || anchorOf(straight) === undefined ? undefined : leanAt(straight, edges[0]!.way.at(0).climb);
         // A junction has no designer. Its file says how large one would have to be.
@@ -706,11 +795,12 @@ export class KitMaker {
       if (problems.some(({ message: text }) => /outside|too long|track (is|climbs|bends)|this track/i.test(text))) continue;
       const hasEndSignals = straight.loose.some(({ typePath, at }) => familyOf(typePath) === 'signal' && (at.x < 1 || at.x > straight.length - 1));
       const left = whole.loose.filter((part) => !straight.loose.includes(part));
-      const messages = [message, left.some(({ typePath }) => familyOf(typePath) !== 'signal') || straight.lines.length < whole.lines.length ? 'Its belts, pipes and machines are left out, because they would be in the way.' : undefined,
+      const messages = [message, straight.roadWidth && isJunction && room.x > size.x * foundations ? 'This junction is larger than the selected designer. Place it in the world.' : undefined,
+        left.some(({ typePath }) => familyOf(typePath) !== 'signal') || straight.lines.length < whole.lines.length ? 'Its belts, pipes and machines are left out, because they would be in the way.' : undefined,
         left.some(({ typePath }) => familyOf(typePath) === 'signal') && laid.signals.length === 0 ? 'Its signals are left out.' : undefined, laid.lostSignals ? `${laid.lostSignals === 1 ? 'A signal is' : `${laid.lostSignals} signals are`} left out, because each piece of track between them has to be 12 m or longer.` : undefined,
         laid.endSignals && !hasEndSignals ? "A signal stands at its end, so that end can't go against another one with a signal." : undefined];
       const text = messages.filter(Boolean).join(' ');
-      const aim = anchorOf(straight) === undefined || isJunction ? undefined : aimFor(parts, single ? straight.heading : heading, origin);
+      const aim = anchorOf(straight) === undefined || (isJunction && !straight.roadWidth) ? undefined : aimFor(parts, single || straight.roadWidth ? straight.heading : heading, origin);
       return {
         ...about, state: text ? 'changed' : 'ready', ...(text && { message: text }), ...(aim && { aim }), length: Math.round(edges[0]!.way.length),
         blueprint: this.named(made, { ...about, message: text, ...(aim && { aim }) }),

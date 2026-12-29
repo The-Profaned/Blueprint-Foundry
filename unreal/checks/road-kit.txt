@@ -38,7 +38,7 @@ key K
 read Kit.Straight=Two-way road
 read Kit.Straight=16 m wide
 read Kit.Caption=Straight long
-parts 16
+parts 18
 click Kit.Name
 type County
 click Kit.Search
@@ -48,12 +48,29 @@ read Kit.Caption=Bend left 45
 wait 2
 shot two-way
 tidy
+key Escape
+click Kit.Search
+type one-way
+see Kit.Piece.one-way-exit-right-45
+see Kit.Piece.one-way-exit-right-90
+see Kit.Piece.one-way-merge-right-45
+see Kit.Piece.one-way-merge-right-90
+click Kit.Piece.one-way-exit-right-45
+read Kit.Caption=One-way exit right 45
+wait 1
+shot one-way-exit
+tidy
+click Kit.Piece.one-way-merge-right-90
+read Kit.Caption=One-way merge right 90
+wait 1
+shot one-way-merge
+tidy
 click Kit.Single
 read Kit.Straight=One-way road
 read Kit.Straight=8 m wide
 read Kit.Name=County One-way
 read Kit.Caption=Straight long
-parts 12
+parts 14
 click Kit.World.Test World
 click Kit.All
 read Kit.Save=Save 130 blueprints
@@ -66,9 +83,9 @@ click Kit.Dual
 read Kit.Name=County
 read Kit.Straight=Two-way road
 click Kit.All
-read Kit.Save=Save 130 blueprints
+read Kit.Save=Save 134 blueprints
 click Kit.Save
-read Kit.Said=Saved 130 blueprints
+read Kit.Said=Saved 134 blueprints
 key Escape
 gone Kit.Name
 parts 8

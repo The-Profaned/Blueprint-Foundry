@@ -103,7 +103,7 @@ it('previews and saves a one-way road and restores the full deck on switching ba
   expect(full.straight).toEqual({ tracks: 0, length: 4000, width: 1600 });
   const narrow = await ask('kit', { do: 'kit', turns: [5], oneWay: true });
   expect(narrow.straight.width).toBe(800);
-  expect((await ask('kitPiece', { do: 'kitPiece', id: 'straight-long' })).added).toHaveLength(5);
+  expect((await ask('kitPiece', { do: 'kitPiece', id: 'straight-long' })).added).toHaveLength(7);
   const out = await ask('kitSaved', { do: 'saveKit', folder: world, name: 'One-way', ids: ['straight-long', 'hill-up', 'split-left'] });
   expect(out.paths).toHaveLength(3);
   for (const saved of out.paths) {
@@ -111,9 +111,70 @@ it('previews and saves a one-way road and restores the full deck on switching ba
     expect(toPlacedParts(await session.read(saved)).some(p => isTrack(p.typePath))).toBe(false);
   }
   await ask('kit', { do: 'kit', turns: [5] });
-  expect((await ask('kitPiece', { do: 'kitPiece', id: 'straight-long' })).added).toHaveLength(10);
+  expect((await ask('kitPiece', { do: 'kitPiece', id: 'straight-long' })).added).toHaveLength(12);
   expect((await ask('changed', { do: 'undo' })).isChanged).toBe(false);
 });
+
+it('snaps saved roads through turns, grade changes, junctions and one-way branches', async () => {
+  const base = madeStraight({ tracks: 2, mark: 2, isPlain: true });
+  const ids = new Set(toPlacedParts(base).filter(p => isTrack(p.typePath)).map(p => p.id));
+  const files = blueprintIO.write(removeParts(base, ids));
+  const path = join(world, 'Road.sbp');
+  await writeFile(path, files.sbp);
+  await writeFile(path + 'cfg', files.sbpcfg);
+  await ask('opened', { do: 'open', path });
+  for (const oneWay of [false, true]) {
+    await ask('kit', { do: 'kit', turns: [5], oneWay });
+    await ask('kitSaved', { do: 'saveKit', folder: world, name: oneWay ? 'Lane' : 'Road' });
+  }
+  // A pad's local +X points out. Use the same aim and nudges as the player,
+  // then measure the joint after placing the pieces in the open area.
+  type Pad = ReturnType<typeof toPlacedParts>[number];
+  const end = (pad: Pad, y = 0) => toWorld(pad.transform, { x: 200, y, z: 0 });
+  async function place(name: string, pad?: Pad, row = 0) {
+    const path = join(world, name + '.sbp');
+    await ask('held', { do: 'hold', path });
+    const { description } = getSettings(await session.read(path));
+    const [, how, meters, side] = /(Point|nudge it) (\d+) m to the (left|right)/.exec(description ?? '') ?? [];
+    const by = side ? Number(meters) * (side === 'left' ? -100 : 100) : 0;
+    const { x, y, z } = pad ? end(pad, how === 'Point' ? by : 0) : { ...ZERO, y: row };
+    const nudge = pad && how === 'nudge it' ? rotate(pad.transform.rotation, { x: 0, y: by, z: 0 }) : ZERO;
+    const aim = { do: 'stamp' as const, turns: 0, point: [x, y, z], part: pad?.id, mode: 'Auto Connect' as const };
+    await ask('carried', { ...aim, nudge: [nudge.x, nudge.y, nudge.z] });
+    const before = new Set(session.blueprint.objects.map(p => p.instanceName));
+    await session.handle({ do: 'build' });
+    const added = toPlacedParts(session.blueprint).filter(p => !before.has(p.id));
+    const ports = added.slice(/One-way/.test(name) ? -3 : /crossing/.test(name) ? -4 : -2);
+    expect(ports.every(p => /QuarterPipeMiddle/.test(p.typePath)), name).toBe(true);
+    const [start, out] = /merge/.test(name) ? [ports[1]!, ports[0]!] : [ports[0]!, ports[1]!];
+    if (pad) {
+      const gap = subtract(end(start), end(pad));
+      expect(Math.hypot(gap.x, gap.y, gap.z), name).toBeLessThan(0.5);
+    }
+    return { out, branch: ports[2]! };
+  }
+  await ask('opened', { do: 'area' });
+  let { out } = await place('Road Straight long');
+  for (const piece of ['Bend right 45', 'Bend left 45', 'Hill up start', 'Hill up', 'Hill up end',
+    'Hill down start', 'Hill down', 'Hill down end', '4 way crossing', 'Straight long'])
+    out = (await place('Road ' + piece, out)).out;
+  expect(end(out).z).toBeCloseTo(50, 2);
+  for (const angle of [45, 90]) {
+    const exit = await place('Road One-way exit right ' + angle, undefined, -angle * 400);
+    const main = await place('Road Straight long', exit.out);
+    const merge = await place('Road One-way merge right ' + angle, main.out);
+    await place('Road Straight long', merge.out);
+    if (angle === 45) {
+      const bend = await place('Lane Bend left 45', exit.branch);
+      expect(end(bend.out).y - end(exit.out).y).toBeCloseTo(1800, 1);
+      await place('Lane Straight short', bend.out);
+      await place('Lane Bend right 45', merge.branch);
+    } else {
+      await place('Lane Straight long', exit.branch);
+      await place('Lane Straight long', merge.branch);
+    }
+  }
+}, 60_000);
 
 it('makes pieces from the straight as it is now', async () => {
   const { added } = await open();

@@ -61,6 +61,8 @@ export interface Straight {
   blueprint: Blueprint;
   /** Width of a road deck in cm. Railway designs use tracks instead. */
   roadWidth?: number;
+  /** Bottom of the centered snap pad, relative to the driving surface. */
+  roadPad?: number;
   length: number;
   /** From the start of the straight to blueprint space. */
   origin: Vec3;
@@ -227,7 +229,7 @@ export function readStraight(blueprint: Blueprint, oneWay = false): Straight {
     choose(...boxes.map((box) => box[side].y), ...tracks.map(({ right }) => right + extra)),
     choose(...boxes.map((box) => box[side].z), ...tracks.map(({ up }) => up)));
   return {
-    blueprint, length, heading, ...(road && { roadWidth: road.width }),
+    blueprint, length, heading, ...(road && { roadWidth: road.width, roadPad: road.pad }),
     origin: rotate(yawQuat((heading * 180) / Math.PI), vec(first, middle, rail)),
     tracks, lines: lanes.filter(({ kind }) => kind !== 'rail'), rows: findRows(tiles), rods, loose: loose.filter(canKeep),
     min: edge(Math.min, 'min', -HALF_TRACK), max: edge(Math.max, 'max', HALF_TRACK),
@@ -275,7 +277,8 @@ const NEAR_FLOOR = 250;
  * does, when nothing is under it. Without one, the next piece can't be brought in line with a turn. It is at a whole metre of the
  * designer, and nothing is lower. `fit` puts the lowest one on the designer's floor.
  */
-export function anchorOf({ length, rows, rods, min, origin }: Straight): number | undefined {
+export function anchorOf({ length, rows, rods, min, origin, roadPad }: Straight): number | undefined {
+  if (roadPad !== undefined) return roadPad;
   const goesThrough = ({ from, to }: { from: number; to: number }) => isNear(from, 0) && isNear(to, length);
   const floor = Math.min(...rows.filter((row) => goesThrough(row) && familyOf(row.tiles[0]!.typePath) === 'foundation').map(({ tiles }) => tiles[0]!.min.z));
   if (floor - min.z < 10 || (floor < Infinity && floor - min.z > NEAR_FLOOR)) return undefined;

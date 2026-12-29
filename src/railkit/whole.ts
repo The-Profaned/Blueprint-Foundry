@@ -20,6 +20,23 @@ const inwards = (centre: Vec3, side: number, far: number): Frame => {
 };
 const way = (from: Frame, ...stretches: Stretch[]): Way => new Way(stretches, from);
 
+/** End every approach at the edge of a single paved square. */
+export function roadJunction(straight: Straight, crossing: boolean): Edge[] {
+  const width = straight.roadWidth!;
+  const apron = limits.TILE;
+  const center = vec(apron + width / 2, 0, 0);
+  const first = way(inwards(center, 0, apron + width / 2), { length: apron });
+  const middle = way(first.end, { length: width });
+  const arms: Edge[] = [
+    { way: first, offset: 0 },
+    { way: middle, offset: apron, isMiddle: true, outside: crossing ? 0 : -1, after: 0 },
+    { way: way(middle.end, { length: apron }), offset: straight.length - apron, isOut: true, after: 1 },
+  ];
+  for (const side of crossing ? [1, 3] : [3])
+    arms.push({ way: way(inwards(center, side, apron + width / 2), { length: apron }), offset: 0 });
+  return arms;
+}
+
 /** From where a line comes in to where it goes out on the other side, as the edges from this place in the list on. */
 function through(straight: Straight, from: Frame, reach: number, outside: Edge['outside'], index: number): Edge[] {
   const first = way(from, { length: STEM });
